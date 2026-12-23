@@ -21,17 +21,23 @@ export function requireNonNegative(amount: Dinar, label: string): Dinar {
 }
 
 /**
- * The whole-number ratio a float stands for: 56 / 12 is 14 / 3, 100 + 12.96 is 2824 / 25.
- * Sure for a decimal of up to six places; a longer one may give a neighbour within 1e-15.
+ * The whole-number ratio a float stands for: 100 + 12.96 is 11296 / 100, 56 / 12 is 14 / 3.
+ * A decimal is tried first, since a long one lies too close to simpler ratios to be told apart.
  */
 function toRatio(value: number): [number, number] {
+  const tolerance = Math.abs(value) * 4 * Number.EPSILON;
+  for (let scale = 1; scale <= 1e9; scale *= 10) {
+    const n = Math.round(value * scale);
+    if (Math.abs(n) < 1e14 && Math.abs(n / scale - value) <= tolerance) return [n, scale];
+  }
+  // Continued fraction. It also ends, on NaN, for a value that is not finite.
   let [n, d, lastN, lastD, rest] = [1, 0, 0, 1, value];
   do {
     const whole = Math.floor(rest);
     [n, lastN] = [whole * n + lastN, n];
     [d, lastD] = [whole * d + lastD, d];
     rest = 1 / (rest - whole);
-  } while (Math.abs(n / d - value) > Math.abs(value) * 4 * Number.EPSILON);
+  } while (Math.abs(n / d - value) > tolerance);
   return [n, d];
 }
 

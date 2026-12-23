@@ -86,6 +86,8 @@ describe('Indirect duties', () => {
     // 1.5 L at 95%: the float is 0.014249999999999999
     expect(droitCirculationAlcool((15 / 1000) * (95 / 100), 'medicinal').toDinars()).toBe(0.86); // 0.855
     expect(droitCirculationVin(5e-7).toDinars()).toBe(0.03); // 0.025
+    // 9 375.469 hl at 78.1%
+    expect(droitCirculationAlcool(7_322.241289, 'sparkling-base').toDinars()).toBe(36_611_206.45); // .445
     expect(droitCirculationVin(2).toDinars()).toBe(100_000);
   });
   it('precious-metal garantie per hectogramme + essai', () => {
