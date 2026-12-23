@@ -21,6 +21,40 @@ export function requireNonNegative(amount: Dinar, label: string): Dinar {
 }
 
 /**
+ * The whole-number ratio a float stands for: 100 + 12.96 is 11296 / 100, 56 / 12 is 14 / 3.
+ * A decimal is tried first, since a long one lies too close to simpler ratios to be told apart.
+ */
+function toRatio(value: number): [number, number] {
+  const tolerance = Math.abs(value) * 4 * Number.EPSILON;
+  for (let scale = 1; scale <= 1e9; scale *= 10) {
+    const n = Math.round(value * scale);
+    if (Math.abs(n) < 1e14 && Math.abs(n / scale - value) <= tolerance) return [n, scale];
+  }
+  // Continued fraction. It also ends, on NaN, for a value that is not finite.
+  let [n, d, lastN, lastD, rest] = [1, 0, 0, 1, value];
+  do {
+    const whole = Math.floor(rest);
+    [n, lastN] = [whole * n + lastN, n];
+    [d, lastD] = [whole * d + lastD, d];
+    rest = 1 / (rest - whole);
+  } while (Math.abs(n / d - value) > tolerance);
+  return [n, d];
+}
+
+/**
+ * `amount × numerator ÷ denominator`, rounded once. Dividing first would round the
+ * ratio itself (1/6 has no decimal form), which can move the result by a centime.
+ */
+export function multiplyByRatio(amount: Dinar, numerator: number, denominator: number): Dinar {
+  const [a, b] = toRatio(numerator);
+  const [c, d] = toRatio(denominator);
+  if (Number.isSafeInteger(a * d) && Number.isSafeInteger(b * c)) {
+    return amount.multiplyRatio(a * d, b * c);
+  }
+  return amount.multiply(numerator / denominator);
+}
+
+/**
  * Apply a progressive bracket scale to an amount: each bracket's rate applies to
  * the slice of the amount falling within it (`upTo` in DZD; `null` = no ceiling).
  */

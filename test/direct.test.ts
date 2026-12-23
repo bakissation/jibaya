@@ -26,6 +26,9 @@ describe('IRG', () => {
     // 240k@23 + 480k@27 + 540k@30 = 55 200 + 129 600 + 162 000
     expect(computeIRG(da(1_500_000)).toDinars()).toBe(346_800);
   });
+  it('rounds a half centime of the 35% bracket up', () => {
+    expect(computeIRG(da(3_840_000.9)).toDinars()).toBe(1_106_400.32); // 0.90 × 35% = 0.315
+  });
   it('is zero below the first bracket', () => {
     expect(computeIRG(da(200_000)).isZero()).toBe(true);
   });
@@ -104,5 +107,22 @@ describe('Foncier & amortissement', () => {
       .map((k) => amortizationProgressive(da(1_200_000), 4, k).toDinars())
       .reduce((a, b) => a + b, 0);
     expect(total).toBe(1_200_000);
+  });
+  it('amortissement rounds once, on the exact share', () => {
+    // 10 005 ÷ 6 = 1 667.5 centimes: a base × 0.1666… falls just under the half
+    expect(amortizationLinear(da(100.05), 6).toCentimes()).toBe(1_668);
+    expect(amortizationDegressive(da(100.05), 15).toCentimes()).toBe(1_668); // 2.5 / 15
+    expect(amortizationProgressive(da(100.03), 7, 2).toCentimes()).toBe(715); // 2 / 28
+  });
+  it('amortissement accepts a life that is not a whole number of years', () => {
+    expect(amortizationLinear(da(350), 3.5).toDinars()).toBe(100);
+    expect(amortizationLinear(da(100), 10 / 3).toDinars()).toBe(30);
+    // 56 and 20 months: 2 143.5 and 9 004.5 centimes
+    expect(amortizationLinear(da(100.03), 56 / 12).toCentimes()).toBe(2_144);
+    expect(amortizationDegressive(da(100.05), 20 / 12).toCentimes()).toBe(9_005);
+    expect(amortizationProgressive(da(4.62), 2.2, 2).toCentimes()).toBe(263); // 4 / 7.04
+  });
+  it('amortissement refuses a life that is not a number', () => {
+    expect(() => amortizationLinear(da(100), NaN)).toThrow('usefulLifeYears');
   });
 });
