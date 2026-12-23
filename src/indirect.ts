@@ -16,13 +16,13 @@ export function droitCirculationAlcool(hectolitres: number, category: AlcoholCat
   requirePositiveQuantity(hectolitres, 'hectolitres');
   const rate = getRates(year).indirect.alcoholCirculation[category];
   if (rate === undefined) throw new JibayaError(`Unknown alcohol category: ${category}`, 'UNKNOWN_CATEGORY');
-  return Dinar.fromDinars(rate * hectolitres);
+  return Dinar.fromDinars(rate).multiply(hectolitres);
 }
 
 /** Droit de circulation on wine (Art. 176): DA 50 000 per hectolitre. */
 export function droitCirculationVin(hectolitres: number, year?: number): Dinar {
   requirePositiveQuantity(hectolitres, 'hectolitres');
-  return Dinar.fromDinars(getRates(year).indirect.wineCirculation * hectolitres);
+  return Dinar.fromDinars(getRates(year).indirect.wineCirculation).multiply(hectolitres);
 }
 
 /** Droit de garantie on precious-metal works (Art. 340): per hectogramme — gold 16 000, platinum 30 000, silver 250 DA. */
@@ -36,7 +36,7 @@ export function droitGarantie(grams: number, metal: Metal, year?: number): Dinar
 export function droitEssai(metal: Metal, operations = 1, _year?: number): Dinar {
   requirePositiveQuantity(operations, 'operations');
   const perOperation = metal === 'platinum' ? 300 : metal === 'gold' ? 160 : 60;
-  return Dinar.fromDinars(perOperation * operations);
+  return Dinar.fromDinars(perOperation).multiply(operations);
 }
 
 /** Specific tobacco duty (Art. 271–321 + tariffs): cigarettes DA 3/packet, cigars DA 15/box (on top of TIC). */
@@ -44,5 +44,5 @@ export function taxeTabac(quantity: number, product: 'cigarettes' | 'cigars', ye
   requirePositiveQuantity(quantity, 'quantity');
   const { indirect } = getRates(year);
   const rate = product === 'cigars' ? indirect.tobaccoCigarsPerBox : indirect.tobaccoCigarettesPerPacket;
-  return Dinar.fromDinars(rate * quantity);
+  return Dinar.fromDinars(rate).multiply(quantity);
 }

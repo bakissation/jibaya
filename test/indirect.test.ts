@@ -82,6 +82,7 @@ describe('Indirect duties', () => {
   it('alcohol/wine circulation per hectolitre', () => {
     expect(droitCirculationAlcool(1, 'whisky').toDinars()).toBe(300_000);
     expect(droitCirculationAlcool(2, 'medicinal').toDinars()).toBe(120);
+    expect(droitCirculationAlcool(1.45275, 'medicinal').toDinars()).toBe(87.17); // 87.165, half-up
     expect(droitCirculationVin(2).toDinars()).toBe(100_000);
   });
   it('precious-metal garantie per hectogramme + essai', () => {
