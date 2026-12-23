@@ -1,6 +1,6 @@
 import { Dinar } from '@bakissation/dinar';
 import { getRates } from './rates/index.js';
-import { requireNonNegative } from './internal.js';
+import { guard, requireNonNegative } from './internal.js';
 import type { VatRate } from './types.js';
 
 /** Resolve a {@link VatRate} to a numeric percentage for a given year. */
@@ -13,7 +13,7 @@ export function resolveVatRate(rate: VatRate, year?: number): number {
 /** VAT on an HT (pre-tax) amount (Art. 21/23 CTCA): 19% normal, 9% reduced. */
 export function computeVAT(ht: Dinar, rate: VatRate = 'normal', year?: number): Dinar {
   requireNonNegative(ht, 'ht');
-  return ht.percentage(resolveVatRate(rate, year));
+  return guard('ht', () => ht.percentage(resolveVatRate(rate, year)));
 }
 
 /**
@@ -22,7 +22,7 @@ export function computeVAT(ht: Dinar, rate: VatRate = 'normal', year?: number): 
  * settled monthly G50 view.
  */
 export function vatDue(collected: Dinar, deductible: Dinar): Dinar {
-  return collected.subtract(deductible);
+  return guard('collected', () => collected.subtract(deductible));
 }
 
 /**
@@ -38,5 +38,5 @@ export function isVATDeductible(invoiceTTC: Dinar, options: { paidInCash?: boole
 /** Deductible portion of input VAT under the prorata régime (Art. 39–40). */
 export function vatDeductibleProrata(inputVat: Dinar, prorataPercent: number): Dinar {
   requireNonNegative(inputVat, 'inputVat');
-  return inputVat.percentage(prorataPercent);
+  return guard('inputVat', () => inputVat.percentage(prorataPercent));
 }

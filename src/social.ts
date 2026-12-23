@@ -2,22 +2,29 @@ import { Dinar } from '@bakissation/dinar';
 import { getRates } from './rates/index.js';
 import { maxDinar, minDinar, requireNonNegative } from './internal.js';
 
-/** Employee social-security contribution (CNAS): 9% of the gross salary (décret 21-137). */
+/** Employee social-security contribution (CNAS): 9% of the gross salary (décret exécutif 15-236). */
 export function cnasEmployee(gross: Dinar, year?: number): Dinar {
   requireNonNegative(gross, 'gross');
   return gross.percentage(getRates(year).social.cnasEmployee);
 }
 
 /**
- * Employer social-security contribution: 25% + 0.5% FNPOS (décret 21-137), plus a
- * 0.375% surcharge in BTPH sectors managed by CACOBATPH.
+ * Employer social-security contribution: 25% + the 0.5% that the fund for social works owes the pension
+ * branch (décret exécutif 15-236), plus a 0.375% surcharge in BTPH sectors managed by CACOBATPH. The other
+ * 0.5% of that fund, for housing, is {@link fnpos}.
  */
 export function cnasEmployer(gross: Dinar, options: { btph?: boolean } = {}, year?: number): Dinar {
   requireNonNegative(gross, 'gross');
   const { social } = getRates(year);
-  let rate = social.cnasEmployer + social.fnpos;
+  let rate = social.cnasEmployer + social.socialFund;
   if (options.btph) rate += social.btphSurcharge;
   return gross.percentage(rate);
+}
+
+/** Housing-fund contribution (FNPOS), paid by the employer: 0.5% of gross (décret exécutif 94-186, art. 3). */
+export function fnpos(gross: Dinar, year?: number): Dinar {
+  requireNonNegative(gross, 'gross');
+  return gross.percentage(getRates(year).social.fnpos);
 }
 
 /** Per-branch breakdown of the CNAS contribution (employer + employee shares). */

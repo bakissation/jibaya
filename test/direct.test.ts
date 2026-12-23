@@ -5,6 +5,7 @@ import {
   computeSalaryIRG,
   computeRentalIRG,
   computeOccasionalIncomeTax,
+  type OccasionalWork,
   computeDividendTax,
   computeInterestTax,
   computeRealEstateGainTax,
@@ -39,18 +40,41 @@ describe('IRG', () => {
   });
   it('salary IRG: caps the 40% abatement at DA 1 500/month', () => {
     // taxable 72 800 → raw 13 456, abatement capped 1 500 → 11 956
-    expect(computeSalaryIRG(da(72_800)).toDinars()).toBe(11_956);
+    expect(computeSalaryIRG(da(72_800), {}, 2026).toDinars()).toBe(11_956);
   });
   it('salary IRG: exempt at or below DA 30 000', () => {
-    expect(computeSalaryIRG(da(30_000)).isZero()).toBe(true);
+    expect(computeSalaryIRG(da(30_000), {}, 2026).isZero()).toBe(true);
+  });
+  it('salary IRG: cuts the base to DA 10 and rounds the tax to DA 0.10', () => {
+    expect(computeSalaryIRG(da(30_005), {}, 2026).isZero()).toBe(true);
+    expect(computeSalaryIRG(da(31_000), {}, 2026).toDinars()).toBe(587.1);
+    expect(computeSalaryIRG(da(35_000), { disabled: true }, 2026).toDinars()).toBe(1_175.1);
+    expect(computeSalaryIRG(da(35_000), { retiree: true }, 2025).toDinars()).toBe(1_175.1);
+  });
+  it('salary IRG: never guesses the year', () => {
+    const untyped = computeSalaryIRG as (taxable: Dinar, options?: object, year?: number) => Dinar;
+    expect(() => untyped(da(72_800))).toThrow(expect.objectContaining({ code: 'UNKNOWN_YEAR' }));
+    expect(() => untyped(da(72_800), {}, 2024)).toThrow(expect.objectContaining({ code: 'UNKNOWN_YEAR' }));
+  });
+  it('salary and occasional IRG: ask for the options', () => {
+    for (const compute of [computeSalaryIRG, computeOccasionalIncomeTax]) {
+      const untyped = compute as (amount: Dinar, options?: object | null, year?: number) => Dinar;
+      expect(() => untyped(da(72_800), undefined, 2026)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+      expect(() => untyped(da(72_800), null, 2026)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+    }
   });
   it('rental: 7% habitation under the ceiling, 7% provisional above', () => {
     expect(computeRentalIRG(da(1_000_000), { use: 'habitation' }).toDinars()).toBe(70_000);
     expect(computeRentalIRG(da(2_000_000), { use: 'commercial' }).toDinars()).toBe(140_000);
   });
-  it('occasional intellectual 10% / other 15%', () => {
-    expect(computeOccasionalIncomeTax(da(100_000), { kind: 'intellectual' }).toDinars()).toBe(10_000);
-    expect(computeOccasionalIncomeTax(da(100_000), { kind: 'other' }).toDinars()).toBe(15_000);
+  it('occasional: teaching or research 10% / other intellectual work 15%', () => {
+    const tax = (kind: OccasionalWork) => computeOccasionalIncomeTax(da(100_000), { kind }, 2026).toDinars();
+    expect(tax('teaching-research-or-assistance')).toBe(10_000);
+    expect(tax('other-intellectual')).toBe(15_000);
+    expect(() => tax('intellectual' as OccasionalWork)).toThrow(expect.objectContaining({ code: 'UNKNOWN_CATEGORY' }));
+    // 15% of 12 340
+    const amount = Dinar.fromCentimes(12_345_67);
+    expect(computeOccasionalIncomeTax(amount, { kind: 'other-intellectual' }, 2026).toDinars()).toBe(1_851);
   });
   it('dividends 10% in 2026, 15% in 2025', () => {
     expect(computeDividendTax(da(100_000)).toDinars()).toBe(10_000);

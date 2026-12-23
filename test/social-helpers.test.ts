@@ -4,6 +4,7 @@ import {
   cnasEmployee,
   cnasEmployer,
   cnasBreakdown,
+  fnpos,
   casnos,
   cacobatph,
   payroll,
@@ -35,6 +36,9 @@ describe('Social contributions', () => {
     expect(cnasEmployer(da(80_000), { btph: true }).toDinars()).toBe(20_700);
     expect(cnasEmployer(da(4), { btph: true }).toCentimes()).toBe(104); // 25.875% of 400 = 103.5
   });
+  it('FNPOS 0.5% on its own', () => {
+    expect(fnpos(da(80_000)).toDinars()).toBe(400);
+  });
   it('CNAS breakdown sums to the totals', () => {
     const rows = cnasBreakdown(da(100_000));
     // 11.5 + 1.25 + 11 + 0.25 + 1 = 25% of 100 000 = 25 000
@@ -58,13 +62,48 @@ describe('Helpers', () => {
     expect(slip.taxableAfterCnas.toDinars()).toBe(72_800);
     expect(slip.irg.toDinars()).toBe(11_956);
     expect(slip.net.toDinars()).toBe(60_844);
-    expect(slip.employerCost.toDinars()).toBe(100_400);
+    expect(slip.fnpos.toDinars()).toBe(400);
+    expect(slip.employerCost.toDinars()).toBe(100_800);
+  });
+  it('payroll: withholds the bad weather of the building trades after the tax', () => {
+    const slip = payroll(da(45_000), { btph: true });
+    expect(slip.irg.toDinars()).toBe(3_356.5); // on 40 950, as outside these trades
+    expect(slip.badWeatherEmployee.toDinars()).toBe(168.75); // 0.375%
+    expect(slip.net.toDinars()).toBe(37_424.75); // 45 000 - 4 050 - 3 356.50 - 168.75
+    // 45 000 + 25.875% + 0.5% + 12.21%: the share of the employee is no cost of the employer
+    expect(slip.employerCost.toDinars()).toBe(62_363.25);
+    expect(payroll(da(45_000)).badWeatherEmployee.isZero()).toBe(true);
+    expect(payrollBatch([{ gross: da(45_000), options: { btph: true } }]).totals.badWeatherEmployee.toDinars()).toBe(168.75);
   });
   it('grossFromNet inverts payroll', () => {
     const target = da(60_844);
     const slip = grossFromNet(target);
     expect(slip.net.toDinars()).toBe(60_844);
     expect(slip.gross.toDinars()).toBe(80_000);
+  });
+  it('grossFromNet meets every net to the centime', () => {
+    for (const options of [{}, { disabled: true }, { btph: true }]) {
+      for (let target = 0; target < 40_000_00; target += 7_77) {
+        const slip = grossFromNet(Dinar.fromCentimes(target), options);
+        expect(slip.net.toCentimes()).toBe(target);
+      }
+    }
+    // Two salaries give this net: 79 997.03 is the other.
+    expect(grossFromNet(da(60_844)).gross.toDinars()).toBe(80_000);
+    expect(grossFromNet(da(1_000_000_000)).net.toDinars()).toBe(1_000_000_000);
+    expect(() => grossFromNet(da(-1))).toThrow();
+  });
+  it('grossFromNet gives the highest salary', () => {
+    for (const options of [{}, { btph: true }]) {
+      for (const net of [27_299.99, 27_300, 28_000, 37_424.75, 60_844]) {
+        const { gross } = grossFromNet(da(net), options);
+        // The net falls back by less than 10 DA, and more than half of what is added is left.
+        for (let more = 1; more <= 2_000; more++) {
+          const next = payroll(gross.add(Dinar.fromCentimes(more)), options);
+          expect(next.net.greaterThan(da(net)), `${net}, ${more} more`).toBe(true);
+        }
+      }
+    }
   });
   it('payrollBatch sums remittance totals', () => {
     const batch = payrollBatch([{ gross: da(80_000) }, { gross: da(80_000) }]);
@@ -120,5 +159,43 @@ describe('Rate years', () => {
     expect(supportedYears()).toEqual([2025, 2026]);
     expect(getRates(2025).irg.dividend).toBe(15);
     expect(getRates(2026).irg.dividend).toBe(10);
+  });
+  it('gives the salary figures of the tables, in the shape they had', () => {
+    for (const year of supportedYears()) {
+      const { irg, social } = getRates(year);
+      expect(irg).toMatchObject({
+        brackets: [
+          { upTo: 240_000, rate: 0 },
+          { upTo: 480_000, rate: 23 },
+          { upTo: 960_000, rate: 27 },
+          { upTo: 1_920_000, rate: 30 },
+          { upTo: 3_840_000, rate: 33 },
+          { upTo: null, rate: 35 },
+        ],
+        salaryAbatement: 40,
+        salaryAbatementMin: 12_000,
+        salaryAbatementMax: 18_000,
+        salaryExemptThreshold: 30_000,
+        occasional: { teachingResearchOrAssistance: 10, otherIntellectual: 15 },
+      });
+      expect(social).toEqual({
+        cnasEmployee: 9,
+        cnasEmployer: 25,
+        socialFund: 0.5,
+        fnpos: 0.5,
+        btphSurcharge: 0.375,
+        cnasBranches: [
+          { branch: 'assurances-sociales', employer: 11.5, employee: 1.5 },
+          { branch: 'accidents-travail', employer: 1.25, employee: 0 },
+          { branch: 'retraite', employer: 11, employee: 6.75 },
+          { branch: 'retraite-anticipee', employer: 0.25, employee: 0.25 },
+          { branch: 'chomage', employer: 1, employee: 0.5 },
+        ],
+        casnos: 15,
+        casnosMinIncome: 216_000,
+        casnosMaxIncome: 4_320_000,
+        cacobatph: 12.21,
+      });
+    }
   });
 });

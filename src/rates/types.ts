@@ -24,7 +24,7 @@ export interface RateSet {
     rentalLiberatoireCeiling: number;
     rentalProvisional: number;
     /** Occasional-income rates (%). */
-    occasional: { intellectual: number; other: number };
+    occasional: { teachingResearchOrAssistance: number; otherIntellectual: number };
     /** RCM (capitaux mobiliers). */
     dividend: number;
     interest: number;
@@ -121,7 +121,11 @@ export interface RateSet {
   social: {
     cnasEmployee: number;
     cnasEmployer: number;
+    /** Share of the fund for social works that goes to the pension branch (%). */
+    socialFund: number;
+    /** Share of the fund for social works that goes to the housing fund (%). */
     fnpos: number;
+    /** Bad weather in the building trades (%), owed once by the employer and once by the employee. */
     btphSurcharge: number;
     cnasBranches: { branch: string; employer: number; employee: number }[];
     casnos: number;

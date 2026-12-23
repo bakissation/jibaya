@@ -1,6 +1,6 @@
 import { Dinar } from '@bakissation/dinar';
 import { getRates } from './rates/index.js';
-import { requireNonNegative } from './internal.js';
+import { guard, requireNonNegative } from './internal.js';
 
 /**
  * Recovery penalty on a late tax payment (CIDTA Art. 402): 10% once the due date
@@ -18,7 +18,7 @@ export function computeLatePaymentPenalty(
   const months = Math.max(0, Math.floor(options.monthsLate ?? 0));
   let pct = Math.min(penalties.recoveryBase + penalties.recoveryMonthly * months, penalties.recoveryCap);
   if (options.lateDeclarationCumul) pct = penalties.recoveryDeclarationCumul;
-  return taxDue.percentage(pct);
+  return guard('monthsLate', () => taxDue.percentage(pct));
 }
 
 /**

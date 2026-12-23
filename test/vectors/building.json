@@ -1,0 +1,13 @@
+{
+  "cases": [
+    {"fn":"buildingShares","args":{"base":0,"on":"2026-06-30"},"expect":{"leave":0,"badWeatherEmployer":0,"badWeatherEmployee":0},"law":"Décret exécutif 97-46 art. 2, 3"},
+    {"fn":"buildingShares","args":{"base":4500000,"on":"2026-06-30"},"expect":{"leave":549450,"badWeatherEmployer":16875,"badWeatherEmployee":16875},"law":"Décret exécutif 97-46 art. 2, 3"},
+    {"fn":"buildingShares","args":{"base":2400000,"on":"2026-06-30"},"expect":{"leave":293040,"badWeatherEmployer":9000,"badWeatherEmployee":9000},"law":"Décret exécutif 97-46 art. 2, 3"},
+    {"fn":"buildingShares","args":{"base":4318182,"on":"2026-06-30"},"expect":{"leave":527250,"badWeatherEmployer":16193,"badWeatherEmployee":16193},"law":"Décret exécutif 97-46 art. 2, 3"},
+    {"fn":"buildingShares","args":{"base":4000050,"on":"2026-06-30"},"expect":{"leave":488406,"badWeatherEmployer":15000,"badWeatherEmployee":15000},"law":"Décret exécutif 97-46 art. 2, 3"},
+    {"fn":"buildingShares","args":{"base":-4318182,"on":"2026-06-30"},"expect":{"leave":-527250,"badWeatherEmployer":-16193,"badWeatherEmployee":-16193},"law":"Décret exécutif 97-46 art. 2, 3"},
+    {"fn":"buildingShares","args":{"base":4500000,"on":"1997-02-28"},"expect":{"error":"UNKNOWN_DAY"},"law":"Décret exécutif 97-46 art. 2, 3"},
+    {"fn":"buildingShares","args":{"base":4500000,"on":"1997-03-01"},"expect":{"leave":549450,"badWeatherEmployer":16875,"badWeatherEmployee":16875},"law":"Décret exécutif 97-46 art. 2, 3"},
+    {"fn":"buildingShares","args":{"base":4500000,"on":"2027-01-01"},"expect":{"error":"UNKNOWN_DAY"},"law":"Décret exécutif 97-46 art. 2, 3"}
+  ]
+}

@@ -23,6 +23,42 @@ import {
 
 const da = (n: number) => Dinar.fromDinars(n);
 
+import * as jibaya from '../src/index.js';
+
+describe('what a Dinar refuses', () => {
+  const most = Dinar.fromCentimes(Number.MAX_SAFE_INTEGER);
+  const refused = (code: string): object => expect.objectContaining({ name: 'JibayaError', code });
+
+  it('an amount too large is INVALID_INPUT', () => {
+    const calls: Record<string, () => unknown> = {
+      computeVAT: () => jibaya.computeVAT(most, 1e9),
+      vatDue: () => jibaya.vatDue(most, most.negate()),
+      vatReturn: () => jibaya.vatReturn({ collected: most, deductible: most.negate() }),
+      vatDeductibleProrata: () => jibaya.vatDeductibleProrata(most, 200),
+      amountDueWithPenalties: () => jibaya.amountDueWithPenalties(most),
+      invoice: () => jibaya.invoice({ ht: most }),
+      ttcToHt: () => jibaya.ttcToHt(most, -50),
+      droitCirculationVin: () => jibaya.droitCirculationVin(1e15),
+      droitCirculationAlcool: () => jibaya.droitCirculationAlcool(1e15, 'medicinal'),
+      taxeTabac: () => jibaya.taxeTabac(1e15, 'cigars'),
+      amortizationDegressive: () => jibaya.amortizationDegressive(most, 1),
+    };
+    for (const [name, call] of Object.entries(calls)) expect(call, name).toThrow(refused('INVALID_INPUT'));
+  });
+  it('a factor that is not a number is INVALID_INPUT', () => {
+    const hundred = Dinar.fromDinars(100);
+    expect(() => jibaya.computeVAT(hundred, NaN)).toThrow(refused('INVALID_INPUT'));
+    expect(() => jibaya.vatDeductibleProrata(hundred, NaN)).toThrow(refused('INVALID_INPUT'));
+    expect(() => jibaya.ttcToHt(hundred, -100)).toThrow(refused('INVALID_INPUT'));
+    expect(() => jibaya.lateRegistrationPenalty(hundred, NaN)).toThrow(refused('INVALID_INPUT'));
+    expect(() => jibaya.computeLatePaymentPenalty(hundred, { monthsLate: NaN })).toThrow(refused('INVALID_INPUT'));
+  });
+  it('a name that is not in its list is UNKNOWN_CATEGORY', () => {
+    expect(() => jibaya.droitGarantie(100, 'copper' as never)).toThrow(refused('UNKNOWN_CATEGORY'));
+    expect(() => jibaya.registrationFixedDuty('low' as never)).toThrow(refused('UNKNOWN_CATEGORY'));
+  });
+});
+
 describe('VAT', () => {
   it('19% normal, 9% reduced', () => {
     expect(computeVAT(da(100_000)).toDinars()).toBe(19_000);

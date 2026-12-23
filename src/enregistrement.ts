@@ -1,6 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
+import { JibayaError } from './errors.js';
 import { getRates } from './rates/index.js';
-import { requireNonNegative } from './internal.js';
+import { guard, requireNonNegative } from './internal.js';
 import type { RegistrationKind } from './types.js';
 
 /**
@@ -32,6 +33,7 @@ export function registrationFixedDuty(
   year?: number,
 ): Dinar {
   const { fixed } = getRates(year).enregistrement;
+  if (fixed[tier] === undefined) throw new JibayaError(`Unknown tier: ${tier}`, 'UNKNOWN_CATEGORY');
   return Dinar.fromDinars(fixed[tier]);
 }
 
@@ -41,5 +43,5 @@ export function lateRegistrationPenalty(duty: Dinar, monthsLate: number, year?: 
   const { enregistrement } = getRates(year);
   const months = Math.max(0, Math.floor(monthsLate));
   const pct = Math.min(enregistrement.lateInterest + enregistrement.lateMonthly * months, enregistrement.lateCap);
-  return duty.percentage(pct);
+  return guard('monthsLate', () => duty.percentage(pct));
 }

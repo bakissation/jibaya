@@ -1,6 +1,6 @@
 # Legal sources
 
-Every rate in `jibaya` traces to an article in the official Algerian codes. Versions tracked: **2025** and **2026** Loi de Finances years (codes published by mfdgi.gov.dz). Background research and the law PDFs live in the vault dossier `projects/dzts/finance-research/`.
+Every rate in `jibaya` traces to an article in the official Algerian codes. Versions tracked: **2025** and **2026** Loi de Finances years (codes published by mfdgi.gov.dz). The salary tables go back further, and each row names its text.
 
 ## Direct taxes — CIDTA (Code des Impôts Directs et Taxes Assimilées)
 
@@ -8,7 +8,16 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 |---|---|
 | IRG progressive barème (0/23/27/30/33/35%) | Art. 104 |
 | IRG categorical retenues (rental, salary, RCM, gains) | Art. 104-II |
-| Salary withholding (40% abatement, relief formulas) | Art. 104-II-3 + 128 |
+| Salary withholding (40% abatement, relief formulas) | Art. 104-II-3 a + 128 (Art. 104 before LF 2022) |
+| Disabled workers exempt under DA 12 000 (2003), 15 000 (2005), and 20 000 with retirees (2008 to 2020) | Art. 68 d, by LF 1998 art. 8, LF 2005 art. 6, LFC 2008 art. 3; repealed by LF 2021 art. 8 |
+| Taxable salary: gross less pension and social insurance | Art. 73 |
+| Base cut to 10 DA, tax to the nearest 0.10 DA | Art. 324-1 |
+| Tax collected rounded to the dinar at payment (not done here) | LF 2016 art. 36 |
+| Arrears: divided by their months, scale of the day of payment | Art. 128-3 |
+| Pay that is not monthly 10% | Art. 67-4 + 104-II-3 b |
+| Occasional intellectual work 10/15% | Art. 67-5 + 104-II-3 c |
+| Training and apprenticeship taxes 1% | Art. 196 bis to 196 octiès |
+| Reduction of 50% in the southern wilayas | LF 2000 art. 6, renewed to 31/12/2029 by LF 2025 art. 124 |
 | **Dividends 10% (LF 2026; was 15%)** | Art. 104-II-4 |
 | Real-estate / securities gains 15% (−50% / 5%) | Art. 77 / 77 bis |
 | IBS 19/23/26%, reinvested 10%, withholding 10/40/20/30 | Art. 150 |
@@ -43,11 +52,14 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 |---|---|
 | Insufficiency 10/15/25% | CPF (insuffisance de déclaration) |
 
-## Social contributions — décret 21-137 (2021), supersedes 15-236
+## Social contributions
 
 | Rule | Source |
 |---|---|
-| Employee 9%, employer 25% + 0.5% FNPOS, +0.375% BTPH | décret 21-137 |
+| Employee 9%, employer 25%, fund for social works 0.5% to the pension branch | décret 94-187 art. 2, written by décret exécutif 15-236 |
+| FNPOS (housing) 0.5%, from the fund for social works | décret exécutif 94-186 art. 3 |
+| Bad weather in BTPH: employer 0.375%, employee 0.375% | décret exécutif 97-46 art. 3 |
+| Minimum wage (SNMG) | décrets présidentiels 11-407, 21-137, 26-01 |
 | CASNOS 15% (band 216 000–4 320 000 DA) | décret 21-137 |
 | CACOBATPH 12.21% | décret 97-46 |
 

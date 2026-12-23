@@ -14,7 +14,7 @@ npm install @bakissation/jibaya
 
 ## Why
 
-Algerian fiscal rules are scattered across six codes and change every Loi de Finances. `jibaya` encodes them as plain, tree-shakeable functions: money in, money out, each one law-cited in its JSDoc and keyed to the LF year (defaulting to the latest). Its only dependency is `@bakissation/dinar`.
+Algerian fiscal rules are scattered across six codes and change every Loi de Finances. `jibaya` encodes them as plain, tree-shakeable functions: money in, money out, each one law-cited in its JSDoc and keyed to the LF year, or to the day for what the law fixes about a salary. Its only dependency is `@bakissation/dinar`.
 
 ```ts
 import { Dinar } from '@bakissation/dinar';
@@ -41,7 +41,8 @@ bill.ttc.format();                                     // → "121 380,00 DA" (V
 | **VAT** | `computeVAT` · `vatDue` · `isVATDeductible` · `vatDeductibleProrata` |
 | **Stamp / registration** | `computeStampDuty` (+ constants) · `computeRegistrationDuty` · `registrationFixedDuty` · `lateRegistrationPenalty` |
 | **Penalties** | `computeLatePaymentPenalty` · `computeInsufficiencyPenalty` |
-| **Social** | `cnasEmployee` · `cnasEmployer` · `cnasBreakdown` · `casnos` · `cacobatph` |
+| **Salary, by date** | `irgScale` · `monthlyIrg` · `southernReduction` · `nonMonthlyIrg` · `occasionalIrg` · `arrearsMonths` · `arrearsIrg` · `cnasRates` · `cnas` · `buildingShares` · `trainingTaxes` · `minimumWage` |
+| **Social** | `cnasEmployee` · `cnasEmployer` · `fnpos` · `cnasBreakdown` · `casnos` · `cacobatph` |
 | **Indirect duties** | `droitCirculationAlcool` · `droitCirculationVin` · `droitGarantie` · `droitEssai` · `taxeTabac` |
 | **Helpers** | `payroll` · `grossFromNet` · `payrollBatch` · `invoice` · `ttcToHt` · `vatReturn` · `corporateTaxDue` · `ibsInstallments` · `dividendNet` · `interestNet` · `capitalGainNet` · `rentalIncomeNet` · `propertyTransferDuties` · `annualPropertyTax` · `selfEmployedAnnual` · `amountDueWithPenalties` |
 
@@ -56,12 +57,15 @@ computeDividendTax(Dinar.fromDinars(100_000), 2025);   // 15% — LF 2025
 supportedYears();                                      // [2025, 2026]
 ```
 
-Every function takes an optional trailing `year` argument; omit it for the latest (`LATEST_YEAR`).
+Most functions take an optional trailing `year`; omit it for the latest (`LATEST_YEAR`). `computeSalaryIRG` and `computeOccasionalIncomeTax` have no default, neither for the year nor for their options, and the functions by date take a day (`'2026-01-31'`).
+
+Coming from version 2? See [what changed](./docs/getting-started.md#from-version-2-to-version-3).
 
 ## Notes
 
 - **Not tax advice.** Rates are encoded from the official codes (see `docs/`), but edge cases, exemptions and rulings vary — verify against the current texts for filing.
-- Tax is computed at centime precision; round to the dinar for filing if your administration requires it.
+- The tax on a salary is rounded as Art. 324-1 of the CIDTA says: the base is cut to DA 10 and the tax goes to the nearest DA 0.10. The other results are to the centime.
+- A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36), which this package does not do.
 
 See [`docs/`](./docs) for the full API reference and the per-tax legal sources.
 

@@ -19,9 +19,9 @@ computeIRG(taxable).format();     // "346 800,00 DA"
 computeIBS(Dinar.fromDinars(1_000_000), 'production').format(); // "190 000,00 DA"
 ```
 
-## The `year` argument
+## Years and days
 
-Every function takes an optional **trailing** `year`. Omit it for the latest Loi de Finances year.
+Most functions take an optional **trailing** `year`. Omit it for the latest Loi de Finances year.
 
 ```ts
 import { computeDividendTax, LATEST_YEAR, supportedYears, getRates } from '@bakissation/jibaya';
@@ -36,6 +36,19 @@ getRates(2026).vat; // { normal: 19, reduced: 9, cashDeductibilityCap: 1000000 }
 
 An unknown year throws `JibayaError` with code `UNKNOWN_YEAR`.
 
+The tax on a salary has no default year: `computeSalaryIRG` and `computeOccasionalIncomeTax` ask for it, and for their options. What the law fixes about a salary goes by the day:
+
+```ts
+import { irgScale, minimumWage, monthlyIrg } from '@bakissation/jibaya';
+
+const person = { status: 'ordinary', married: false, reduction: '0' } as const;
+monthlyIrg('72800', person, irgScale('2026-06-30')).tax.format(); // "11 956,00 DA"
+monthlyIrg('32760', person, irgScale('2004-06-30')).tax.format(); // "4 345,20 DA"
+minimumWage('2025-12-31').month.format();                         // "20 000,00 DA"
+```
+
+A day that no text read covers throws `UNKNOWN_DAY`.
+
 ## Helpers for whole workflows
 
 ```ts
@@ -44,7 +57,7 @@ import { Dinar } from '@bakissation/dinar';
 
 const slip = payroll(Dinar.fromDinars(80_000));
 slip.net.format();          // "60 844,00 DA"
-slip.employerCost.format(); // "100 400,00 DA"
+slip.employerCost.format(); // "100 800,00 DA": 80 000 + 25.5% + 0.5% for housing (FNPOS)
 
 invoice({ ht: Dinar.fromDinars(100_000), paidInCash: true }).ttc.format(); // "121 380,00 DA"
 
@@ -53,4 +66,28 @@ vatReturn({ collected: Dinar.fromDinars(50_000), deductible: Dinar.fromDinars(30
 
 ## Rounding
 
-Tax is computed at centime precision (the `Dinar` granularity). If your administration files in whole dinars, round the result yourself (`Dinar.fromCentimes` / `multiply` with a rounding mode) at the edge.
+The tax on a salary and on occasional work follows Art. 324-1 of the CIDTA: the base is cut down to DA 10 (to DA 1 under DA 10), and the tax goes to the nearest DA 0.10. The other results are to the centime, the `Dinar` granularity.
+
+An amount given in decimals is taken to 15 of them first, so that the noise of a division (`30009.999...96`) does not lower a base by DA 10.
+
+A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This package does not do it: round the total that you pay.
+
+## From version 2 to version 3
+
+| | Version 2 | Version 3 |
+|---|---|---|
+| `computeSalaryIRG` | `(taxable, options?, year?)` | `(taxable, options, year)`: both required. Without them, `INVALID_INPUT` or `UNKNOWN_YEAR` |
+| Tax on a salary, `payroll` included | base and tax to the centime: 31 000 gives 587.13, 30 005 gives 4.62 | base cut to DA 10, tax to DA 0.10: 587.10 and 0 |
+| `computeOccasionalIncomeTax` | `(amount, options?, year?)`, 15% when `kind` was left out or unknown | `(amount, options, year)`: both required, an unknown `kind` is `UNKNOWN_CATEGORY` |
+| Its `kind`, 10% | `'intellectual'` | `'teaching-research-or-assistance'` |
+| Its `kind`, 15% | `'other'` | `'other-intellectual'` |
+| Its rounding | 12 345.67 at 15% gives 1 851.85 | base cut and tax rounded: 1 851.00 |
+| `RATES_2026.irg.occasional` (and 2025, `getRates`) | `{ intellectual, other }` | `{ teachingResearchOrAssistance, otherIntellectual }` |
+| `payroll().employerCost` | without the housing fund: 80 000 costs 100 400 | with it, in `fnpos`: 100 800 |
+| `payroll(gross, { btph: true })` | the net keeps the employee's 0.375% of bad weather: 45 000 leaves 37 593.50 | withheld, in `badWeatherEmployee`: 37 424.75 |
+| `Payslip` and the totals of `payrollBatch` | | `fnpos` and `badWeatherEmployee` are new and always there |
+| `grossFromNet` | one of the salaries with that net | the highest one: a net of 60 843.50 gives 79 996.48 and not 79 999.24, by the new rounding |
+| `JibayaErrorCode` | three codes | `UNKNOWN_DAY` is new |
+| An amount that is missing, where a negative one is refused | `TypeError` | `JibayaError`, `INVALID_INPUT` |
+| A result too large for a `Dinar`, a rate or a delay that is not a number | `MoneyError` | `JibayaError`, `INVALID_INPUT` |
+| `droitGarantie` of an unknown metal, `registrationFixedDuty` of an unknown tier | `MoneyError` | `JibayaError`, `UNKNOWN_CATEGORY` |

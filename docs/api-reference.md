@@ -1,6 +1,6 @@
 # API reference
 
-All exports come from the package root. Every function takes an optional trailing `year` (default `LATEST_YEAR`) and returns a `Dinar` unless noted. Citations are in each function's JSDoc (IDE hover) and in [legal-sources](./legal-sources.md).
+All exports come from the package root. A function returns a `Dinar` unless noted. `year?` is optional and is `LATEST_YEAR` when left out; `year` is required; the functions of [Salary](#salary) take a day. Citations are in each function's JSDoc (IDE hover) and in [legal-sources](./legal-sources.md).
 
 ```ts
 import { computeIRG, payroll /* … */ } from '@bakissation/jibaya';
@@ -8,13 +8,35 @@ import { computeIRG, payroll /* … */ } from '@bakissation/jibaya';
 
 ## IRG
 - `computeIRG(annualTaxable, { jointFiling? }?, year?)`
-- `computeSalaryIRG(monthlyTaxable, { disabled?, retiree? }?, year?)` — input is the post-CNAS taxable salary
+- `computeSalaryIRG(monthlyTaxable, { disabled?, retiree? }, year)`: input is the post-CNAS taxable salary; the options and the year are required
 - `computeRentalIRG(grossRent, { use }, year?)` — `use`: `'habitation' | 'commercial' | 'non-bati' | 'agricultural'`
-- `computeOccasionalIncomeTax(amount, { kind }?, year?)` — `kind`: `'intellectual' | 'other'`
+- `computeOccasionalIncomeTax(amount, { kind }, year)`: `kind` is `'teaching-research-or-assistance' | 'other-intellectual'`; the options and the year are required
 - `computeDividendTax(amount, year?)`
 - `computeInterestTax(amount, { anonymous?, savings? }?, year?)`
 - `computeRealEstateGainTax(gain, { principalResidence? }?, year?)`
 - `computeSecuritiesGainTax(gain, { reinvest? }?, year?)`
+
+## Salary
+
+What the law fixes about a salary, by date. Days are `'2026-01-31'` and decimals are text (`'72800'`, `'12.21'`), so nothing goes through floating point. A day that no text read covers throws `UNKNOWN_DAY`. Each table row has its `validity` and its `law`. The Rust crate `jibaya` runs the same test vectors.
+
+- `irgScale(on)` · `irgScaleById(id)` → one of the seven monthly scales since 2003, with its reliefs; each relief has its own `law`
+- `monthlyIrg(monthBase, { status, married, reduction }, scale)` → the tax and its parts; `status`: `'ordinary' | 'disabled-worker' | 'general-scheme-retiree'`; `scale` is what `irgScale` or `irgScaleById` gives, and no other
+- `southernReduction(on)` → share, wilayas, excluded sectors, since 2000
+- `nonMonthlyIrg(taxable, on)` · `occasionalIrg(gross, work, on)`
+- `arrearsMonths([[from, to]])` → number · `arrearsIrg(reference, arrears, months, person, paidOn)` → the tax and the two taxes it is the difference of
+- `cnasRates(on)` · `cnas(base, on)` → employee, employer, social fund, housing fund
+- `buildingShares(base, on)` → paid leave and bad weather (CACOBATPH)
+- `trainingTaxes({ payroll, trainingSpent, apprenticeshipSpent, employees }, on)`
+- `minimumWage(on)` → SNMG by month and hour
+
+What to know:
+
+- An amount is taken to 15 decimals first, so that the noise of a division (`30009.999...96`) does not lower a base by DA 10.
+- The tax is to the nearest DA 0.10. A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36), which these functions do not do.
+- A period of arrears under 15 days counts as null (Art. 128-3 c), but `arrearsMonths` counts one month at least, because `arrearsIrg` divides by them. More than 65 535 months are refused.
+- The exemption of disabled workers and retirees under DA 20 000 is given from 1 January 2008: its text, LFC 2008 art. 3, gives no day of effect and came out in July 2008.
+- A name that is not in its list, or is missing, throws `UNKNOWN_CATEGORY`: `status`, `work`, a scale. Any other argument that is missing or malformed throws `INVALID_INPUT`, and so does an amount beyond what a `Dinar` holds.
 
 ## Company / forfait
 - `computeIBS(profit, activity, { reinvested? }?, year?)` — `activity`: `'production' | 'construction' | 'tourism' | 'other'`
@@ -43,14 +65,16 @@ import { computeIRG, payroll /* … */ } from '@bakissation/jibaya';
 - `computeInsufficiencyPenalty(evaded, year?)`
 
 ## Social contributions
-- `cnasEmployee(gross, year?)` · `cnasEmployer(gross, { btph? }?, year?)` · `cnasBreakdown(gross, year?)` (→ rows) · `casnos(annualIncome, year?)` · `cacobatph(gross, year?)`
+- `cnasEmployee(gross, year?)` · `cnasEmployer(gross, { btph? }?, year?)` · `fnpos(gross, year?)` · `cnasBreakdown(gross, year?)` (→ rows) · `casnos(annualIncome, year?)` · `cacobatph(gross, year?)`
 
 ## Indirect duties
 - `droitCirculationAlcool(hectolitres, category, year?)` · `droitCirculationVin(hectolitres, year?)`
 - `droitGarantie(grams, metal, year?)` · `droitEssai(metal, operations?, year?)` · `taxeTabac(quantity, product, year?)`
 
 ## Composite helpers (return typed records)
-- `payroll(grossMonthly, options?, year?): Payslip` · `grossFromNet(netTarget, options?, year?): Payslip` · `payrollBatch(employees, year?): PayrollBatch`
+- `payroll(grossMonthly, { disabled?, retiree?, btph? }?, year?): Payslip` · `grossFromNet(netTarget, options?, year?): Payslip` · `payrollBatch(employees, year?): PayrollBatch`
+  - `btph` adds the building trades: paid leave and bad weather for the employer, and 0.375% of bad weather withheld from the employee (`badWeatherEmployee`). It comes off after the tax, because Art. 73 CIDTA takes only pension and social insurance off the taxable salary.
+  - `grossFromNet` gives the highest salary with that net: the base is cut to DA 10, so two salaries may leave the same one.
 - `invoice(input, year?): Invoice` · `ttcToHt(ttc, rate?, year?): Invoice` · `vatReturn({ collected, deductible }): VatReturn`
 - `corporateTaxDue(base, input, year?): CorporateTax` · `ibsInstallments(referenceTax, year?): InstallmentSchedule`
 - `dividendNet` · `interestNet` · `capitalGainNet` · `rentalIncomeNet` (→ `Dinar`)
@@ -59,4 +83,4 @@ import { computeIRG, payroll /* … */ } from '@bakissation/jibaya';
 
 ## Years & errors
 - `getRates(year?)` · `supportedYears(): number[]` · `LATEST_YEAR` · `RATES_2025` / `RATES_2026`
-- `JibayaError` (`code`: `'UNKNOWN_YEAR' | 'INVALID_INPUT' | 'UNKNOWN_CATEGORY'`)
+- `JibayaError` (`code`: `'UNKNOWN_YEAR' | 'UNKNOWN_DAY' | 'INVALID_INPUT' | 'UNKNOWN_CATEGORY'`)

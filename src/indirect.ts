@@ -29,6 +29,7 @@ export function droitCirculationVin(hectolitres: number, year?: number): Dinar {
 export function droitGarantie(grams: number, metal: Metal, year?: number): Dinar {
   requirePositiveQuantity(grams, 'grams');
   const rate = getRates(year).indirect.garantiePerHectogram[metal];
+  if (rate === undefined) throw new JibayaError(`Unknown metal: ${metal}`, 'UNKNOWN_CATEGORY');
   return multiplyByRatio(Dinar.fromDinars(rate), grams, 100);
 }
 

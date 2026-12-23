@@ -1,9 +1,26 @@
 import { Dinar } from '@bakissation/dinar';
-import { getRates } from './rates/index.js';
-import { applyBrackets, maxDinar, minDinar, requireNonNegative } from './internal.js';
+import { JibayaError } from './errors.js';
+import { getRates, supportedYears } from './rates/index.js';
+import { applyBrackets, minDinar, requireNonNegative } from './internal.js';
+import { irgScale, monthlyIrg, occasionalIrg, type IrgCase, type OccasionalWork } from './salary/index.js';
 import type { RentalUse } from './types.js';
 
-const ZERO = Dinar.zero();
+const inDinars = (amount: Dinar): string => {
+  const digits = String(amount.toCentimes()).padStart(3, '0');
+  return `${digits.slice(0, -2)}.${digits.slice(-2)}`;
+};
+
+/** The options have no default either: a status that is forgotten would go unseen too. */
+function requireOptions<T>(options: T): T {
+  if (!options) throw new JibayaError('options are missing', 'INVALID_INPUT');
+  return options;
+}
+
+/** The year has no default here: a salary of 2025 taxed by the text of 2026 would go unseen. */
+function firstDay(year: number): string {
+  if (!supportedYears().includes(year)) throw new JibayaError(`No rates for year ${year}`, 'UNKNOWN_YEAR');
+  return `${year}-01-01`;
+}
 
 /**
  * IRG on an annual taxable income via the progressive barème (Art. 104 CIDTA).
@@ -23,42 +40,21 @@ export function computeIRG(
 }
 
 /**
- * Monthly IRG withholding on a salary (Art. 104-II-3 + Art. 128). Input is the
- * monthly **taxable** salary (gross minus the CNAS employee share) — {@link payroll}
- * does that subtraction for you. Applies the mensualised barème, 40% abattement on
- * the tax (DA 1 000–1 500/month), full exemption at or below DA 30 000/month, and
- * the low-income / disabled-retiree relief formulas.
+ * Monthly IRG withholding on a salary (Art. 104-II-3 + Art. 128). Input is the monthly **taxable** salary
+ * (gross minus the CNAS employee share); {@link payroll} does that subtraction for you. The tax of
+ * {@link monthlyIrg} on the scale of the year, for the callers of the earlier versions.
  */
 export function computeSalaryIRG(
   monthlyTaxable: Dinar,
-  options: { disabled?: boolean; retiree?: boolean } = {},
-  year?: number,
+  options: { disabled?: boolean; retiree?: boolean },
+  year: number,
 ): Dinar {
   requireNonNegative(monthlyTaxable, 'monthlyTaxable');
-  const { irg } = getRates(year);
-  const monthly = monthlyTaxable.toDinars();
-  if (monthly <= irg.salaryExemptThreshold) return ZERO;
-
-  const monthlyBrackets = irg.brackets.map((b) => ({
-    upTo: b.upTo === null ? null : b.upTo / 12,
-    rate: b.rate,
-  }));
-  const raw = applyBrackets(monthlyTaxable, monthlyBrackets);
-
-  const floor = Dinar.fromDinars(irg.salaryAbatementMin / 12);
-  const ceil = Dinar.fromDinars(irg.salaryAbatementMax / 12);
-  let abatement = maxDinar(floor, minDinar(raw.percentage(irg.salaryAbatement), ceil));
-  abatement = minDinar(abatement, raw);
-  let tax = raw.subtract(abatement);
-
-  // Relief bands replace the tax with a scaled formula (not cumulable).
-  const reduced = options.disabled || options.retiree;
-  if (!reduced && monthly > 30_000 && monthly < 35_000) {
-    tax = tax.multiplyRatio(137, 51).subtract(Dinar.fromDinars(27925 / 8));
-  } else if (reduced && monthly > 30_000 && monthly < 42_500) {
-    tax = tax.multiplyRatio(93, 61).subtract(Dinar.fromDinars(81213 / 41));
-  }
-  return maxDinar(tax, ZERO);
+  const scale = irgScale(firstDay(year));
+  const { disabled, retiree } = requireOptions(options);
+  const status = disabled ? 'disabled-worker' : retiree ? 'general-scheme-retiree' : 'ordinary';
+  const person: IrgCase = { status, married: false, reduction: '0' };
+  return monthlyIrg(inDinars(monthlyTaxable), person, scale).tax;
 }
 
 /**
@@ -82,15 +78,14 @@ export function computeRentalIRG(grossRent: Dinar, options: { use: RentalUse }, 
   return grossRent.percentage(rate);
 }
 
-/** Libératoire IRG on occasional income (Art. 104-II-3): 10% intellectual, 15% other. */
-export function computeOccasionalIncomeTax(
-  amount: Dinar,
-  options: { kind: 'intellectual' | 'other' } = { kind: 'other' },
-  year?: number,
-): Dinar {
+/**
+ * Libératoire IRG on occasional income (Art. 104-II-3 c). The tax of {@link occasionalIrg} in the
+ * year, for the callers of the earlier versions.
+ */
+export function computeOccasionalIncomeTax(amount: Dinar, options: { kind: OccasionalWork }, year: number): Dinar {
   requireNonNegative(amount, 'amount');
-  const { irg } = getRates(year);
-  return amount.percentage(options.kind === 'intellectual' ? irg.occasional.intellectual : irg.occasional.other);
+  const day = firstDay(year);
+  return occasionalIrg(inDinars(amount), requireOptions(options).kind, day);
 }
 
 /** Withholding on dividends / share income (Art. 104-II-4): 10% (2026), 15% (2025). */

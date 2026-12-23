@@ -1,32 +1,53 @@
+import type { Dinar } from '@bakissation/dinar';
+import { BUILDING, cnasRates } from '../salary/contributions.js';
+import { OCCASIONAL } from '../salary/irg.js';
+import { irgScale } from '../salary/scales.js';
 import type { RateSet } from './types.js';
+
+const FIRST_DAY = '2026-01-01';
+const scale = irgScale(FIRST_DAY);
+const abatement = 'single' in scale.abatements ? scale.abatements.single : scale.abatements;
+const { branches, housingFund } = cnasRates(FIRST_DAY);
+
+const yearly = (month: Dinar): number => 12 * month.toDinars();
+const limits = scale.brackets.map(({ above }) => yearly(above));
+const total = (who: 'employer' | 'employee' | 'socialFund'): number =>
+  branches.reduce((sum, branch) => sum + Number(branch[who]), 0);
+const BRANCH_NAMES = [
+  ['assurances-sociales', 'social-insurance'],
+  ['accidents-travail', 'work-accidents'],
+  ['retraite', 'pension'],
+  ['retraite-anticipee', 'early-retirement'],
+  ['chomage', 'unemployment'],
+] as const;
 
 /**
  * Rates in force for the 2026 Loi de Finances year. All figures are cited to
- * their article in `docs/` and the research dossier. This is the canonical set;
- * other years are expressed as overrides of it.
+ * their article in `docs/`. This is the canonical set; other years are expressed
+ * as overrides of it. What the law fixes about a salary is read from the tables of
+ * `src/salary`, which have their own days and articles.
  */
 export const RATES_2026: RateSet = {
   year: 2026,
 
   irg: {
-    // Art. 104 CIDTA
-    brackets: [
-      { upTo: 240_000, rate: 0 },
-      { upTo: 480_000, rate: 23 },
-      { upTo: 960_000, rate: 27 },
-      { upTo: 1_920_000, rate: 30 },
-      { upTo: 3_840_000, rate: 33 },
-      { upTo: null, rate: 35 },
-    ],
+    // Art. 104 CIDTA: the scale of a year is twelve times the one of a month.
+    brackets: ['0', ...scale.brackets.map(({ percent }) => percent)].map((rate, at) => ({
+      upTo: limits[at] ?? null,
+      rate: Number(rate),
+    })),
     jointFilingAbatement: 10,
-    salaryAbatement: 40,
-    salaryAbatementMin: 12_000,
-    salaryAbatementMax: 18_000,
-    salaryExemptThreshold: 30_000,
+    salaryAbatement: Number(abatement.percent),
+    salaryAbatementMin: yearly(abatement.least),
+    salaryAbatementMax: yearly(abatement.most),
+    salaryExemptThreshold: scale.exemptUpTo.toDinars(),
     rental: { habitation: 7, commercial: 15, nonBati: 15, agricultural: 10 },
     rentalLiberatoireCeiling: 1_800_000,
     rentalProvisional: 7,
-    occasional: { intellectual: 10, other: 15 },
+    occasional: {
+      teachingResearchOrAssistance: Number(OCCASIONAL['teaching-research-or-assistance']),
+      otherIntellectual: Number(OCCASIONAL['other-intellectual']),
+    },
     dividend: 10, // LF 2026 cut this from 15% (Art. 104-II-4)
     interest: 10,
     anonymousSecurities: 50,
@@ -111,21 +132,19 @@ export const RATES_2026: RateSet = {
   },
 
   social: {
-    cnasEmployee: 9,
-    cnasEmployer: 25,
-    fnpos: 0.5,
-    btphSurcharge: 0.375,
-    cnasBranches: [
-      { branch: 'assurances-sociales', employer: 11.5, employee: 1.5 },
-      { branch: 'accidents-travail', employer: 1.25, employee: 0 },
-      { branch: 'retraite', employer: 11, employee: 6.75 },
-      { branch: 'retraite-anticipee', employer: 0.25, employee: 0.25 },
-      { branch: 'chomage', employer: 1, employee: 0.5 },
-    ],
+    cnasEmployee: total('employee'),
+    cnasEmployer: total('employer'),
+    socialFund: total('socialFund'),
+    fnpos: Number(housingFund),
+    btphSurcharge: Number(BUILDING.badWeather),
+    cnasBranches: BRANCH_NAMES.map(([name, id]) => {
+      const row = branches.find(({ branch }) => branch === id);
+      return { branch: name, employer: Number(row?.employer), employee: Number(row?.employee) };
+    }),
     casnos: 15,
     casnosMinIncome: 216_000,
     casnosMaxIncome: 4_320_000,
-    cacobatph: 12.21,
+    cacobatph: Number(BUILDING.leave),
   },
 
   indirect: {

@@ -46,8 +46,11 @@ export interface Payslip {
   cnasEmployee: Dinar;
   taxableAfterCnas: Dinar;
   irg: Dinar;
+  /** Bad weather in the building trades, withheld after the tax; 0 outside them. */
+  badWeatherEmployee: Dinar;
   net: Dinar;
   cnasEmployer: Dinar;
+  fnpos: Dinar;
   cacobatph: Dinar;
   employerCost: Dinar;
 }
