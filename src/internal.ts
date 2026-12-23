@@ -20,7 +20,10 @@ export function requireNonNegative(amount: Dinar, label: string): Dinar {
   return amount;
 }
 
-/** The whole-number ratio a float stands for: 56 / 12 is 14 / 3, 100 + 12.96 is 2824 / 25. */
+/**
+ * The whole-number ratio a float stands for: 56 / 12 is 14 / 3, 100 + 12.96 is 2824 / 25.
+ * Sure for a decimal of up to six places; a longer one may give a neighbour within 1e-15.
+ */
 function toRatio(value: number): [number, number] {
   let [n, d, lastN, lastD, rest] = [1, 0, 0, 1, value];
   do {

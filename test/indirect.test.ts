@@ -83,6 +83,9 @@ describe('Indirect duties', () => {
     expect(droitCirculationAlcool(1, 'whisky').toDinars()).toBe(300_000);
     expect(droitCirculationAlcool(2, 'medicinal').toDinars()).toBe(120);
     expect(droitCirculationAlcool(1.45275, 'medicinal').toDinars()).toBe(87.17); // 87.165, half-up
+    // 1.5 L at 95%: the float is 0.014249999999999999
+    expect(droitCirculationAlcool((15 / 1000) * (95 / 100), 'medicinal').toDinars()).toBe(0.86); // 0.855
+    expect(droitCirculationVin(5e-7).toDinars()).toBe(0.03); // 0.025
     expect(droitCirculationVin(2).toDinars()).toBe(100_000);
   });
   it('precious-metal garantie per hectogramme + essai', () => {
@@ -95,5 +98,6 @@ describe('Indirect duties', () => {
   it('tobacco specific duty', () => {
     expect(taxeTabac(1_000, 'cigarettes').toDinars()).toBe(3_000);
     expect(taxeTabac(10, 'cigars').toDinars()).toBe(150);
+    expect(taxeTabac(0.009, 'cigars').toDinars()).toBe(0.14); // 0.135
   });
 });
