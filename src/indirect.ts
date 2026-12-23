@@ -1,5 +1,6 @@
 import { Dinar } from '@bakissation/dinar';
 import { JibayaError } from './errors.js';
+import { multiplyByRatio } from './internal.js';
 import { getRates } from './rates/index.js';
 import type { AlcoholCategory, Metal } from './types.js';
 
@@ -28,7 +29,7 @@ export function droitCirculationVin(hectolitres: number, year?: number): Dinar {
 export function droitGarantie(grams: number, metal: Metal, year?: number): Dinar {
   requirePositiveQuantity(grams, 'grams');
   const rate = getRates(year).indirect.garantiePerHectogram[metal];
-  return Dinar.fromDinars((rate * grams) / 100);
+  return multiplyByRatio(Dinar.fromDinars(rate), grams, 100);
 }
 
 /** Droit d'essai à la coupelle / voie humide per operation (Art. 342): platinum 300, gold 160, silver 60 DA. */

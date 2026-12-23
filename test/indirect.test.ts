@@ -88,6 +88,7 @@ describe('Indirect duties', () => {
     expect(droitGarantie(100, 'gold').toDinars()).toBe(16_000);
     expect(droitGarantie(200, 'platinum').toDinars()).toBe(60_000);
     expect(droitGarantie(100, 'silver').toDinars()).toBe(250);
+    expect(droitGarantie(2.002, 'silver').toDinars()).toBe(5.01); // 5.005 DA, half-up
     expect(droitEssai('platinum').toDinars()).toBe(300);
   });
   it('tobacco specific duty', () => {
