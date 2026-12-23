@@ -20,17 +20,27 @@ export function requireNonNegative(amount: Dinar, label: string): Dinar {
   return amount;
 }
 
+/** The whole-number ratio a float stands for: 56 / 12 is 14 / 3, 100 + 12.96 is 2824 / 25. */
+function toRatio(value: number): [number, number] {
+  let [n, d, lastN, lastD, rest] = [1, 0, 0, 1, value];
+  do {
+    const whole = Math.floor(rest);
+    [n, lastN] = [whole * n + lastN, n];
+    [d, lastD] = [whole * d + lastD, d];
+    rest = 1 / (rest - whole);
+  } while (Math.abs(n / d - value) > Math.abs(value) * 4 * Number.EPSILON);
+  return [n, d];
+}
+
 /**
  * `amount × numerator ÷ denominator`, rounded once. Dividing first would round the
  * ratio itself (1/6 has no decimal form), which can move the result by a centime.
- * Terms with decimals, such as a 2.5 coefficient, are scaled to whole numbers.
  */
 export function multiplyByRatio(amount: Dinar, numerator: number, denominator: number): Dinar {
-  for (let scale = 1; scale <= 1e9; scale *= 10) {
-    const n = Math.round(numerator * scale);
-    const d = Math.round(denominator * scale);
-    if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d)) break;
-    if (n / scale === numerator && d / scale === denominator) return amount.multiplyRatio(n, d);
+  const [a, b] = toRatio(numerator);
+  const [c, d] = toRatio(denominator);
+  if (Number.isSafeInteger(a * d) && Number.isSafeInteger(b * c)) {
+    return amount.multiplyRatio(a * d, b * c);
   }
   return amount.multiply(numerator / denominator);
 }

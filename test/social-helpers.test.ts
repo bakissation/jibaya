@@ -79,7 +79,9 @@ describe('Helpers', () => {
     const back = ttcToHt(da(119_000));
     expect(back.ht.toDinars()).toBe(100_000);
     expect(back.vat.toDinars()).toBe(19_000);
-    expect(ttcToHt(da(1_055), 5.5).ht.toDinars()).toBe(1_000);
+    expect(ttcToHt(da(0.14), 12).ht.toCentimes()).toBe(13); // 12.5
+    expect(ttcToHt(da(3.53), 12.96).ht.toCentimes()).toBe(313); // 312.5
+    expect(() => ttcToHt(da(100), NaN)).toThrow();
   });
   it('vatReturn: due vs credit carried', () => {
     expect(vatReturn({ collected: da(50_000), deductible: da(30_000) }).due.toDinars()).toBe(20_000);
