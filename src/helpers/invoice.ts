@@ -1,4 +1,5 @@
 import { Dinar } from '@bakissation/dinar';
+import { multiplyByRatio } from '../internal.js';
 import { computeVAT, resolveVatRate } from '../tva.js';
 import { computeStampDuty } from '../timbre.js';
 import type { Invoice, InvoiceLine, VatRate } from '../types.js';
@@ -26,6 +27,6 @@ export function invoice(input: InvoiceInput, year?: number): Invoice {
  */
 export function ttcToHt(ttc: Dinar, rate: VatRate = 'normal', year?: number): Invoice {
   const pct = resolveVatRate(rate, year);
-  const ht = ttc.multiply(1 / (1 + pct / 100));
+  const ht = multiplyByRatio(ttc, 100, 100 + pct);
   return { ht, vat: ttc.subtract(ht), stamp: Dinar.zero(), ttc };
 }
