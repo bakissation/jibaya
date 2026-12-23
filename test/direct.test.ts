@@ -105,4 +105,14 @@ describe('Foncier & amortissement', () => {
       .reduce((a, b) => a + b, 0);
     expect(total).toBe(1_200_000);
   });
+  it('amortissement rounds once, on the exact share', () => {
+    // 10 005 ÷ 6 = 1 667.5 centimes: a base × 0.1666… falls just under the half
+    expect(amortizationLinear(da(100.05), 6).toCentimes()).toBe(1_668);
+    expect(amortizationDegressive(da(100.05), 15).toCentimes()).toBe(1_668); // 2.5 / 15
+    expect(amortizationProgressive(da(100.03), 7, 2).toCentimes()).toBe(715); // 2 / 28
+  });
+  it('amortissement accepts a life that is not a whole number of years', () => {
+    expect(amortizationLinear(da(350), 3.5).toDinars()).toBe(100);
+    expect(amortizationLinear(da(100), 10 / 3).toDinars()).toBe(30);
+  });
 });

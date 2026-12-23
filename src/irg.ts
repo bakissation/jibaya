@@ -54,9 +54,9 @@ export function computeSalaryIRG(
   // Relief bands replace the tax with a scaled formula (not cumulable).
   const reduced = options.disabled || options.retiree;
   if (!reduced && monthly > 30_000 && monthly < 35_000) {
-    tax = tax.multiply(137 / 51).subtract(Dinar.fromDinars(27925 / 8));
+    tax = tax.multiplyRatio(137, 51).subtract(Dinar.fromDinars(27925 / 8));
   } else if (reduced && monthly > 30_000 && monthly < 42_500) {
-    tax = tax.multiply(93 / 61).subtract(Dinar.fromDinars(81213 / 41));
+    tax = tax.multiplyRatio(93, 61).subtract(Dinar.fromDinars(81213 / 41));
   }
   return maxDinar(tax, ZERO);
 }

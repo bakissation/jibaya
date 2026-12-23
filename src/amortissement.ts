@@ -1,7 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
 import { JibayaError } from './errors.js';
 import { getRates } from './rates/index.js';
-import { requireNonNegative } from './internal.js';
+import { multiplyByRatio, requireNonNegative } from './internal.js';
 
 function requireLife(usefulLifeYears: number): number {
   if (!Number.isFinite(usefulLifeYears) || usefulLifeYears < 1) {
@@ -14,7 +14,7 @@ function requireLife(usefulLifeYears: number): number {
 export function amortizationLinear(base: Dinar, usefulLifeYears: number): Dinar {
   requireNonNegative(base, 'base');
   requireLife(usefulLifeYears);
-  return base.multiply(1 / usefulLifeYears);
+  return multiplyByRatio(base, 1, usefulLifeYears);
 }
 
 /**
@@ -28,7 +28,7 @@ export function amortizationDegressive(currentBookValue: Dinar, usefulLifeYears:
   const { amortissement } = getRates(year);
   const coefficient =
     usefulLifeYears <= 4 ? amortissement.short : usefulLifeYears <= 6 ? amortissement.medium : amortissement.long;
-  return currentBookValue.multiply(coefficient / usefulLifeYears);
+  return multiplyByRatio(currentBookValue, coefficient, usefulLifeYears);
 }
 
 /**
@@ -42,5 +42,5 @@ export function amortizationProgressive(base: Dinar, usefulLifeYears: number, ye
   if (!Number.isInteger(yearIndex) || yearIndex < 1 || yearIndex > n) {
     throw new JibayaError('yearIndex must be an integer in 1..usefulLifeYears', 'INVALID_INPUT');
   }
-  return base.multiply(yearIndex / ((n * (n + 1)) / 2));
+  return multiplyByRatio(base, 2 * yearIndex, n * (n + 1));
 }

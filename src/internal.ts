@@ -21,6 +21,21 @@ export function requireNonNegative(amount: Dinar, label: string): Dinar {
 }
 
 /**
+ * `amount × numerator ÷ denominator`, rounded once. Dividing first would round the
+ * ratio itself (1/6 has no decimal form), which can move the result by a centime.
+ * Terms with decimals, such as a 2.5 coefficient, are scaled to whole numbers.
+ */
+export function multiplyByRatio(amount: Dinar, numerator: number, denominator: number): Dinar {
+  for (let scale = 1; scale <= 1e9; scale *= 10) {
+    const n = Math.round(numerator * scale);
+    const d = Math.round(denominator * scale);
+    if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d)) break;
+    if (n / scale === numerator && d / scale === denominator) return amount.multiplyRatio(n, d);
+  }
+  return amount.multiply(numerator / denominator);
+}
+
+/**
  * Apply a progressive bracket scale to an amount: each bracket's rate applies to
  * the slice of the amount falling within it (`upTo` in DZD; `null` = no ceiling).
  */

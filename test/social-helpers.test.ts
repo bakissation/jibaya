@@ -33,6 +33,7 @@ describe('Social contributions', () => {
     expect(cnasEmployee(da(80_000)).toDinars()).toBe(7_200);
     expect(cnasEmployer(da(80_000)).toDinars()).toBe(20_400);
     expect(cnasEmployer(da(80_000), { btph: true }).toDinars()).toBe(20_700);
+    expect(cnasEmployer(da(4), { btph: true }).toCentimes()).toBe(104); // 25.875% of 400 = 103.5
   });
   it('CNAS breakdown sums to the totals', () => {
     const rows = cnasBreakdown(da(100_000));
@@ -78,6 +79,7 @@ describe('Helpers', () => {
     const back = ttcToHt(da(119_000));
     expect(back.ht.toDinars()).toBe(100_000);
     expect(back.vat.toDinars()).toBe(19_000);
+    expect(ttcToHt(da(1_055), 5.5).ht.toDinars()).toBe(1_000);
   });
   it('vatReturn: due vs credit carried', () => {
     expect(vatReturn({ collected: da(50_000), deductible: da(30_000) }).due.toDinars()).toBe(20_000);
