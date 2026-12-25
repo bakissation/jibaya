@@ -159,10 +159,18 @@ describe('Foncier & amortissement', () => {
   it('amortissement accepts a life that is not a whole number of years', () => {
     expect(amortizationLinear(da(350), 3.5).toDinars()).toBe(100);
     expect(amortizationLinear(da(100), 10 / 3).toDinars()).toBe(30);
-    // 56 and 20 months: 2 143.5 and 9 004.5 centimes
+    // 56 and 40 months: 2 143.5 and 4 513.5 centimes
     expect(amortizationLinear(da(100.03), 56 / 12).toCentimes()).toBe(2_144);
-    expect(amortizationDegressive(da(100.05), 20 / 12).toCentimes()).toBe(9_005);
+    expect(amortizationDegressive(da(100.3), 40 / 12).toCentimes()).toBe(4_514);
     expect(amortizationProgressive(da(4.62), 2.2, 2).toCentimes()).toBe(263); // 4 / 7.04
+  });
+  it('amortissement: no declining balance under 3 years', () => {
+    expect(amortizationDegressive(da(1_000_000), 3).toDinars()).toBe(500_000); // 1.5 / 3
+    for (const life of [1, 2, 2.99]) {
+      expect(() => amortizationDegressive(da(1_000_000), life), String(life)).toThrow(
+        expect.objectContaining({ code: 'INVALID_INPUT' }),
+      );
+    }
   });
   it('amortissement refuses a life that is not a number', () => {
     expect(() => amortizationLinear(da(100), NaN)).toThrow('usefulLifeYears');

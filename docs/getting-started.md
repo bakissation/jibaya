@@ -95,6 +95,7 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `vatDeductibleProrata` | the percentage as given: 61.2 deducts 61.2% | up to the unit (Art. 39 of the CTCA): 62%. Under 0 or over 100, `INVALID_INPUT` |
 | `computeVAT`, `vatDeductibleProrata`, `invoice` | an amount under 0 refused | accepted, for a credit note. The stamp duty still refuses it |
 | `lateRegistrationPenalty` | 5%, then 3% a full month: 5 000 on 100 000 | 10% for the first 30 days, then 3% a month begun (Art. 93): 10 000 |
+| `amortizationDegressive` | a life under 3 years at the coefficient 1.5 | `INVALID_INPUT`: Art. 174-2 has no coefficient for it |
 | An amount that is missing, where a negative one is refused | `TypeError` | `JibayaError`, `INVALID_INPUT` |
 | A result too large for a `Dinar`, a rate or a delay that is not a number | `MoneyError` | `JibayaError`, `INVALID_INPUT` |
 | `droitGarantie` of an unknown metal, `registrationFixedDuty` of an unknown tier | `MoneyError` | `JibayaError`, `UNKNOWN_CATEGORY` |

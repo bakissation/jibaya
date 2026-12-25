@@ -40,7 +40,6 @@ describe('what a Dinar refuses', () => {
       droitCirculationVin: () => jibaya.droitCirculationVin(1e15),
       droitCirculationAlcool: () => jibaya.droitCirculationAlcool(1e15, 'medicinal'),
       taxeTabac: () => jibaya.taxeTabac(1e15, 'cigars'),
-      amortizationDegressive: () => jibaya.amortizationDegressive(most, 1),
     };
     for (const [name, call] of Object.entries(calls)) expect(call, name).toThrow(refused('INVALID_INPUT'));
   });
