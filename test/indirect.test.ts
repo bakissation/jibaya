@@ -108,6 +108,13 @@ describe('VAT', () => {
     expect(isVATDeductible(da(1_000_000.01), { paidInCash: true, paidIntoAccount: true }, 2026)).toBe(true);
     expect(isVATDeductible(da(1_000_000.01), { paidIntoAccount: true }, 2026)).toBe(true);
   });
+  it('the credit note of an invoice that is not deductible gives no VAT back', () => {
+    expect(isVATDeductible(da(-1_190_000), { paidInCash: true }, 2026)).toBe(false);
+    expect(isVATDeductible(da(-1_000_000.01), { paidInCash: true }, 2026)).toBe(false);
+    expect(isVATDeductible(da(-1_000_000), { paidInCash: true }, 2026)).toBe(true);
+    expect(isVATDeductible(da(-1_190_000), { paidInCash: true, paidIntoAccount: true }, 2026)).toBe(true);
+    expect(isVATDeductible(da(-1_190_000), {}, 2026)).toBe(true);
+  });
 });
 
 describe('Stamp', () => {

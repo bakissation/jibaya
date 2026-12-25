@@ -37,6 +37,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 |---|---|
 | Normal 19% / reduced 9% | Art. 21 / 23 |
 | Deduction; not on an invoice over 1 000 000 DA paid in cash, unless the cash went into a bank or postal account | Art. 29 / 30 |
+| The credit note of such an invoice gives no VAT back | our reading of Art. 30, which does not speak of it |
 | Prorata, up to the unit; credit carry-forward; refund | Art. 39 and 40 / 33 / 50 |
 
 ## Stamp & registration

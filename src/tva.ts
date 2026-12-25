@@ -39,6 +39,9 @@ export function vatDue(collected: Dinar, deductible: Dinar): Dinar {
 /**
  * Whether input VAT on an invoice is deductible (Art. 30): an invoice paid in cash whose TTC exceeds
  * DA 1 000 000 is **not** deductible, unless the cash went into a bank or postal account (`paidIntoAccount`).
+ *
+ * Our reading, as the article does not speak of it: a credit note, under 0, is taken by its size, so that the one of an
+ * invoice that was not deductible gives no VAT back. For a credit note on a part of an invoice, ask for the invoice.
  */
 export function isVATDeductible(
   invoiceTTC: Dinar,
@@ -48,7 +51,7 @@ export function isVATDeductible(
   const cap = Dinar.fromDinars(getRates(year).vat.cashDeductibilityCap);
   // "Le droit à déduction est accordé lorsque le règlement [...] est effectué par un versement en espèces dans un
   // compte bancaire ou postal."
-  return !options.paidInCash || options.paidIntoAccount === true || !invoiceTTC.greaterThan(cap);
+  return !options.paidInCash || options.paidIntoAccount === true || !invoiceTTC.abs().greaterThan(cap);
 }
 
 /**

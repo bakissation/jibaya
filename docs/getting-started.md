@@ -94,6 +94,7 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `RATES_2026.acomptes` (and 2025) | `{ rate, count }` | `{ rate, dueOn }` |
 | `vatDeductibleProrata` | the percentage as given: 61.2 deducts 61.2% | up to the unit (Art. 39 of the CTCA): 62%. Under 0 or over 100, `INVALID_INPUT` |
 | `computeVAT`, `vatDeductibleProrata`, `invoice` | an amount under 0 refused | accepted, for a credit note. The stamp duty still refuses it |
+| `isVATDeductible`, a credit note over DA 1 000 000 in cash | `true` | `false`, as for its invoice |
 | `lateRegistrationPenalty` | 5%, then 3% a full month: 5 000 on 100 000 | 10% for the first 30 days, then 3% a month begun (Art. 93): 10 000 |
 | `amortizationDegressive` | a life under 3 years at the coefficient 1.5 | `INVALID_INPUT`: Art. 174-2 has no coefficient for it |
 | `computeLatePaymentPenalty`, `amountDueWithPenalties` | a part of a month left out; 15% with `lateDeclarationCumul`, whatever the months | a month begun counts (Art. 402): half a month gives 13%. `lateDeclarationCumul` with a month of delay is `INVALID_INPUT` |
