@@ -49,11 +49,11 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Late registration: 10% for 30 days, then 3% a month begun, 25% at most | Art. 93 |
 | Droits fixes (10/500/1500/3000/1.5M DA) | Art. 207–212 bis |
 
-## Penalties — CPF
+## Penalties
 
 | Rule | Article |
 |---|---|
-| Insufficiency 10/15/25% | CPF (insuffisance de déclaration) |
+| Insufficiency 10/15/25%, up to 50 000, up to 200 000, above | Art. 193-1 CIDTA / Art. 116-I CTCA |
 
 ## Social contributions
 
@@ -63,7 +63,8 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | FNPOS (housing) 0.5%, from the fund for social works | décret exécutif 94-186 art. 3 |
 | Bad weather in BTPH: employer 0.375%, employee 0.375% | décret exécutif 97-46 art. 3 |
 | Minimum wage (SNMG) | décrets présidentiels 11-407, 21-137, 26-01 |
-| CASNOS 15% (band 216 000–4 320 000 DA) | décret 21-137 |
+| CASNOS 15%, on a base of 1 to 20 times the minimum wage of a year | décret exécutif 15-289 art. 14 |
+| CASNOS: that wage is DA 18 000 a month, so 216 000 to 4 320 000 a year, for what is due on 1 January 2025 and 2026 | LFC 2020 art. 44, décret exécutif 20-240 art. 2 |
 | CACOBATPH 12.21% | décret 97-46 |
 
 ## Indirect duties — Code des Impôts Indirects

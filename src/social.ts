@@ -41,8 +41,11 @@ export function cnasBreakdown(
 }
 
 /**
- * CASNOS contribution for the self-employed: 15% of annual income, taken on the
- * income clamped to the DA 216 000 – 4 320 000 band.
+ * CASNOS contribution for the self-employed (décret exécutif 15-289 art. 14), the one due on 1 January of the year:
+ * 15% of the annual income, taken as 216 000 at least and 4 320 000 at most. That is 1 and 20 times a year of the
+ * minimum wage, at the reference of 18 000 a month (décret exécutif 20-240 art. 2) and not at the wage in force.
+ *
+ * Décret exécutif 26-257, of 15 July 2026, goes back to the wage in force, for what is due after it.
  */
 export function casnos(annualIncome: Dinar, year: number): Dinar {
   requireNonNegative(annualIncome, 'annualIncome');

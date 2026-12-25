@@ -28,7 +28,7 @@ export function computeLatePaymentPenalty(
 }
 
 /**
- * Insufficiency-of-declaration penalty (CPF): 10% when the evaded duty ≤ DA 50 000,
+ * Insufficiency-of-declaration penalty (CIDTA Art. 193-1, CTCA Art. 116-I): 10% when the evaded duty ≤ DA 50 000,
  * 15% up to DA 200 000, 25% beyond.
  */
 export function computeInsufficiencyPenalty(evaded: Dinar, year: number): Dinar {
