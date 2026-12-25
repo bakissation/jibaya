@@ -98,7 +98,7 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `amortizationDegressive` | a life under 3 years at the coefficient 1.5 | `INVALID_INPUT`: Art. 174-2 has no coefficient for it |
 | `computeLatePaymentPenalty`, `amountDueWithPenalties` | a part of a month left out; 15% with `lateDeclarationCumul`, whatever the months | a month begun counts (Art. 402): half a month gives 13%. `lateDeclarationCumul` with a month of delay is `INVALID_INPUT` |
 | `STAMP_EFFET`, and `timbre.effet` in the rates | DA 233 | DA 500, since LF 2025 |
-| A VAT rate under 0 | taken | `INVALID_INPUT` |
+| A VAT rate under 0 or over 100 | taken | `INVALID_INPUT` |
 | `selfEmployedAnnual`, under the IFU | CASNOS on the whole turnover: 1 000 000 of services gives 150 000 | on 25% of it for goods, 35% for services: 52 500 |
 | An amount that is missing, where a negative one is refused | `TypeError` | `JibayaError`, `INVALID_INPUT` |
 | A result too large for a `Dinar`, a rate or a delay that is not a number | `MoneyError` | `JibayaError`, `INVALID_INPUT` |

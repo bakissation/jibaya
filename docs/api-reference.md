@@ -51,7 +51,7 @@ What to know:
 - `amortizationProgressive(base, usefulLifeYears, yearIndex)`
 
 ## VAT
-- `computeVAT(ht, rate, year)`: `rate` is `'normal' | 'reduced' | number`; a number needs no year, here, in `ttcToHt` and in `resolveVatRate`
+- `computeVAT(ht, rate, year)`: `rate` is `'normal' | 'reduced' | number`; a number is from 0 to 100 and needs no year, here, in `ttcToHt` and in `resolveVatRate`
 - `vatDue(collected, deductible)` · `isVATDeductible(invoiceTTC, { paidInCash?, paidIntoAccount? }?, year): boolean` · `vatDeductibleProrata(inputVat, prorataPercent)` · `resolveVatRate(rate, year): number`
 
 ## Stamp & registration

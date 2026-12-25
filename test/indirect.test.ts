@@ -31,12 +31,10 @@ describe('what a Dinar refuses', () => {
 
   it('an amount too large is INVALID_INPUT', () => {
     const calls: Record<string, () => unknown> = {
-      computeVAT: () => jibaya.computeVAT(most, 1e9),
       vatDue: () => jibaya.vatDue(most, most.negate()),
       vatReturn: () => jibaya.vatReturn({ collected: most, deductible: most.negate() }),
       amountDueWithPenalties: () => jibaya.amountDueWithPenalties(most, {}, 2026),
       invoice: () => jibaya.invoice({ ht: most }, 2026),
-      ttcToHt: () => jibaya.ttcToHt(most, -50),
       droitCirculationVin: () => jibaya.droitCirculationVin(1e15, 2026),
       droitCirculationAlcool: () => jibaya.droitCirculationAlcool(1e15, 'medicinal', 2026),
       taxeTabac: () => jibaya.taxeTabac(1e15, 'cigars', 2026),
@@ -52,6 +50,17 @@ describe('what a Dinar refuses', () => {
     expect(() => jibaya.ttcToHt(hundred, -100)).toThrow(refused('INVALID_INPUT'));
     expect(() => jibaya.lateRegistrationPenalty(hundred, NaN, 2026)).toThrow(refused('INVALID_INPUT'));
     expect(() => jibaya.computeLatePaymentPenalty(hundred, { monthsLate: NaN }, 2026)).toThrow(refused('INVALID_INPUT'));
+  });
+  it('a rate of VAT over 100 is INVALID_INPUT: it may be a year', () => {
+    const hundred = Dinar.fromDinars(100);
+    expect(jibaya.computeVAT(hundred, 100).toDinars()).toBe(100);
+    expect(jibaya.ttcToHt(hundred, 100).ht.toDinars()).toBe(50);
+    for (const rate of [100.01, 2026, Infinity]) {
+      expect(() => jibaya.computeVAT(hundred, rate), String(rate)).toThrow(refused('INVALID_INPUT'));
+      expect(() => jibaya.ttcToHt(hundred, rate), String(rate)).toThrow(refused('INVALID_INPUT'));
+      expect(() => jibaya.resolveVatRate(rate), String(rate)).toThrow(refused('INVALID_INPUT'));
+      expect(() => jibaya.invoice({ ht: hundred, vat: rate }, 2026), String(rate)).toThrow(refused('INVALID_INPUT'));
+    }
   });
   it('a name that is not in its list is UNKNOWN_CATEGORY', () => {
     expect(() => jibaya.droitGarantie(100, 'copper' as never, 2026)).toThrow(refused('UNKNOWN_CATEGORY'));

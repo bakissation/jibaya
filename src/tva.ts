@@ -4,12 +4,15 @@ import { JibayaError } from './errors.js';
 import { ceilToUnit, guard, requireAmount } from './internal.js';
 import type { VatRate } from './types.js';
 
-/** Resolve a {@link VatRate} to a numeric percentage. A name has a rate each year; a number needs no year. */
+/**
+ * Resolve a {@link VatRate} to a numeric percentage. A name has a rate each year; a number needs no year. It is from 0
+ * to 100, so that a year given in the place of a rate is refused.
+ */
 export function resolveVatRate(rate: number): number;
 export function resolveVatRate(rate: VatRate, year: number): number;
 export function resolveVatRate(rate: VatRate, year?: number): number {
   if (typeof rate === 'number') {
-    if (!(rate >= 0)) throw new JibayaError('rate must not be negative', 'INVALID_INPUT');
+    if (!(rate >= 0 && rate <= 100)) throw new JibayaError('rate must be from 0 to 100', 'INVALID_INPUT');
     return rate;
   }
   const { vat } = getRates(year as number);
