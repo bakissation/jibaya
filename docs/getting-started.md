@@ -88,6 +88,7 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `Payslip` and the totals of `payrollBatch` | | `fnpos` and `badWeatherEmployee` are new and always there |
 | `grossFromNet` | one of the salaries with that net | the highest one: a net of 60 843.50 gives 79 996.48 and not 79 999.24, by the new rounding |
 | `JibayaErrorCode` | three codes | `UNKNOWN_DAY` is new |
+| `reinvested` of `computeIBS` and `corporateTaxDue` | `true`: 10% on the whole profit, whatever the activity | the reinvested amount, for `'production'` only (Art. 142 bis): 400 000 of 1 000 000 gives 154 000 |
 | `corporateTaxDue`, IBS | no minimum, a loss refused | DA 10 000 at least, a loss included (Art. 356-9) |
 | `ibsInstallments` | two `acomptes` of 30%, as amounts, to the centime | three, each `{ month, day, amount }`, down to the dinar: 300 000 gives 90 000 on 20 March, 20 June and 20 November |
 | `RATES_2026.acomptes` (and 2025) | `{ rate, count }` | `{ rate, dueOn }` |

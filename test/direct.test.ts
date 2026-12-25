@@ -94,11 +94,29 @@ describe('IRG', () => {
 });
 
 describe('IBS / IFU', () => {
-  it('IBS 19/23/26 + reinvested 10', () => {
+  it('IBS 19/23/26', () => {
     expect(computeIBS(da(1_000_000), 'production').toDinars()).toBe(190_000);
     expect(computeIBS(da(1_000_000), 'construction').toDinars()).toBe(230_000);
     expect(computeIBS(da(1_000_000), 'other').toDinars()).toBe(260_000);
-    expect(computeIBS(da(1_000_000), 'other', { reinvested: true }).toDinars()).toBe(100_000);
+  });
+  it('IBS: 10% on the part of the profit put back in a production', () => {
+    const tax = (reinvested: number) => computeIBS(da(1_000_000), 'production', { reinvested: da(reinvested) });
+    expect(tax(0).toDinars()).toBe(190_000);
+    expect(tax(400_000).toDinars()).toBe(154_000); // 40 000 + 19% of 600 000
+    expect(tax(1_000_000).toDinars()).toBe(100_000);
+    expect(tax(1_500_000).toDinars()).toBe(100_000); // "dans la limite du bénéfice imposable déclaré"
+    expect(() => tax(-0.01)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+  });
+  it('IBS: no reduced rate outside a production, nor on a mere yes', () => {
+    const reinvested = da(400_000);
+    for (const activity of ['construction', 'tourism', 'other'] as const) {
+      expect(() => computeIBS(da(1_000_000), activity, { reinvested }), activity).toThrow(
+        expect.objectContaining({ code: 'INVALID_INPUT' }),
+      );
+    }
+    expect(() => computeIBS(da(1_000_000), 'production', { reinvested: true as unknown as Dinar })).toThrow(
+      expect.objectContaining({ code: 'INVALID_INPUT' }),
+    );
   });
   it('IBS withholding 10/40/20/30', () => {
     expect(computeIBSWithholding(da(100_000), 'interest').toDinars()).toBe(10_000);

@@ -141,6 +141,11 @@ describe('Helpers', () => {
     expect(loss.minimum.toDinars()).toBe(10_000);
     expect(loss.due.toDinars()).toBe(10_000);
   });
+  it('corporateTaxDue takes the reinvested part of a production', () => {
+    const options = { regime: 'IBS', activity: 'production', reinvested: da(400_000) } as const;
+    expect(corporateTaxDue(da(1_000_000), options).due.toDinars()).toBe(154_000);
+    expect(corporateTaxDue(da(-1), options).due.toDinars()).toBe(10_000);
+  });
   it('ibsInstallments: three of 30%, on 20 March, 20 June and 20 November', () => {
     const { acomptes, solde } = ibsInstallments(da(300_000));
     expect(acomptes.map(({ month, day }) => [month, day])).toEqual([[3, 20], [6, 20], [11, 20]]);

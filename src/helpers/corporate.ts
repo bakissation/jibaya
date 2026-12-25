@@ -6,7 +6,7 @@ import { floorToDinar, maxDinar, requireAmount, requireNonNegative } from '../in
 import type { CorporateTax, IbsActivity, IfuActivity, InstallmentSchedule } from '../types.js';
 
 export type CorporateInput =
-  | { regime: 'IBS'; activity: IbsActivity; reinvested?: boolean }
+  | { regime: 'IBS'; activity: IbsActivity; reinvested?: Dinar }
   | { regime: 'IFU'; activity: IfuActivity };
 
 /**

@@ -39,7 +39,7 @@ What to know:
 - A name that is not in its list, or is missing, throws `UNKNOWN_CATEGORY`: `status`, `work`, a scale. Any other argument that is missing or malformed throws `INVALID_INPUT`, and so does an amount beyond what a `Dinar` holds.
 
 ## Company / forfait
-- `computeIBS(profit, activity, { reinvested? }?, year?)` — `activity`: `'production' | 'construction' | 'tourism' | 'other'`
+- `computeIBS(profit, activity, { reinvested? }?, year?)`: `activity` is `'production' | 'construction' | 'tourism' | 'other'`; `reinvested` is a `Dinar`, for `'production'` only
 - `computeIBSWithholding(amount, kind, year?)` — `'interest' | 'anonymous-securities' | 'management' | 'foreign-services'`
 - `computeIFU(turnover, activity, year?)` — `'goods' | 'services' | 'auto-entrepreneur'`
 

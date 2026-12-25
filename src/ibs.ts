@@ -1,21 +1,22 @@
 import { Dinar } from '@bakissation/dinar';
 import { getRates } from './rates/index.js';
-import { requireNonNegative } from './internal.js';
+import { JibayaError } from './errors.js';
+import { minDinar, requireNonNegative } from './internal.js';
 import type { IbsActivity, IbsWithholdingKind } from './types.js';
 
 /**
  * IBS on company profit (Art. 150 CIDTA): 19% production · 23% construction/tourism
- * · 26% other. A reinvestment commitment (Art. 142 bis) drops the rate to 10%.
+ * · 26% other. `reinvested` is the part of the profit of a production put in production equipment during the
+ * exercise, taxed at 10% "dans la limite du bénéfice imposable déclaré" (Art. 142 bis).
  */
 export function computeIBS(
   profit: Dinar,
   activity: IbsActivity,
-  options: { reinvested?: boolean } = {},
+  options: { reinvested?: Dinar } = {},
   year?: number,
 ): Dinar {
   requireNonNegative(profit, 'profit');
   const { ibs } = getRates(year);
-  if (options.reinvested) return profit.percentage(ibs.reinvested);
   const rate =
     activity === 'production'
       ? ibs.production
@@ -24,7 +25,14 @@ export function computeIBS(
         : activity === 'tourism'
           ? ibs.tourism
           : ibs.other;
-  return profit.percentage(rate);
+  if (options.reinvested === undefined) return profit.percentage(rate);
+
+  requireNonNegative(options.reinvested, 'reinvested');
+  if (activity !== 'production') {
+    throw new JibayaError('only a production has a reduced rate on what it reinvests', 'INVALID_INPUT');
+  }
+  const reinvested = minDinar(options.reinvested, profit);
+  return reinvested.percentage(ibs.reinvested).add(profit.subtract(reinvested).percentage(rate));
 }
 
 /**

@@ -20,7 +20,8 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Reduction of 50% in the southern wilayas | LF 2000 art. 6, renewed to 31/12/2029 by LF 2025 art. 124 |
 | **Dividends 10% (LF 2026; was 15%)** | Art. 104-II-4 |
 | Real-estate / securities gains 15% (−50% / 5%) | Art. 77 / 77 bis |
-| IBS 19/23/26%, reinvested 10%, withholding 10/40/20/30 | Art. 150 |
+| IBS 19/23/26%, withholding 10/40/20/30 | Art. 150 |
+| IBS 10% on the profit of a production put in production equipment | Art. 142 bis + 150-1 |
 | IFU 5/12/0.5% | Art. 282 sexies |
 | IFU minimum d'imposition (30 000 / 10 000 DA) | Art. 365 bis |
 | IBS minimum d'imposition (10 000 DA) | Art. 356-9 |
