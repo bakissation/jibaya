@@ -72,6 +72,12 @@ describe('VAT', () => {
     expect(isVATDeductible(da(1_200_000), { paidInCash: false })).toBe(true);
     expect(vatDeductibleProrata(da(100_000), 80).toDinars()).toBe(80_000);
   });
+  it('more than DA 1 000 000 in cash is deductible when it went into an account', () => {
+    expect(isVATDeductible(da(1_000_000), { paidInCash: true })).toBe(true);
+    expect(isVATDeductible(da(1_000_000.01), { paidInCash: true })).toBe(false);
+    expect(isVATDeductible(da(1_000_000.01), { paidInCash: true, paidIntoAccount: true })).toBe(true);
+    expect(isVATDeductible(da(1_000_000.01), { paidIntoAccount: true })).toBe(true);
+  });
 });
 
 describe('Stamp', () => {

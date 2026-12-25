@@ -52,7 +52,7 @@ What to know:
 
 ## VAT
 - `computeVAT(ht, rate?, year?)` — `rate`: `'normal' | 'reduced' | number`
-- `vatDue(collected, deductible)` · `isVATDeductible(invoiceTTC, { paidInCash? }?, year?): boolean` · `vatDeductibleProrata(inputVat, prorataPercent)` · `resolveVatRate(rate, year?): number`
+- `vatDue(collected, deductible)` · `isVATDeductible(invoiceTTC, { paidInCash?, paidIntoAccount? }?, year?): boolean` · `vatDeductibleProrata(inputVat, prorataPercent)` · `resolveVatRate(rate, year?): number`
 
 ## Stamp & registration
 - `computeStampDuty(amountPaidCash, year?)` · constants `STAMP_RECEIPT_FLAT`, `STAMP_DIMENSION`, `STAMP_EFFET`

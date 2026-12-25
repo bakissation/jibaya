@@ -26,11 +26,17 @@ export function vatDue(collected: Dinar, deductible: Dinar): Dinar {
 }
 
 /**
- * Whether input VAT on an invoice is deductible (Art. 30): an invoice paid in
- * cash whose TTC exceeds DA 1 000 000 is **not** deductible.
+ * Whether input VAT on an invoice is deductible (Art. 30): an invoice paid in cash whose TTC exceeds
+ * DA 1 000 000 is **not** deductible, unless the cash went into a bank or postal account (`paidIntoAccount`).
  */
-export function isVATDeductible(invoiceTTC: Dinar, options: { paidInCash?: boolean } = {}, year?: number): boolean {
-  if (!options.paidInCash) return true;
+export function isVATDeductible(
+  invoiceTTC: Dinar,
+  options: { paidInCash?: boolean; paidIntoAccount?: boolean } = {},
+  year?: number,
+): boolean {
+  // "Le droit à déduction est accordé lorsque le règlement [...] est effectué par un versement en espèces dans un
+  // compte bancaire ou postal."
+  if (!options.paidInCash || options.paidIntoAccount) return true;
   const cap = Dinar.fromDinars(getRates(year).vat.cashDeductibilityCap);
   return !invoiceTTC.greaterThan(cap);
 }
