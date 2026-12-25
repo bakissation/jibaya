@@ -130,6 +130,17 @@ describe('Helpers', () => {
     expect(corporateTaxDue(da(2_000_000), { regime: 'IFU', activity: 'services' }).due.toDinars()).toBe(240_000);
     expect(corporateTaxDue(da(100_000), { regime: 'IFU', activity: 'goods' }).due.toDinars()).toBe(30_000);
   });
+  it('corporateTaxDue applies the IBS minimum, whatever the result', () => {
+    const due = (profit: number) => corporateTaxDue(da(profit), { regime: 'IBS', activity: 'other' });
+    expect(due(1_000_000).due.toDinars()).toBe(260_000);
+    expect(due(38_461.54).due.toDinars()).toBe(10_000); // 26% is 10 000.0004
+    expect(due(38_461.56).due.toDinars()).toBe(10_000.01);
+    expect(due(10_000).due.toDinars()).toBe(10_000);
+    const loss = due(-500_000);
+    expect(loss.computed.isZero()).toBe(true);
+    expect(loss.minimum.toDinars()).toBe(10_000);
+    expect(loss.due.toDinars()).toBe(10_000);
+  });
   it('ibsInstallments: three of 30%, on 20 March, 20 June and 20 November', () => {
     const { acomptes, solde } = ibsInstallments(da(300_000));
     expect(acomptes.map(({ month, day }) => [month, day])).toEqual([[3, 20], [6, 20], [11, 20]]);

@@ -66,6 +66,7 @@ export const RATES_2026: RateSet = {
     tourism: 23,
     other: 26,
     reinvested: 10,
+    minimum: 10_000, // Art. 356-9
     withholding: { interest: 10, anonymousSecurities: 40, management: 20, foreignServices: 30 },
   },
 

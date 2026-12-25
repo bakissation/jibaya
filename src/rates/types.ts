@@ -45,6 +45,8 @@ export interface RateSet {
     tourism: number;
     other: number;
     reinvested: number;
+    /** The least that is owed for an exercise (DZD). */
+    minimum: number;
     withholding: { interest: number; anonymousSecurities: number; management: number; foreignServices: number };
   };
 

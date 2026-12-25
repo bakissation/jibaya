@@ -2,7 +2,7 @@ import { Dinar } from '@bakissation/dinar';
 import { computeIBS } from '../ibs.js';
 import { computeIFU } from '../ifu.js';
 import { getRates } from '../rates/index.js';
-import { floorToDinar, maxDinar, requireNonNegative } from '../internal.js';
+import { floorToDinar, maxDinar, requireAmount, requireNonNegative } from '../internal.js';
 import type { CorporateTax, IbsActivity, IfuActivity, InstallmentSchedule } from '../types.js';
 
 export type CorporateInput =
@@ -10,14 +10,17 @@ export type CorporateInput =
   | { regime: 'IFU'; activity: IfuActivity };
 
 /**
- * Corporate income tax due: computes IBS (on profit) or IFU (on turnover) and
- * applies the IFU minimum d'imposition (Art. 365 bis — DA 30 000, or DA 10 000
- * for auto-entrepreneurs). Returns the computed amount, the floor, and what's due.
+ * Corporate income tax due: computes IBS (on profit) or IFU (on turnover) and applies the minimum
+ * d'imposition: DA 10 000 for the IBS (Art. 356-9), DA 30 000 for the IFU, or DA 10 000 for auto-entrepreneurs
+ * (Art. 365 bis). Returns the computed amount, the floor, and what's due. The minimum of the IBS is owed "quel que
+ * soit le résultat réalisé": a loss, under 0, owes it too.
  */
 export function corporateTaxDue(base: Dinar, options: CorporateInput, year?: number): CorporateTax {
   if (options.regime === 'IBS') {
-    const computed = computeIBS(base, options.activity, { reinvested: options.reinvested }, year);
-    return { regime: 'IBS', computed, minimum: Dinar.zero(), due: computed };
+    const profit = maxDinar(requireAmount(base, 'base'), Dinar.zero());
+    const computed = computeIBS(profit, options.activity, { reinvested: options.reinvested }, year);
+    const minimum = Dinar.fromDinars(getRates(year).ibs.minimum);
+    return { regime: 'IBS', computed, minimum, due: maxDinar(computed, minimum) };
   }
   const computed = computeIFU(base, options.activity, year);
   const { ifu } = getRates(year);
