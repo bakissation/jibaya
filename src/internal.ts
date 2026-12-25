@@ -39,6 +39,11 @@ export function requireNonNegative(amount: Dinar, label: string): Dinar {
   return amount;
 }
 
+/** "Arrondi au dinar inférieur", for an amount that is not negative. */
+export function floorToDinar(amount: Dinar): Dinar {
+  return Dinar.fromCentimes(amount.toCentimes() - (amount.toCentimes() % 100));
+}
+
 /**
  * The whole-number ratio a float stands for: 100 + 12.96 is 11296 / 100, 56 / 12 is 14 / 3.
  * A decimal is tried first, since a long one lies too close to simpler ratios to be told apart.

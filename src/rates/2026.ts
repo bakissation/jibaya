@@ -162,5 +162,7 @@ export const RATES_2026: RateSet = {
     tobaccoCigarsPerBox: 15,
   },
 
-  acomptes: { rate: 30, count: 2 },
+  // Art. 356-2 CIDTA: "trois (3) versements d'acomptes", "au plus tard, le 20 mars, le 20 juin et le 20 novembre";
+  // 356-3: "égal à 30 % de l'impôt afférent au bénéfice du dernier exercice clos".
+  acomptes: { rate: 30, dueOn: [{ month: 3, day: 20 }, { month: 6, day: 20 }, { month: 11, day: 20 }] },
 };

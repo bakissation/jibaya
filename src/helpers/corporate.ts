@@ -2,7 +2,7 @@ import { Dinar } from '@bakissation/dinar';
 import { computeIBS } from '../ibs.js';
 import { computeIFU } from '../ifu.js';
 import { getRates } from '../rates/index.js';
-import { maxDinar } from '../internal.js';
+import { floorToDinar, maxDinar, requireNonNegative } from '../internal.js';
 import type { CorporateTax, IbsActivity, IfuActivity, InstallmentSchedule } from '../types.js';
 
 export type CorporateInput =
@@ -28,12 +28,15 @@ export function corporateTaxDue(base: Dinar, options: CorporateInput, year?: num
 }
 
 /**
- * Provisional-acompte schedule (Art. 355): two acomptes of 30% of the reference
- * (prior-year) tax, with the balance (solde de liquidation) settled afterwards.
+ * The acomptes of the IBS paid during a year (Art. 356-2 and 356-3): three of 30% of the tax on the last closed
+ * exercise, "arrondi au dinar inférieur", with the last day to pay each. `solde` is what they leave of that same
+ * tax, down to the dinar too (Art. 356-6); the balance really owed is the one of the tax of the year.
  */
 export function ibsInstallments(referenceTax: Dinar, year?: number): InstallmentSchedule {
-  const { acomptes: cfg } = getRates(year);
-  const acompte = referenceTax.percentage(cfg.rate);
-  const acomptes = Array.from({ length: cfg.count }, () => acompte);
-  return { acomptes, solde: referenceTax.subtract(Dinar.sum(acomptes)) };
+  requireNonNegative(referenceTax, 'referenceTax');
+  const { rate, dueOn } = getRates(year).acomptes;
+  const amount = floorToDinar(referenceTax.percentage(rate, 'floor'));
+  const acomptes = dueOn.map(({ month, day }) => ({ month, day, amount }));
+  const paid = Dinar.sum(acomptes.map((acompte) => acompte.amount));
+  return { acomptes, solde: floorToDinar(referenceTax.subtract(paid)) };
 }

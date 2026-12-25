@@ -99,8 +99,15 @@ export interface CorporateTax {
   due: Dinar;
 }
 
+/** An acompte of the IBS and the last day to pay it. */
+export interface Installment {
+  month: number;
+  day: number;
+  amount: Dinar;
+}
+
 /** Provisional-acompte schedule from {@link ibsInstallments}. */
 export interface InstallmentSchedule {
-  acomptes: Dinar[];
+  acomptes: Installment[];
   solde: Dinar;
 }

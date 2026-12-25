@@ -76,7 +76,7 @@ What to know:
   - `btph` adds the building trades: paid leave and bad weather for the employer, and 0.375% of bad weather withheld from the employee (`badWeatherEmployee`). It comes off after the tax, because Art. 73 CIDTA takes only pension and social insurance off the taxable salary.
   - `grossFromNet` gives the highest salary with that net: the base is cut to DA 10, so two salaries may leave the same one.
 - `invoice(input, year?): Invoice` · `ttcToHt(ttc, rate?, year?): Invoice` · `vatReturn({ collected, deductible }): VatReturn`
-- `corporateTaxDue(base, input, year?): CorporateTax` · `ibsInstallments(referenceTax, year?): InstallmentSchedule`
+- `corporateTaxDue(base, input, year?): CorporateTax` · `ibsInstallments(referenceTax, year?): InstallmentSchedule` (→ `{ acomptes: { month, day, amount }[], solde }`)
 - `dividendNet` · `interestNet` · `capitalGainNet` · `rentalIncomeNet` (→ `Dinar`)
 - `propertyTransferDuties(price, { kind? }?, year?): TransferCost` · `annualPropertyTax(valeurLocative, options?, year?): Dinar`
 - `selfEmployedAnnual(income, options?, year?): SelfEmployedResult` · `amountDueWithPenalties(taxDue, options?, year?): AmountDue`

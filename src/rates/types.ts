@@ -142,8 +142,9 @@ export interface RateSet {
     tobaccoCigarsPerBox: number;
   };
 
+  /** The acomptes of the IBS (Art. 356): the share of the reference tax (%) and the last day of each. */
   acomptes: {
     rate: number;
-    count: number;
+    dueOn: readonly { month: number; day: number }[];
   };
 }

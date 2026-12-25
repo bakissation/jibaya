@@ -16,6 +16,7 @@ export type {
   TransferCost,
   AmountDue,
   CorporateTax,
+  Installment,
   InstallmentSchedule,
 } from './types.js';
 export { getRates, supportedYears, LATEST_YEAR, RATES_2025, RATES_2026, type RateSet, type Bracket } from './rates/index.js';

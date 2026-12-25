@@ -23,7 +23,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | IBS 19/23/26%, reinvested 10%, withholding 10/40/20/30 | Art. 150 |
 | IFU 5/12/0.5% | Art. 282 sexies |
 | IFU minimum d'imposition (30 000 / 10 000 DA) | Art. 365 bis |
-| Acomptes provisionnels (2 × 30% + solde) | Art. 355 |
+| IBS acomptes: three of 30%, on 20 March, 20 June and 20 November, down to the dinar | Art. 356-2, 356-3 |
 | Taxe foncière bâti 3/11%, non-bâti 5/7/10/3% | Art. 261 |
 | Amortissement linéaire / dégressif (1.5/2/2.5) / progressif | Art. 174 |
 | Recovery penalty 10% + 3%/mo cap 25% | Art. 402 |

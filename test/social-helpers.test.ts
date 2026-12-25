@@ -126,12 +126,21 @@ describe('Helpers', () => {
     expect(vatReturn({ collected: da(50_000), deductible: da(30_000) }).due.toDinars()).toBe(20_000);
     expect(vatReturn({ collected: da(30_000), deductible: da(50_000) }).creditCarried.toDinars()).toBe(20_000);
   });
-  it('corporateTaxDue applies the IFU minimum; ibsInstallments splits 30/30 + solde', () => {
+  it('corporateTaxDue applies the IFU minimum', () => {
     expect(corporateTaxDue(da(2_000_000), { regime: 'IFU', activity: 'services' }).due.toDinars()).toBe(240_000);
     expect(corporateTaxDue(da(100_000), { regime: 'IFU', activity: 'goods' }).due.toDinars()).toBe(30_000);
-    const sched = ibsInstallments(da(300_000));
-    expect(sched.acomptes.map((a) => a.toDinars())).toEqual([90_000, 90_000]);
-    expect(sched.solde.toDinars()).toBe(120_000);
+  });
+  it('ibsInstallments: three of 30%, on 20 March, 20 June and 20 November', () => {
+    const { acomptes, solde } = ibsInstallments(da(300_000));
+    expect(acomptes.map(({ month, day }) => [month, day])).toEqual([[3, 20], [6, 20], [11, 20]]);
+    expect(acomptes.map(({ amount }) => amount.toDinars())).toEqual([90_000, 90_000, 90_000]);
+    expect(solde.toDinars()).toBe(30_000);
+  });
+  it('ibsInstallments: down to the dinar', () => {
+    const { acomptes, solde } = ibsInstallments(da(1_000_001.99)); // 30% is 300 000.597
+    expect(acomptes.map(({ amount }) => amount.toDinars())).toEqual([300_000, 300_000, 300_000]);
+    expect(solde.toDinars()).toBe(100_001); // 100 001.99
+    expect(() => ibsInstallments(da(-1))).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
   });
   it('investment & property helpers', () => {
     expect(dividendNet(da(100_000)).toDinars()).toBe(90_000);
