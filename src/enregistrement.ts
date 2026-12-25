@@ -4,27 +4,30 @@ import { getRates } from './rates/index.js';
 import { monthsBegun, requireNonNegative } from './internal.js';
 import type { RegistrationKind } from './types.js';
 
+const RATE_NAMES = {
+  'property-sale': 'propertySale',
+  donation: 'donation',
+  'succession-close-family': 'successionCloseFamily',
+  'succession-others': 'succession',
+  'share-transfer': 'shareTransfer',
+  'real-estate-exchange': 'realEstateExchange',
+  'company-contribution': 'companyContribution',
+} as const satisfies Record<RegistrationKind, string>;
+
 /**
- * Proportional registration duty (Code de l'Enregistrement): property sale 5%
- * (Art. 252), donation/succession 5% (Art. 231), share transfer 2.5% (Art. 218),
- * real-estate exchange 2.5% (Art. 226), company contribution 1% (Art. 250).
+ * Proportional registration duty (Code de l'Enregistrement): property sale 5% (Art. 252), donation 5% (Art. 231),
+ * succession 3% for an ascendant, a descendant or the spouse and 5% for others (Art. 236), share transfer 2.5%
+ * (Art. 218), real-estate exchange 2.5% (Art. 226), company contribution 1% (Art. 250).
+ *
+ * For a succession, `amount` is "la part nette revenant à chaque ayant droit". Not covered: the donations that are
+ * exempt, as between parents and children or spouses (231), and for a succession the home of the deceased, the 3% on
+ * the assets of a business that the heirs carry on (236) and the 10% less for each child (238).
  */
 export function computeRegistrationDuty(amount: Dinar, kind: RegistrationKind, year: number): Dinar {
   requireNonNegative(amount, 'amount');
   const { enregistrement } = getRates(year);
-  const rate =
-    kind === 'property-sale'
-      ? enregistrement.propertySale
-      : kind === 'donation'
-        ? enregistrement.donation
-        : kind === 'succession'
-          ? enregistrement.succession
-          : kind === 'share-transfer'
-            ? enregistrement.shareTransfer
-            : kind === 'real-estate-exchange'
-              ? enregistrement.realEstateExchange
-              : enregistrement.companyContribution;
-  return amount.percentage(rate);
+  if (!Object.hasOwn(RATE_NAMES, kind)) throw new JibayaError(`Unknown kind: ${String(kind)}`, 'UNKNOWN_CATEGORY');
+  return amount.percentage(enregistrement[RATE_NAMES[kind]]);
 }
 
 /** A fixed registration duty (droit fixe, Art. 207–212 bis): 10 / 500 / 1 500 / 3 000 / 1 500 000 DA. */

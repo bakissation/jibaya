@@ -110,6 +110,7 @@ export const RATES_2026: RateSet = {
   enregistrement: {
     propertySale: 5,
     donation: 5,
+    successionCloseFamily: 3,
     succession: 5,
     shareTransfer: 2.5,
     realEstateExchange: 2.5,

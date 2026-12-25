@@ -20,7 +20,8 @@ export type IbsWithholdingKind =
 export type RegistrationKind =
   | 'property-sale'
   | 'donation'
-  | 'succession'
+  | 'succession-close-family'
+  | 'succession-others'
   | 'share-transfer'
   | 'real-estate-exchange'
   | 'company-contribution';

@@ -65,6 +65,10 @@ describe('what a Dinar refuses', () => {
   it('a name that is not in its list is UNKNOWN_CATEGORY', () => {
     expect(() => jibaya.droitGarantie(100, 'copper' as never, 2026)).toThrow(refused('UNKNOWN_CATEGORY'));
     expect(() => jibaya.registrationFixedDuty('low' as never, 2026)).toThrow(refused('UNKNOWN_CATEGORY'));
+    for (const kind of ['succession', 'toString', undefined]) {
+      const duty = () => jibaya.computeRegistrationDuty(Dinar.fromDinars(100), kind as never, 2026);
+      expect(duty, String(kind)).toThrow(refused('UNKNOWN_CATEGORY'));
+    }
   });
 });
 
@@ -147,6 +151,17 @@ describe('Registration', () => {
     expect(computeRegistrationDuty(da(1_000_000), 'share-transfer', 2026).toDinars()).toBe(25_000);
     expect(computeRegistrationDuty(da(1_000_000), 'company-contribution', 2026).toDinars()).toBe(10_000);
     expect(registrationFixedDuty('standard', 2026).toDinars()).toBe(500);
+  });
+  it('a succession pays 3% for an ascendant, a descendant or the spouse, and 5% for others', () => {
+    for (const year of jibaya.supportedYears()) {
+      const duty = (kind: jibaya.RegistrationKind) => computeRegistrationDuty(da(1_000_000), kind, year).toDinars();
+      expect(duty('succession-close-family')).toBe(30_000);
+      expect(duty('succession-others')).toBe(50_000);
+      expect(duty('donation')).toBe(50_000);
+      expect(duty('real-estate-exchange')).toBe(25_000);
+    }
+    const transfer = jibaya.propertyTransferDuties(da(1_000_000), { kind: 'succession-close-family' }, 2026);
+    expect(transfer.registration.toDinars()).toBe(30_000);
   });
   it('late registration: 10% for the first 30 days, then 3% a month begun, 25% at most', () => {
     const penalty = (months: number) => lateRegistrationPenalty(da(100_000), months, 2026).toDinars();

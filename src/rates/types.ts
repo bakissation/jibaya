@@ -98,6 +98,9 @@ export interface RateSet {
   enregistrement: {
     propertySale: number;
     donation: number;
+    /** Succession, for an ascendant, a descendant or the spouse. */
+    successionCloseFamily: number;
+    /** Succession, for any other heir. */
     succession: number;
     shareTransfer: number;
     realEstateExchange: number;

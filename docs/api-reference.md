@@ -56,7 +56,7 @@ What to know:
 
 ## Stamp & registration
 - `computeStampDuty(amountPaidCash, year)` · constants `STAMP_RECEIPT_FLAT`, `STAMP_DIMENSION`, `STAMP_EFFET`
-- `computeRegistrationDuty(amount, kind, year)`: `'property-sale' | 'donation' | 'succession' | 'share-transfer' | 'real-estate-exchange' | 'company-contribution'`
+- `computeRegistrationDuty(amount, kind, year)`: `'property-sale' | 'donation' | 'succession-close-family' | 'succession-others' | 'share-transfer' | 'real-estate-exchange' | 'company-contribution'`
 - `registrationFixedDuty(tier, year)`: `'simple' | 'standard' | 'mid' | 'high' | 'major'`
 - `lateRegistrationPenalty(duty, monthsLate, year)`
 

@@ -101,6 +101,8 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `STAMP_EFFET`, and `timbre.effet` in the rates | DA 233 | DA 500, since LF 2025 |
 | A VAT rate under 0 or over 100 | taken | `INVALID_INPUT` |
 | `selfEmployedAnnual`, under the IFU | CASNOS on the whole turnover: 1 000 000 of services gives 150 000 | on 25% of it for goods, 35% for services: 52 500 |
+| `computeRegistrationDuty`, `propertyTransferDuties` | `'succession'`, 5% whoever inherits | `'succession-close-family'` for an ascendant, a descendant or the spouse, 3% (Art. 236), and `'succession-others'`, 5% |
+| A `kind` of registration that is not in the list | 1%, as a contribution to a company | `JibayaError`, `UNKNOWN_CATEGORY` |
 | An amount that is missing, where a negative one is refused | `TypeError` | `JibayaError`, `INVALID_INPUT` |
 | A result too large for a `Dinar`, a rate or a delay that is not a number | `MoneyError` | `JibayaError`, `INVALID_INPUT` |
 | `droitGarantie` of an unknown metal, `registrationFixedDuty` of an unknown tier | `MoneyError` | `JibayaError`, `UNKNOWN_CATEGORY` |
