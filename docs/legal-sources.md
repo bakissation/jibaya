@@ -44,7 +44,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Rule | Article |
 |---|---|
 | Timbre de quittance (cash stamp) 1/1.5/2%, floor 5 DA | Art. 100 Code du Timbre |
-| Timbre de dimension 30 DA / effet 233 DA | Art. 58–70 / 86 |
+| Timbre de dimension 30 DA / effet payable at a bank 500 DA | Art. 58 / 86, by LF 2025 art. 43 |
 | Registration: sale 5 / shares 2.5 / apport 1% | Art. 252 / 218 / 250 Code de l'Enregistrement |
 | Late registration: 10% for 30 days, then 3% a month begun, 25% at most | Art. 93 |
 | Droits fixes (10/500/1500/3000/1.5M DA) | Art. 207–212 bis |

@@ -109,7 +109,7 @@ describe('Stamp', () => {
   it('fixed stamp constants', () => {
     expect(STAMP_RECEIPT_FLAT.toDinars()).toBe(50);
     expect(STAMP_DIMENSION.toDinars()).toBe(30);
-    expect(STAMP_EFFET.toDinars()).toBe(233);
+    expect(STAMP_EFFET.toDinars()).toBe(500);
   });
 });
 

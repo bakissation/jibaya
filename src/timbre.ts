@@ -28,5 +28,5 @@ export function computeStampDuty(amountPaidCash: Dinar, year: number): Dinar {
 export const STAMP_RECEIPT_FLAT: Dinar = Dinar.fromDinars(50);
 /** Timbre de dimension, demi-feuille (Art. 58–70): DA 30. */
 export const STAMP_DIMENSION: Dinar = Dinar.fromDinars(30);
-/** Fixed stamp on effets de commerce (Art. 86): DA 233. */
-export const STAMP_EFFET: Dinar = Dinar.fromDinars(233);
+/** Fixed stamp on effets de commerce payable at a bank or a postal account (Art. 86, by LF 2025 art. 43): DA 500. */
+export const STAMP_EFFET: Dinar = Dinar.fromDinars(500);
