@@ -71,6 +71,15 @@ describe('VAT', () => {
     expect(isVATDeductible(da(1_200_000), { paidInCash: false })).toBe(true);
     expect(vatDeductibleProrata(da(100_000), 80).toDinars()).toBe(80_000);
   });
+  it('a credit note is a minus, to the same centime as its invoice', () => {
+    expect(computeVAT(da(-100_000)).toDinars()).toBe(-19_000);
+    expect(computeVAT(da(-0.5), 9).toDinars()).toBe(-0.05); // 0.045, half-up
+    expect(vatDeductibleProrata(da(-100_000), 61.2).toDinars()).toBe(-62_000);
+    const back = jibaya.invoice({ lines: [{ ht: da(1_000) }, { ht: da(-1_500) }] });
+    expect(back.ttc.toDinars()).toBe(-595);
+    expect(() => computeStampDuty(da(-595))).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+    expect(() => computeVAT(undefined as unknown as Dinar)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+  });
   it('the prorata goes up to the unit', () => {
     const deductible = (percent: number) => vatDeductibleProrata(da(100_000), percent).toDinars();
     expect(deductible(61)).toBe(61_000);
