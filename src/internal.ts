@@ -44,6 +44,12 @@ export function floorToDinar(amount: Dinar): Dinar {
   return Dinar.fromCentimes(amount.toCentimes() - (amount.toCentimes() % 100));
 }
 
+/** Up to the unit, past the noise of a division: 0.07 × 100 is 7.000000000000001 and stays 7. */
+export function ceilToUnit(value: number): number {
+  const unit = Math.round(value);
+  return Math.abs(value - unit) <= Math.abs(value) * 4 * Number.EPSILON ? unit : Math.ceil(value);
+}
+
 /**
  * The whole-number ratio a float stands for: 100 + 12.96 is 11296 / 100, 56 / 12 is 14 / 3.
  * A decimal is tried first, since a long one lies too close to simpler ratios to be told apart.

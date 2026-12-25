@@ -34,7 +34,6 @@ describe('what a Dinar refuses', () => {
       computeVAT: () => jibaya.computeVAT(most, 1e9),
       vatDue: () => jibaya.vatDue(most, most.negate()),
       vatReturn: () => jibaya.vatReturn({ collected: most, deductible: most.negate() }),
-      vatDeductibleProrata: () => jibaya.vatDeductibleProrata(most, 200),
       amountDueWithPenalties: () => jibaya.amountDueWithPenalties(most),
       invoice: () => jibaya.invoice({ ht: most }),
       ttcToHt: () => jibaya.ttcToHt(most, -50),
@@ -71,6 +70,18 @@ describe('VAT', () => {
     expect(isVATDeductible(da(1_200_000), { paidInCash: true })).toBe(false);
     expect(isVATDeductible(da(1_200_000), { paidInCash: false })).toBe(true);
     expect(vatDeductibleProrata(da(100_000), 80).toDinars()).toBe(80_000);
+  });
+  it('the prorata goes up to the unit', () => {
+    const deductible = (percent: number) => vatDeductibleProrata(da(100_000), percent).toDinars();
+    expect(deductible(61)).toBe(61_000);
+    expect(deductible(61.000001)).toBe(62_000);
+    expect(deductible(61.2)).toBe(62_000);
+    expect(deductible(99.01)).toBe(100_000);
+    expect(deductible(0)).toBe(0);
+    expect(deductible(0.07 * 100)).toBe(7_000); // the float is 7.000000000000001
+    for (const percent of [-1, -0.5, 100.5, NaN]) {
+      expect(() => deductible(percent), String(percent)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+    }
   });
   it('more than DA 1 000 000 in cash is deductible when it went into an account', () => {
     expect(isVATDeductible(da(1_000_000), { paidInCash: true })).toBe(true);

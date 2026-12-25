@@ -92,6 +92,7 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `corporateTaxDue`, IBS | no minimum, a loss refused | DA 10 000 at least, a loss included (Art. 356-9) |
 | `ibsInstallments` | two `acomptes` of 30%, as amounts, to the centime | three, each `{ month, day, amount }`, down to the dinar: 300 000 gives 90 000 on 20 March, 20 June and 20 November |
 | `RATES_2026.acomptes` (and 2025) | `{ rate, count }` | `{ rate, dueOn }` |
+| `vatDeductibleProrata` | the percentage as given: 61.2 deducts 61.2% | up to the unit (Art. 39 of the CTCA): 62%. Under 0 or over 100, `INVALID_INPUT` |
 | An amount that is missing, where a negative one is refused | `TypeError` | `JibayaError`, `INVALID_INPUT` |
 | A result too large for a `Dinar`, a rate or a delay that is not a number | `MoneyError` | `JibayaError`, `INVALID_INPUT` |
 | `droitGarantie` of an unknown metal, `registrationFixedDuty` of an unknown tier | `MoneyError` | `JibayaError`, `UNKNOWN_CATEGORY` |

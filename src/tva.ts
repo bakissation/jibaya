@@ -1,6 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
 import { getRates } from './rates/index.js';
-import { guard, requireNonNegative } from './internal.js';
+import { JibayaError } from './errors.js';
+import { ceilToUnit, guard, requireNonNegative } from './internal.js';
 import type { VatRate } from './types.js';
 
 /** Resolve a {@link VatRate} to a numeric percentage for a given year. */
@@ -41,8 +42,14 @@ export function isVATDeductible(
   return !invoiceTTC.greaterThan(cap);
 }
 
-/** Deductible portion of input VAT under the prorata régime (Art. 39–40). */
+/**
+ * Deductible portion of input VAT under the prorata régime (Art. 39 and 40), for a percentage from 0 to 100.
+ * "Le pourcentage dégagé est arrondi à l'unité immédiatement supérieure": 61.2 deducts 62%, 61 stays 61%.
+ */
 export function vatDeductibleProrata(inputVat: Dinar, prorataPercent: number): Dinar {
   requireNonNegative(inputVat, 'inputVat');
-  return guard('inputVat', () => inputVat.percentage(prorataPercent));
+  if (!(prorataPercent >= 0 && prorataPercent <= 100)) {
+    throw new JibayaError('prorataPercent must be from 0 to 100', 'INVALID_INPUT');
+  }
+  return inputVat.percentage(ceilToUnit(prorataPercent));
 }
