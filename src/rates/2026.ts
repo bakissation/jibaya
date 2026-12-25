@@ -104,7 +104,7 @@ export const RATES_2026: RateSet = {
     quittanceExemptBelow: 300,
     receiptFlat: 50,
     dimension: 30,
-    effet: 233,
+    effet: 500,
   },
 
   enregistrement: {

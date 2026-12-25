@@ -113,6 +113,16 @@ describe('Stamp', () => {
     expect(STAMP_DIMENSION.toDinars()).toBe(30);
     expect(STAMP_EFFET.toDinars()).toBe(500);
   });
+  it('each fixed stamp is the one of the rates, both years', () => {
+    const names = Object.keys(jibaya).filter((name) => name.startsWith('STAMP_'));
+    expect(names.sort()).toEqual(['STAMP_DIMENSION', 'STAMP_EFFET', 'STAMP_RECEIPT_FLAT']);
+    for (const year of jibaya.supportedYears()) {
+      const { receiptFlat, dimension, effet } = jibaya.getRates(year).timbre;
+      expect(receiptFlat, String(year)).toBe(STAMP_RECEIPT_FLAT.toDinars());
+      expect(dimension, String(year)).toBe(STAMP_DIMENSION.toDinars());
+      expect(effet, String(year)).toBe(STAMP_EFFET.toDinars());
+    }
+  });
 });
 
 describe('Registration', () => {
