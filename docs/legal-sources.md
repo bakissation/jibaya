@@ -28,7 +28,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | IBS acomptes: three of 30%, on 20 March, 20 June and 20 November, down to the dinar | Art. 356-2, 356-3 |
 | Taxe foncière bâti 3/11%, non-bâti 5/7/10/3% | Art. 261 |
 | Amortissement linéaire / dégressif (1.5/2/2.5) / progressif | Art. 174 |
-| Recovery penalty 10% + 3%/mo cap 25% | Art. 402 |
+| Recovery penalty: 10%, then 3% a month begun, 25% at most; 15% with a late declaration, within the month | Art. 402-2 |
 | **TAP — ABOLISHED** (do not compute) | Art. 220–231 (abrogés, LF 2024) |
 
 ## VAT — Code des TCA

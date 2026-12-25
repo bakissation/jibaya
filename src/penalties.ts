@@ -1,12 +1,16 @@
 import { Dinar } from '@bakissation/dinar';
+import { JibayaError } from './errors.js';
 import { getRates } from './rates/index.js';
-import { guard, requireNonNegative } from './internal.js';
+import { monthsBegun, requireNonNegative } from './internal.js';
 
 /**
- * Recovery penalty on a late tax payment (CIDTA Art. 402): 10% once the due date
- * passes, plus 3% per month (or fraction) of further delay, with the total capped
- * at 25%. If it cumulates with a late-declaration penalty, the combined rate is
- * reduced to 15% (when declaration + payment are cured by month-end).
+ * Recovery penalty on a late tax payment (CIDTA Art. 402-2, CTCA Art. 140): 10% once the due date passes, plus 3% for
+ * each month, or part of one, 25% at most. `monthsLate` counts from the day the 3% starts: the first of the month
+ * after the due date (402-2), or of the second month after it for the VAT (140).
+ *
+ * With a late declaration too, both penalties are brought down to 15% "à condition que le dépôt de la déclaration et
+ * le paiement interviennent au plus tard le dernier jour du mois de l'exigibilité": `lateDeclarationCumul` and a
+ * month of delay do not go together.
  */
 export function computeLatePaymentPenalty(
   taxDue: Dinar,
@@ -15,10 +19,12 @@ export function computeLatePaymentPenalty(
 ): Dinar {
   requireNonNegative(taxDue, 'taxDue');
   const { penalties } = getRates(year);
-  const months = Math.max(0, Math.floor(options.monthsLate ?? 0));
-  let pct = Math.min(penalties.recoveryBase + penalties.recoveryMonthly * months, penalties.recoveryCap);
-  if (options.lateDeclarationCumul) pct = penalties.recoveryDeclarationCumul;
-  return guard('monthsLate', () => taxDue.percentage(pct));
+  const months = monthsBegun(options.monthsLate ?? 0, 'monthsLate');
+  if (options.lateDeclarationCumul) {
+    if (months > 0) throw new JibayaError('the rate of 15% ends with the month of the due date', 'INVALID_INPUT');
+    return taxDue.percentage(penalties.recoveryDeclarationCumul);
+  }
+  return taxDue.percentage(Math.min(penalties.recoveryBase + penalties.recoveryMonthly * months, penalties.recoveryCap));
 }
 
 /**

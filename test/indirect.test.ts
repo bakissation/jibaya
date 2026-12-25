@@ -139,6 +139,21 @@ describe('Penalties', () => {
     expect(computeLatePaymentPenalty(da(100_000), { monthsLate: 10 }).toDinars()).toBe(25_000);
     expect(computeLatePaymentPenalty(da(100_000), { lateDeclarationCumul: true }).toDinars()).toBe(15_000);
   });
+  it('late payment: a month begun counts', () => {
+    const penalty = (monthsLate?: number) => computeLatePaymentPenalty(da(100_000), { monthsLate }).toDinars();
+    expect(penalty()).toBe(10_000);
+    expect(penalty(0)).toBe(10_000);
+    expect(penalty(0.1)).toBe(13_000);
+    expect(penalty(1)).toBe(13_000);
+    expect(penalty(4.5)).toBe(25_000);
+    expect(() => penalty(-1)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+  });
+  it('late payment: 15% with a late declaration, only when both are done within the month', () => {
+    const cumul = (monthsLate: number) =>
+      computeLatePaymentPenalty(da(100_000), { monthsLate, lateDeclarationCumul: true }).toDinars();
+    expect(cumul(0)).toBe(15_000);
+    expect(() => cumul(1)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+  });
   it('insufficiency 10/15/25 tiers', () => {
     expect(computeInsufficiencyPenalty(da(40_000)).toDinars()).toBe(4_000);
     expect(computeInsufficiencyPenalty(da(100_000)).toDinars()).toBe(15_000);
