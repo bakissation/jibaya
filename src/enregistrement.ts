@@ -9,7 +9,7 @@ import type { RegistrationKind } from './types.js';
  * (Art. 252), donation/succession 5% (Art. 231), share transfer 2.5% (Art. 218),
  * real-estate exchange 2.5% (Art. 226), company contribution 1% (Art. 250).
  */
-export function computeRegistrationDuty(amount: Dinar, kind: RegistrationKind, year?: number): Dinar {
+export function computeRegistrationDuty(amount: Dinar, kind: RegistrationKind, year: number): Dinar {
   requireNonNegative(amount, 'amount');
   const { enregistrement } = getRates(year);
   const rate =
@@ -30,7 +30,7 @@ export function computeRegistrationDuty(amount: Dinar, kind: RegistrationKind, y
 /** A fixed registration duty (droit fixe, Art. 207–212 bis): 10 / 500 / 1 500 / 3 000 / 1 500 000 DA. */
 export function registrationFixedDuty(
   tier: 'simple' | 'standard' | 'mid' | 'high' | 'major',
-  year?: number,
+  year: number,
 ): Dinar {
   const { fixed } = getRates(year).enregistrement;
   if (fixed[tier] === undefined) throw new JibayaError(`Unknown tier: ${tier}`, 'UNKNOWN_CATEGORY');
@@ -42,7 +42,7 @@ export function registrationFixedDuty(
  * each month, or part of one, 25% of the duty at most. `monthsLate` counts from the end of these 30 days: 0 within
  * them.
  */
-export function lateRegistrationPenalty(duty: Dinar, monthsLate: number, year?: number): Dinar {
+export function lateRegistrationPenalty(duty: Dinar, monthsLate: number, year: number): Dinar {
   requireNonNegative(duty, 'duty');
   const { enregistrement } = getRates(year);
   const months = monthsBegun(monthsLate, 'monthsLate');

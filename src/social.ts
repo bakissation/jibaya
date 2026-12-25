@@ -3,7 +3,7 @@ import { getRates } from './rates/index.js';
 import { maxDinar, minDinar, requireNonNegative } from './internal.js';
 
 /** Employee social-security contribution (CNAS): 9% of the gross salary (décret exécutif 15-236). */
-export function cnasEmployee(gross: Dinar, year?: number): Dinar {
+export function cnasEmployee(gross: Dinar, year: number): Dinar {
   requireNonNegative(gross, 'gross');
   return gross.percentage(getRates(year).social.cnasEmployee);
 }
@@ -13,7 +13,7 @@ export function cnasEmployee(gross: Dinar, year?: number): Dinar {
  * branch (décret exécutif 15-236), plus a 0.375% surcharge in BTPH sectors managed by CACOBATPH. The other
  * 0.5% of that fund, for housing, is {@link fnpos}.
  */
-export function cnasEmployer(gross: Dinar, options: { btph?: boolean } = {}, year?: number): Dinar {
+export function cnasEmployer(gross: Dinar, options: { btph?: boolean } = {}, year: number): Dinar {
   requireNonNegative(gross, 'gross');
   const { social } = getRates(year);
   let rate = social.cnasEmployer + social.socialFund;
@@ -22,7 +22,7 @@ export function cnasEmployer(gross: Dinar, options: { btph?: boolean } = {}, yea
 }
 
 /** Housing-fund contribution (FNPOS), paid by the employer: 0.5% of gross (décret exécutif 94-186, art. 3). */
-export function fnpos(gross: Dinar, year?: number): Dinar {
+export function fnpos(gross: Dinar, year: number): Dinar {
   requireNonNegative(gross, 'gross');
   return gross.percentage(getRates(year).social.fnpos);
 }
@@ -30,7 +30,7 @@ export function fnpos(gross: Dinar, year?: number): Dinar {
 /** Per-branch breakdown of the CNAS contribution (employer + employee shares). */
 export function cnasBreakdown(
   gross: Dinar,
-  year?: number,
+  year: number,
 ): { branch: string; employer: Dinar; employee: Dinar }[] {
   requireNonNegative(gross, 'gross');
   return getRates(year).social.cnasBranches.map((b) => ({
@@ -44,7 +44,7 @@ export function cnasBreakdown(
  * CASNOS contribution for the self-employed: 15% of annual income, taken on the
  * income clamped to the DA 216 000 – 4 320 000 band.
  */
-export function casnos(annualIncome: Dinar, year?: number): Dinar {
+export function casnos(annualIncome: Dinar, year: number): Dinar {
   requireNonNegative(annualIncome, 'annualIncome');
   const { social } = getRates(year);
   const floor = Dinar.fromDinars(social.casnosMinIncome);
@@ -54,7 +54,7 @@ export function casnos(annualIncome: Dinar, year?: number): Dinar {
 }
 
 /** CACOBATPH paid-leave contribution for BTPH employers: 12.21% of gross (décret 97-46). */
-export function cacobatph(gross: Dinar, year?: number): Dinar {
+export function cacobatph(gross: Dinar, year: number): Dinar {
   requireNonNegative(gross, 'gross');
   return gross.percentage(getRates(year).social.cacobatph);
 }

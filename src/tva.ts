@@ -4,17 +4,21 @@ import { JibayaError } from './errors.js';
 import { ceilToUnit, guard, requireAmount } from './internal.js';
 import type { VatRate } from './types.js';
 
-/** Resolve a {@link VatRate} to a numeric percentage for a given year. */
+/** Resolve a {@link VatRate} to a numeric percentage. A name has a rate each year; a number needs no year. */
+export function resolveVatRate(rate: number): number;
+export function resolveVatRate(rate: VatRate, year: number): number;
 export function resolveVatRate(rate: VatRate, year?: number): number {
   if (typeof rate === 'number') return rate;
-  const { vat } = getRates(year);
+  const { vat } = getRates(year as number);
   return rate === 'reduced' ? vat.reduced : vat.normal;
 }
 
 /** VAT on an HT (pre-tax) amount (Art. 21/23 CTCA): 19% normal, 9% reduced. A credit note is an amount under 0. */
-export function computeVAT(ht: Dinar, rate: VatRate = 'normal', year?: number): Dinar {
+export function computeVAT(ht: Dinar, rate: number): Dinar;
+export function computeVAT(ht: Dinar, rate: VatRate, year: number): Dinar;
+export function computeVAT(ht: Dinar, rate: VatRate, year?: number): Dinar {
   requireAmount(ht, 'ht');
-  return guard('ht', () => ht.percentage(resolveVatRate(rate, year)));
+  return guard('ht', () => ht.percentage(resolveVatRate(rate, year as number)));
 }
 
 /**
@@ -33,13 +37,12 @@ export function vatDue(collected: Dinar, deductible: Dinar): Dinar {
 export function isVATDeductible(
   invoiceTTC: Dinar,
   options: { paidInCash?: boolean; paidIntoAccount?: boolean } = {},
-  year?: number,
+  year: number,
 ): boolean {
+  const cap = Dinar.fromDinars(getRates(year).vat.cashDeductibilityCap);
   // "Le droit à déduction est accordé lorsque le règlement [...] est effectué par un versement en espèces dans un
   // compte bancaire ou postal."
-  if (!options.paidInCash || options.paidIntoAccount) return true;
-  const cap = Dinar.fromDinars(getRates(year).vat.cashDeductibilityCap);
-  return !invoiceTTC.greaterThan(cap);
+  return !options.paidInCash || options.paidIntoAccount === true || !invoiceTTC.greaterThan(cap);
 }
 
 /**

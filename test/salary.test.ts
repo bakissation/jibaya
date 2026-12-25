@@ -89,10 +89,10 @@ describe('what the types of Rust make impossible', () => {
   it('an amount that a Dinar cannot hold is INVALID_INPUT, never a MoneyError', () => {
     const most = Dinar.fromCentimes(Number.MAX_SAFE_INTEGER);
     expect(() => arrearsIrg('0', '270000000000000', 3, person, on)).toThrow(code('INVALID_INPUT'));
-    expect(() => payroll(most)).toThrow(code('INVALID_INPUT'));
-    expect(() => grossFromNet(most)).toThrow(code('INVALID_INPUT'));
+    expect(() => payroll(most, {}, 2026)).toThrow(code('INVALID_INPUT'));
+    expect(() => grossFromNet(most, {}, 2026)).toThrow(code('INVALID_INPUT'));
     const half = { gross: da(40_000_000_000_000) };
-    expect(() => payrollBatch([half, half, half])).toThrow(code('INVALID_INPUT'));
+    expect(() => payrollBatch([half, half, half], 2026)).toThrow(code('INVALID_INPUT'));
     expect(cnas(most, on).employer.toCentimes()).toBe(2_251_799_813_685_248); // a quarter, rounded up
   });
 });

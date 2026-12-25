@@ -13,30 +13,28 @@ import { Dinar } from '@bakissation/dinar';
 import { computeIRG, computeIBS } from '@bakissation/jibaya';
 
 const taxable = Dinar.fromDinars(1_500_000);
-computeIRG(taxable).toDinars();   // 346800
-computeIRG(taxable).format();     // "346 800,00 DA"
+computeIRG(taxable, {}, 2026).toDinars();   // 346800
+computeIRG(taxable, {}, 2026).format();     // "346 800,00 DA"
 
-computeIBS(Dinar.fromDinars(1_000_000), 'production').format(); // "190 000,00 DA"
+computeIBS(Dinar.fromDinars(1_000_000), 'production', {}, 2026).format(); // "190 000,00 DA"
 ```
 
 ## Years and days
 
-Most functions take an optional **trailing** `year`. Omit it for the latest Loi de Finances year.
+Most functions take a **trailing** `year`, the one of the Loi de Finances. It has no default: an amount taxed by the text of another year would go unseen.
 
 ```ts
 import { computeDividendTax, LATEST_YEAR, supportedYears, getRates } from '@bakissation/jibaya';
 import { Dinar } from '@bakissation/dinar';
 
-computeDividendTax(Dinar.fromDinars(100_000));       // 10 000 — LF 2026 (default)
-computeDividendTax(Dinar.fromDinars(100_000), 2025); // 15 000 — LF 2025
-LATEST_YEAR;        // 2026
+computeDividendTax(Dinar.fromDinars(100_000), 2026); // 10 000, LF 2026
+computeDividendTax(Dinar.fromDinars(100_000), 2025); // 15 000, LF 2025
+LATEST_YEAR;        // 2026, for information
 supportedYears();   // [2025, 2026]
 getRates(2026).vat; // { normal: 19, reduced: 9, cashDeductibilityCap: 1000000 }
 ```
 
-An unknown year throws `JibayaError` with code `UNKNOWN_YEAR`.
-
-The tax on a salary has no default year: `computeSalaryIRG` and `computeOccasionalIncomeTax` ask for it, and for their options. What the law fixes about a salary goes by the day:
+An unknown year, or none, throws `JibayaError` with code `UNKNOWN_YEAR`. `computeSalaryIRG` and `computeOccasionalIncomeTax` ask for their options too. What the law fixes about a salary goes by the day:
 
 ```ts
 import { irgScale, minimumWage, monthlyIrg } from '@bakissation/jibaya';
@@ -55,11 +53,11 @@ A day that no text read covers throws `UNKNOWN_DAY`.
 import { payroll, invoice, vatReturn } from '@bakissation/jibaya';
 import { Dinar } from '@bakissation/dinar';
 
-const slip = payroll(Dinar.fromDinars(80_000));
+const slip = payroll(Dinar.fromDinars(80_000), {}, 2026);
 slip.net.format();          // "60 844,00 DA"
 slip.employerCost.format(); // "100 800,00 DA": 80 000 + 25.5% + 0.5% for housing (FNPOS)
 
-invoice({ ht: Dinar.fromDinars(100_000), paidInCash: true }).ttc.format(); // "121 380,00 DA"
+invoice({ ht: Dinar.fromDinars(100_000), paidInCash: true }, 2026).ttc.format(); // "121 380,00 DA"
 
 vatReturn({ collected: Dinar.fromDinars(50_000), deductible: Dinar.fromDinars(30_000) }).due.format(); // "20 000,00 DA"
 ```
@@ -76,6 +74,8 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 
 | | Version 2 | Version 3 |
 |---|---|---|
+| Every `year`, `getRates` included | 2026 when left out | always given: without it, `UNKNOWN_YEAR` |
+| `computeVAT`, `ttcToHt` | `(amount, rate?, year?)`, `'normal'` when the rate was left out | `(amount, rate, year)`; with a rate that is a number, `(amount, rate)` |
 | `computeSalaryIRG` | `(taxable, options?, year?)` | `(taxable, options, year)`: both required. Without them, `INVALID_INPUT` or `UNKNOWN_YEAR` |
 | Tax on a salary, `payroll` included | base and tax to the centime: 31 000 gives 587.13, 30 005 gives 4.62 | base cut to DA 10, tax to DA 0.10: 587.10 and 0 |
 | `computeOccasionalIncomeTax` | `(amount, options?, year?)`, 15% when `kind` was left out or unknown | `(amount, options, year)`: both required, an unknown `kind` is `UNKNOWN_CATEGORY` |

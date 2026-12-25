@@ -13,7 +13,7 @@ export function computeIBS(
   profit: Dinar,
   activity: IbsActivity,
   options: { reinvested?: Dinar } = {},
-  year?: number,
+  year: number,
 ): Dinar {
   requireNonNegative(profit, 'profit');
   const { ibs } = getRates(year);
@@ -39,7 +39,7 @@ export function computeIBS(
  * IBS withholding at source (Art. 150-2): 10% interest · 40% anonymous securities
  * · 20% management contracts · 30% foreign-company service contracts.
  */
-export function computeIBSWithholding(amount: Dinar, kind: IbsWithholdingKind, year?: number): Dinar {
+export function computeIBSWithholding(amount: Dinar, kind: IbsWithholdingKind, year: number): Dinar {
   requireNonNegative(amount, 'amount');
   const { withholding } = getRates(year).ibs;
   const rate =

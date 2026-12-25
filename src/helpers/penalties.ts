@@ -10,7 +10,7 @@ import type { Dinar } from '@bakissation/dinar';
 export function amountDueWithPenalties(
   taxDue: Dinar,
   options: { monthsLate?: number; lateDeclarationCumul?: boolean } = {},
-  year?: number,
+  year: number,
 ): AmountDue {
   const recoveryPenalty = computeLatePaymentPenalty(taxDue, options, year);
   return { principal: taxDue, recoveryPenalty, total: guard('taxDue', () => taxDue.add(recoveryPenalty)) };

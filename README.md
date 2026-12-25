@@ -20,15 +20,15 @@ Algerian fiscal rules are scattered across six codes and change every Loi de Fin
 import { Dinar } from '@bakissation/dinar';
 import { computeIRG, computeVAT, payroll, invoice } from '@bakissation/jibaya';
 
-computeIRG(Dinar.fromDinars(1_500_000)).format();      // → "346 800,00 DA" (Art. 104, LF 2026)
-computeVAT(Dinar.fromDinars(100_000)).format();        // → "19 000,00 DA" (19%, Art. 21 CTCA)
+computeIRG(Dinar.fromDinars(1_500_000), {}, 2026).format();     // "346 800,00 DA" (Art. 104 CIDTA)
+computeVAT(Dinar.fromDinars(100_000), 'normal', 2026).format(); // "19 000,00 DA" (19%, Art. 21 CTCA)
 
 // Composite helpers for real workflows
-const slip = payroll(Dinar.fromDinars(80_000));        // CNAS-before-IRG ordering
-slip.net.format();                                     // → "60 844,00 DA"
+const slip = payroll(Dinar.fromDinars(80_000), {}, 2026); // CNAS-before-IRG ordering
+slip.net.format();                                        // "60 844,00 DA"
 
-const bill = invoice({ ht: Dinar.fromDinars(100_000), paidInCash: true });
-bill.ttc.format();                                     // → "121 380,00 DA" (VAT + cash stamp)
+const bill = invoice({ ht: Dinar.fromDinars(100_000), paidInCash: true }, 2026);
+bill.ttc.format();                                        // "121 380,00 DA" (VAT + cash stamp)
 ```
 
 ## What it covers
@@ -49,15 +49,15 @@ bill.ttc.format();                                     // → "121 380,00 DA" (V
 ## Years
 
 ```ts
-import { computeDividendTax, LATEST_YEAR, supportedYears } from '@bakissation/jibaya';
+import { computeDividendTax, supportedYears } from '@bakissation/jibaya';
 import { Dinar } from '@bakissation/dinar';
 
-computeDividendTax(Dinar.fromDinars(100_000));         // 10% — LF 2026 (default)
-computeDividendTax(Dinar.fromDinars(100_000), 2025);   // 15% — LF 2025
-supportedYears();                                      // [2025, 2026]
+computeDividendTax(Dinar.fromDinars(100_000), 2026); // 10%, LF 2026
+computeDividendTax(Dinar.fromDinars(100_000), 2025); // 15%, LF 2025
+supportedYears();                                    // [2025, 2026]
 ```
 
-Most functions take an optional trailing `year`; omit it for the latest (`LATEST_YEAR`). `computeSalaryIRG` and `computeOccasionalIncomeTax` have no default, neither for the year nor for their options, and the functions by date take a day (`'2026-01-31'`).
+The `year` is always given: an amount taxed by the text of another year would go unseen. Any other year throws `UNKNOWN_YEAR`. The functions by date take a day (`'2026-01-31'`).
 
 Coming from version 2? See [what changed](./docs/getting-started.md#from-version-2-to-version-3).
 

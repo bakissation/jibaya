@@ -34,12 +34,12 @@ describe('what a Dinar refuses', () => {
       computeVAT: () => jibaya.computeVAT(most, 1e9),
       vatDue: () => jibaya.vatDue(most, most.negate()),
       vatReturn: () => jibaya.vatReturn({ collected: most, deductible: most.negate() }),
-      amountDueWithPenalties: () => jibaya.amountDueWithPenalties(most),
-      invoice: () => jibaya.invoice({ ht: most }),
+      amountDueWithPenalties: () => jibaya.amountDueWithPenalties(most, {}, 2026),
+      invoice: () => jibaya.invoice({ ht: most }, 2026),
       ttcToHt: () => jibaya.ttcToHt(most, -50),
-      droitCirculationVin: () => jibaya.droitCirculationVin(1e15),
-      droitCirculationAlcool: () => jibaya.droitCirculationAlcool(1e15, 'medicinal'),
-      taxeTabac: () => jibaya.taxeTabac(1e15, 'cigars'),
+      droitCirculationVin: () => jibaya.droitCirculationVin(1e15, 2026),
+      droitCirculationAlcool: () => jibaya.droitCirculationAlcool(1e15, 'medicinal', 2026),
+      taxeTabac: () => jibaya.taxeTabac(1e15, 'cigars', 2026),
     };
     for (const [name, call] of Object.entries(calls)) expect(call, name).toThrow(refused('INVALID_INPUT'));
   });
@@ -48,36 +48,36 @@ describe('what a Dinar refuses', () => {
     expect(() => jibaya.computeVAT(hundred, NaN)).toThrow(refused('INVALID_INPUT'));
     expect(() => jibaya.vatDeductibleProrata(hundred, NaN)).toThrow(refused('INVALID_INPUT'));
     expect(() => jibaya.ttcToHt(hundred, -100)).toThrow(refused('INVALID_INPUT'));
-    expect(() => jibaya.lateRegistrationPenalty(hundred, NaN)).toThrow(refused('INVALID_INPUT'));
-    expect(() => jibaya.computeLatePaymentPenalty(hundred, { monthsLate: NaN })).toThrow(refused('INVALID_INPUT'));
+    expect(() => jibaya.lateRegistrationPenalty(hundred, NaN, 2026)).toThrow(refused('INVALID_INPUT'));
+    expect(() => jibaya.computeLatePaymentPenalty(hundred, { monthsLate: NaN }, 2026)).toThrow(refused('INVALID_INPUT'));
   });
   it('a name that is not in its list is UNKNOWN_CATEGORY', () => {
-    expect(() => jibaya.droitGarantie(100, 'copper' as never)).toThrow(refused('UNKNOWN_CATEGORY'));
-    expect(() => jibaya.registrationFixedDuty('low' as never)).toThrow(refused('UNKNOWN_CATEGORY'));
+    expect(() => jibaya.droitGarantie(100, 'copper' as never, 2026)).toThrow(refused('UNKNOWN_CATEGORY'));
+    expect(() => jibaya.registrationFixedDuty('low' as never, 2026)).toThrow(refused('UNKNOWN_CATEGORY'));
   });
 });
 
 describe('VAT', () => {
   it('19% normal, 9% reduced', () => {
-    expect(computeVAT(da(100_000)).toDinars()).toBe(19_000);
-    expect(computeVAT(da(100_000), 'reduced').toDinars()).toBe(9_000);
+    expect(computeVAT(da(100_000), 'normal', 2026).toDinars()).toBe(19_000);
+    expect(computeVAT(da(100_000), 'reduced', 2026).toDinars()).toBe(9_000);
     expect(computeVAT(da(100_000), 9).toDinars()).toBe(9_000);
   });
   it('net position and the >1M cash deductibility rule', () => {
     expect(vatDue(da(50_000), da(30_000)).toDinars()).toBe(20_000);
-    expect(isVATDeductible(da(900_000), { paidInCash: true })).toBe(true);
-    expect(isVATDeductible(da(1_200_000), { paidInCash: true })).toBe(false);
-    expect(isVATDeductible(da(1_200_000), { paidInCash: false })).toBe(true);
+    expect(isVATDeductible(da(900_000), { paidInCash: true }, 2026)).toBe(true);
+    expect(isVATDeductible(da(1_200_000), { paidInCash: true }, 2026)).toBe(false);
+    expect(isVATDeductible(da(1_200_000), { paidInCash: false }, 2026)).toBe(true);
     expect(vatDeductibleProrata(da(100_000), 80).toDinars()).toBe(80_000);
   });
   it('a credit note is a minus, to the same centime as its invoice', () => {
-    expect(computeVAT(da(-100_000)).toDinars()).toBe(-19_000);
+    expect(computeVAT(da(-100_000), 'normal', 2026).toDinars()).toBe(-19_000);
     expect(computeVAT(da(-0.5), 9).toDinars()).toBe(-0.05); // 0.045, half-up
     expect(vatDeductibleProrata(da(-100_000), 61.2).toDinars()).toBe(-62_000);
-    const back = jibaya.invoice({ lines: [{ ht: da(1_000) }, { ht: da(-1_500) }] });
+    const back = jibaya.invoice({ lines: [{ ht: da(1_000) }, { ht: da(-1_500) }] }, 2026);
     expect(back.ttc.toDinars()).toBe(-595);
-    expect(() => computeStampDuty(da(-595))).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
-    expect(() => computeVAT(undefined as unknown as Dinar)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+    expect(() => computeStampDuty(da(-595), 2026)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+    expect(() => computeVAT(undefined as unknown as Dinar, 'normal', 2026)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
   });
   it('the prorata goes up to the unit', () => {
     const deductible = (percent: number) => vatDeductibleProrata(da(100_000), percent).toDinars();
@@ -92,19 +92,19 @@ describe('VAT', () => {
     }
   });
   it('more than DA 1 000 000 in cash is deductible when it went into an account', () => {
-    expect(isVATDeductible(da(1_000_000), { paidInCash: true })).toBe(true);
-    expect(isVATDeductible(da(1_000_000.01), { paidInCash: true })).toBe(false);
-    expect(isVATDeductible(da(1_000_000.01), { paidInCash: true, paidIntoAccount: true })).toBe(true);
-    expect(isVATDeductible(da(1_000_000.01), { paidIntoAccount: true })).toBe(true);
+    expect(isVATDeductible(da(1_000_000), { paidInCash: true }, 2026)).toBe(true);
+    expect(isVATDeductible(da(1_000_000.01), { paidInCash: true }, 2026)).toBe(false);
+    expect(isVATDeductible(da(1_000_000.01), { paidInCash: true, paidIntoAccount: true }, 2026)).toBe(true);
+    expect(isVATDeductible(da(1_000_000.01), { paidIntoAccount: true }, 2026)).toBe(true);
   });
 });
 
 describe('Stamp', () => {
   it('quittance tranches with floor and exemption', () => {
-    expect(computeStampDuty(da(200)).isZero()).toBe(true); // ≤ 300
-    expect(computeStampDuty(da(10_000)).toDinars()).toBe(100); // 1/100
-    expect(computeStampDuty(da(50_000)).toDinars()).toBe(750); // 1.5/100
-    expect(computeStampDuty(da(200_000)).toDinars()).toBe(4_000); // 2/100
+    expect(computeStampDuty(da(200), 2026).isZero()).toBe(true); // ≤ 300
+    expect(computeStampDuty(da(10_000), 2026).toDinars()).toBe(100); // 1/100
+    expect(computeStampDuty(da(50_000), 2026).toDinars()).toBe(750); // 1.5/100
+    expect(computeStampDuty(da(200_000), 2026).toDinars()).toBe(4_000); // 2/100
   });
   it('fixed stamp constants', () => {
     expect(STAMP_RECEIPT_FLAT.toDinars()).toBe(50);
@@ -115,13 +115,13 @@ describe('Stamp', () => {
 
 describe('Registration', () => {
   it('proportional and fixed duties', () => {
-    expect(computeRegistrationDuty(da(1_000_000), 'property-sale').toDinars()).toBe(50_000);
-    expect(computeRegistrationDuty(da(1_000_000), 'share-transfer').toDinars()).toBe(25_000);
-    expect(computeRegistrationDuty(da(1_000_000), 'company-contribution').toDinars()).toBe(10_000);
-    expect(registrationFixedDuty('standard').toDinars()).toBe(500);
+    expect(computeRegistrationDuty(da(1_000_000), 'property-sale', 2026).toDinars()).toBe(50_000);
+    expect(computeRegistrationDuty(da(1_000_000), 'share-transfer', 2026).toDinars()).toBe(25_000);
+    expect(computeRegistrationDuty(da(1_000_000), 'company-contribution', 2026).toDinars()).toBe(10_000);
+    expect(registrationFixedDuty('standard', 2026).toDinars()).toBe(500);
   });
   it('late registration: 10% for the first 30 days, then 3% a month begun, 25% at most', () => {
-    const penalty = (months: number) => lateRegistrationPenalty(da(100_000), months).toDinars();
+    const penalty = (months: number) => lateRegistrationPenalty(da(100_000), months, 2026).toDinars();
     expect(penalty(0)).toBe(10_000);
     expect(penalty(0.1)).toBe(13_000);
     expect(penalty(1)).toBe(13_000);
@@ -135,12 +135,12 @@ describe('Registration', () => {
 
 describe('Penalties', () => {
   it('late payment 10% + 3%/mo capped 25%', () => {
-    expect(computeLatePaymentPenalty(da(100_000), { monthsLate: 4 }).toDinars()).toBe(22_000);
-    expect(computeLatePaymentPenalty(da(100_000), { monthsLate: 10 }).toDinars()).toBe(25_000);
-    expect(computeLatePaymentPenalty(da(100_000), { lateDeclarationCumul: true }).toDinars()).toBe(15_000);
+    expect(computeLatePaymentPenalty(da(100_000), { monthsLate: 4 }, 2026).toDinars()).toBe(22_000);
+    expect(computeLatePaymentPenalty(da(100_000), { monthsLate: 10 }, 2026).toDinars()).toBe(25_000);
+    expect(computeLatePaymentPenalty(da(100_000), { lateDeclarationCumul: true }, 2026).toDinars()).toBe(15_000);
   });
   it('late payment: a month begun counts', () => {
-    const penalty = (monthsLate?: number) => computeLatePaymentPenalty(da(100_000), { monthsLate }).toDinars();
+    const penalty = (monthsLate?: number) => computeLatePaymentPenalty(da(100_000), { monthsLate }, 2026).toDinars();
     expect(penalty()).toBe(10_000);
     expect(penalty(0)).toBe(10_000);
     expect(penalty(0.1)).toBe(13_000);
@@ -150,39 +150,39 @@ describe('Penalties', () => {
   });
   it('late payment: 15% with a late declaration, only when both are done within the month', () => {
     const cumul = (monthsLate: number) =>
-      computeLatePaymentPenalty(da(100_000), { monthsLate, lateDeclarationCumul: true }).toDinars();
+      computeLatePaymentPenalty(da(100_000), { monthsLate, lateDeclarationCumul: true }, 2026).toDinars();
     expect(cumul(0)).toBe(15_000);
     expect(() => cumul(1)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
   });
   it('insufficiency 10/15/25 tiers', () => {
-    expect(computeInsufficiencyPenalty(da(40_000)).toDinars()).toBe(4_000);
-    expect(computeInsufficiencyPenalty(da(100_000)).toDinars()).toBe(15_000);
-    expect(computeInsufficiencyPenalty(da(300_000)).toDinars()).toBe(75_000);
+    expect(computeInsufficiencyPenalty(da(40_000), 2026).toDinars()).toBe(4_000);
+    expect(computeInsufficiencyPenalty(da(100_000), 2026).toDinars()).toBe(15_000);
+    expect(computeInsufficiencyPenalty(da(300_000), 2026).toDinars()).toBe(75_000);
   });
 });
 
 describe('Indirect duties', () => {
   it('alcohol/wine circulation per hectolitre', () => {
-    expect(droitCirculationAlcool(1, 'whisky').toDinars()).toBe(300_000);
-    expect(droitCirculationAlcool(2, 'medicinal').toDinars()).toBe(120);
-    expect(droitCirculationAlcool(1.45275, 'medicinal').toDinars()).toBe(87.17); // 87.165, half-up
+    expect(droitCirculationAlcool(1, 'whisky', 2026).toDinars()).toBe(300_000);
+    expect(droitCirculationAlcool(2, 'medicinal', 2026).toDinars()).toBe(120);
+    expect(droitCirculationAlcool(1.45275, 'medicinal', 2026).toDinars()).toBe(87.17); // 87.165, half-up
     // 1.5 L at 95%: the float is 0.014249999999999999
-    expect(droitCirculationAlcool((15 / 1000) * (95 / 100), 'medicinal').toDinars()).toBe(0.86); // 0.855
-    expect(droitCirculationVin(5e-7).toDinars()).toBe(0.03); // 0.025
+    expect(droitCirculationAlcool((15 / 1000) * (95 / 100), 'medicinal', 2026).toDinars()).toBe(0.86); // 0.855
+    expect(droitCirculationVin(5e-7, 2026).toDinars()).toBe(0.03); // 0.025
     // 9 375.469 hl at 78.1%
-    expect(droitCirculationAlcool(7_322.241289, 'sparkling-base').toDinars()).toBe(36_611_206.45); // .445
-    expect(droitCirculationVin(2).toDinars()).toBe(100_000);
+    expect(droitCirculationAlcool(7_322.241289, 'sparkling-base', 2026).toDinars()).toBe(36_611_206.45); // .445
+    expect(droitCirculationVin(2, 2026).toDinars()).toBe(100_000);
   });
   it('precious-metal garantie per hectogramme + essai', () => {
-    expect(droitGarantie(100, 'gold').toDinars()).toBe(16_000);
-    expect(droitGarantie(200, 'platinum').toDinars()).toBe(60_000);
-    expect(droitGarantie(100, 'silver').toDinars()).toBe(250);
-    expect(droitGarantie(2.002, 'silver').toDinars()).toBe(5.01); // 5.005 DA, half-up
-    expect(droitEssai('platinum').toDinars()).toBe(300);
+    expect(droitGarantie(100, 'gold', 2026).toDinars()).toBe(16_000);
+    expect(droitGarantie(200, 'platinum', 2026).toDinars()).toBe(60_000);
+    expect(droitGarantie(100, 'silver', 2026).toDinars()).toBe(250);
+    expect(droitGarantie(2.002, 'silver', 2026).toDinars()).toBe(5.01); // 5.005 DA, half-up
+    expect(droitEssai('platinum', 1, 2026).toDinars()).toBe(300);
   });
   it('tobacco specific duty', () => {
-    expect(taxeTabac(1_000, 'cigarettes').toDinars()).toBe(3_000);
-    expect(taxeTabac(10, 'cigars').toDinars()).toBe(150);
-    expect(taxeTabac(0.009, 'cigars').toDinars()).toBe(0.14); // 0.135
+    expect(taxeTabac(1_000, 'cigarettes', 2026).toDinars()).toBe(3_000);
+    expect(taxeTabac(10, 'cigars', 2026).toDinars()).toBe(150);
+    expect(taxeTabac(0.009, 'cigars', 2026).toDinars()).toBe(0.14); // 0.135
   });
 });

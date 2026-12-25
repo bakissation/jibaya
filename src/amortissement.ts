@@ -22,7 +22,7 @@ export function amortizationLinear(base: Dinar, usefulLifeYears: number): Dinar 
  * (1.5 for a life of 3 or 4 years, 2 for 5 or 6, 2.5 over 6), applied to the **current book
  * value**: pass the residual each year. The article gives none under 3 years, which is refused.
  */
-export function amortizationDegressive(currentBookValue: Dinar, usefulLifeYears: number, year?: number): Dinar {
+export function amortizationDegressive(currentBookValue: Dinar, usefulLifeYears: number, year: number): Dinar {
   requireNonNegative(currentBookValue, 'currentBookValue');
   requireLife(usefulLifeYears, 3);
   const { amortissement } = getRates(year);

@@ -1,7 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
 import { guard, requireNonNegative } from '../internal.js';
 import { computeSalaryIRG } from '../irg.js';
-import { LATEST_YEAR, getRates } from '../rates/index.js';
+import { getRates } from '../rates/index.js';
 import { cacobatph, cnasEmployee, cnasEmployer, fnpos } from '../social.js';
 import type { Payslip } from '../types.js';
 
@@ -19,7 +19,7 @@ export interface PayrollOptions {
  * With `btph`, the employee also pays 0.375% for bad weather (décret exécutif 97-46, art. 3). It comes off
  * after the tax: Art. 73 CIDTA takes only pension and social insurance off the taxable salary.
  */
-export function payroll(grossMonthly: Dinar, options: PayrollOptions = {}, year: number = LATEST_YEAR): Payslip {
+export function payroll(grossMonthly: Dinar, options: PayrollOptions = {}, year: number): Payslip {
   const gross = grossMonthly;
   const cnasEmp = cnasEmployee(gross, year);
   const taxableAfterCnas = gross.subtract(cnasEmp);
@@ -48,7 +48,7 @@ export function payroll(grossMonthly: Dinar, options: PayrollOptions = {}, year:
  * The tax is that of the base cut to 10 DA, so the net falls back a little every 10 DA and two salaries may
  * give the same one: the highest is returned.
  */
-export function grossFromNet(netTarget: Dinar, options: PayrollOptions = {}, year: number = LATEST_YEAR): Payslip {
+export function grossFromNet(netTarget: Dinar, options: PayrollOptions = {}, year: number): Payslip {
   requireNonNegative(netTarget, 'netTarget');
   return guard('netTarget', () => {
     // More than half of a salary is always left, so this one is high enough.
@@ -78,7 +78,7 @@ export interface PayrollBatch {
 /** Run payroll for many employees and sum the figures an employer must remit. */
 export function payrollBatch(
   employees: { gross: Dinar; options?: PayrollOptions }[],
-  year?: number,
+  year: number,
 ): PayrollBatch {
   const payslips = employees.map((e) => payroll(e.gross, e.options ?? {}, year));
   const total = (part: keyof PayrollBatch['totals']): Dinar =>

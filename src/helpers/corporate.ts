@@ -15,7 +15,7 @@ export type CorporateInput =
  * (Art. 365 bis). Returns the computed amount, the floor, and what's due. The minimum of the IBS is owed "quel que
  * soit le résultat réalisé": a loss, under 0, owes it too.
  */
-export function corporateTaxDue(base: Dinar, options: CorporateInput, year?: number): CorporateTax {
+export function corporateTaxDue(base: Dinar, options: CorporateInput, year: number): CorporateTax {
   if (options.regime === 'IBS') {
     const profit = maxDinar(requireAmount(base, 'base'), Dinar.zero());
     const computed = computeIBS(profit, options.activity, { reinvested: options.reinvested }, year);
@@ -35,7 +35,7 @@ export function corporateTaxDue(base: Dinar, options: CorporateInput, year?: num
  * exercise, "arrondi au dinar inférieur", with the last day to pay each. `solde` is what they leave of that same
  * tax, down to the dinar too (Art. 356-6); the balance really owed is the one of the tax of the year.
  */
-export function ibsInstallments(referenceTax: Dinar, year?: number): InstallmentSchedule {
+export function ibsInstallments(referenceTax: Dinar, year: number): InstallmentSchedule {
   requireNonNegative(referenceTax, 'referenceTax');
   const { rate, dueOn } = getRates(year).acomptes;
   const amount = floorToDinar(referenceTax.percentage(rate, 'floor'));

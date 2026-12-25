@@ -8,7 +8,7 @@ import { requireNonNegative } from './internal.js';
  * to DA 100 000, 2 DA beyond — i.e. 1% / 1.5% / 2% — with a DA 5 floor. Amounts at
  * or below DA 300 carry no stamp. Applies only to cash-settled amounts.
  */
-export function computeStampDuty(amountPaidCash: Dinar, year?: number): Dinar {
+export function computeStampDuty(amountPaidCash: Dinar, year: number): Dinar {
   requireNonNegative(amountPaidCash, 'amountPaidCash');
   const { timbre } = getRates(year);
   const amount = amountPaidCash.toDinars();

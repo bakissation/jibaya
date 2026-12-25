@@ -18,7 +18,7 @@ export interface SelfEmployedResult {
 export function selfEmployedAnnual(
   income: Dinar,
   options: { regime?: 'IFU' | 'IRG'; activity?: IfuActivity } = {},
-  year?: number,
+  year: number,
 ): SelfEmployedResult {
   const regime = options.regime ?? 'IFU';
   const tax =

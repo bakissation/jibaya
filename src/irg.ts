@@ -29,7 +29,7 @@ function firstDay(year: number): string {
 export function computeIRG(
   annualTaxable: Dinar,
   options: { jointFiling?: boolean } = {},
-  year?: number,
+  year: number,
 ): Dinar {
   requireNonNegative(annualTaxable, 'annualTaxable');
   const { irg } = getRates(year);
@@ -61,7 +61,7 @@ export function computeSalaryIRG(
  * Libératoire IRG on gross rental income (Art. 104-II-2). At or below the
  * DA 1 800 000 ceiling the rate depends on the use; above it, a 7% provisional rate.
  */
-export function computeRentalIRG(grossRent: Dinar, options: { use: RentalUse }, year?: number): Dinar {
+export function computeRentalIRG(grossRent: Dinar, options: { use: RentalUse }, year: number): Dinar {
   requireNonNegative(grossRent, 'grossRent');
   const { irg } = getRates(year);
   if (grossRent.toDinars() > irg.rentalLiberatoireCeiling) {
@@ -89,7 +89,7 @@ export function computeOccasionalIncomeTax(amount: Dinar, options: { kind: Occas
 }
 
 /** Withholding on dividends / share income (Art. 104-II-4): 10% (2026), 15% (2025). */
-export function computeDividendTax(amount: Dinar, year?: number): Dinar {
+export function computeDividendTax(amount: Dinar, year: number): Dinar {
   requireNonNegative(amount, 'amount');
   return amount.percentage(getRates(year).irg.dividend);
 }
@@ -101,7 +101,7 @@ export function computeDividendTax(amount: Dinar, year?: number): Dinar {
 export function computeInterestTax(
   amount: Dinar,
   options: { anonymous?: boolean; savings?: boolean } = {},
-  year?: number,
+  year: number,
 ): Dinar {
   requireNonNegative(amount, 'amount');
   const { irg } = getRates(year);
@@ -116,7 +116,7 @@ export function computeInterestTax(
 }
 
 /** IRG on a real-estate capital gain (Art. 77): 15%, halved for the principal residence. */
-export function computeRealEstateGainTax(gain: Dinar, options: { principalResidence?: boolean } = {}, year?: number): Dinar {
+export function computeRealEstateGainTax(gain: Dinar, options: { principalResidence?: boolean } = {}, year: number): Dinar {
   requireNonNegative(gain, 'gain');
   const { irg } = getRates(year);
   let tax = gain.percentage(irg.realEstateGain);
@@ -125,7 +125,7 @@ export function computeRealEstateGainTax(gain: Dinar, options: { principalReside
 }
 
 /** IRG on a securities capital gain (Art. 77 bis): 15%, or 5% with a reinvestment commitment. */
-export function computeSecuritiesGainTax(gain: Dinar, options: { reinvest?: boolean } = {}, year?: number): Dinar {
+export function computeSecuritiesGainTax(gain: Dinar, options: { reinvest?: boolean } = {}, year: number): Dinar {
   requireNonNegative(gain, 'gain');
   const { irg } = getRates(year);
   return gain.percentage(options.reinvest ? irg.securitiesGainReinvested : irg.securitiesGain);

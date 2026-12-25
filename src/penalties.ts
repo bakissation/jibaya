@@ -15,7 +15,7 @@ import { monthsBegun, requireNonNegative } from './internal.js';
 export function computeLatePaymentPenalty(
   taxDue: Dinar,
   options: { monthsLate?: number; lateDeclarationCumul?: boolean } = {},
-  year?: number,
+  year: number,
 ): Dinar {
   requireNonNegative(taxDue, 'taxDue');
   const { penalties } = getRates(year);
@@ -31,7 +31,7 @@ export function computeLatePaymentPenalty(
  * Insufficiency-of-declaration penalty (CPF): 10% when the evaded duty ≤ DA 50 000,
  * 15% up to DA 200 000, 25% beyond.
  */
-export function computeInsufficiencyPenalty(evaded: Dinar, year?: number): Dinar {
+export function computeInsufficiencyPenalty(evaded: Dinar, year: number): Dinar {
   requireNonNegative(evaded, 'evaded');
   const { penalties } = getRates(year);
   const amount = evaded.toDinars();
