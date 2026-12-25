@@ -7,6 +7,9 @@ import { requireNonNegative } from './internal.js';
  * Proportional, per 100-DA tranche (or fraction): 1 DA up to DA 30 000, 1.5 DA up
  * to DA 100 000, 2 DA beyond — i.e. 1% / 1.5% / 2% — with a DA 5 floor. Amounts at
  * or below DA 300 carry no stamp. Applies only to cash-settled amounts.
+ *
+ * The rate is the one of the whole amount: the duty "n'est pas soumis à une progressivité par tranche" (DGI circular 14
+ * of 5 March 2025), so DA 35 000 pay 525 and DA 350 000 pay 7 000.
  */
 export function computeStampDuty(amountPaidCash: Dinar, year: number): Dinar {
   requireNonNegative(amountPaidCash, 'amountPaidCash');

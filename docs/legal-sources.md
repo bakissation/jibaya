@@ -18,7 +18,8 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Occasional intellectual work 10/15% | Art. 67-5 + 104-II-3 c |
 | Training and apprenticeship taxes 1% | Art. 196 bis to 196 octiès |
 | Reduction of 50% in the southern wilayas | LF 2000 art. 6, renewed to 31/12/2029 by LF 2025 art. 124 |
-| **Dividends 10% (LF 2026; was 15%)** | Art. 104-II-4 |
+| **Dividends 10% (LF 2026; was 15%)**, for an individual whose tax home is in Algeria | Art. 104-II-4 |
+| Dividends 15% for the other individuals (not done here) | Art. 104-III, DGI circular 08 of 4 March 2026 |
 | Real-estate / securities gains 15% (−50% / 5%) | Art. 77 / 77 bis |
 | IBS 19/23/26%, withholding 10/40/20/30 | Art. 150 |
 | IBS 10% on the profit of a production put in production equipment | Art. 142 bis + 150-1 |
@@ -26,9 +27,11 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | IFU minimum d'imposition (30 000 / 10 000 DA) | Art. 365 bis |
 | IBS minimum d'imposition (10 000 DA) | Art. 356-9 |
 | IBS acomptes: three of 30%, on 20 March, 20 June and 20 November, down to the dinar | Art. 356-2, 356-3 |
+| The acompte of March: on the tax of the year before the last closed one, made up for in June | Art. 356-3 and 151 |
 | Taxe foncière bâti 3/11%, non-bâti 5/7/10/3% | Art. 261 |
 | Amortissement linéaire / dégressif (1.5/2/2.5) / progressif | Art. 174 |
 | Recovery penalty: 10%, then 3% a month begun, 25% at most; 15% with a late declaration, within the month | Art. 402-2 |
+| The 3% of the VAT starts after the first day of the second month | Art. 140 CTCA |
 | **TAP — ABOLISHED** (do not compute) | Art. 220–231 (abrogés, LF 2024) |
 
 ## VAT — Code des TCA
@@ -45,11 +48,12 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Rule | Article |
 |---|---|
 | Timbre de quittance (cash stamp) 1/1.5/2%, floor 5 DA | Art. 100 Code du Timbre |
+| One rate on the whole sum: 35 000 pays 525, 350 000 pays 7 000 | DGI circular 14 of 5 March 2025 |
 | Timbre de dimension 30 DA / effet payable at a bank 500 DA | Art. 58 / 86, by LF 2025 art. 43 |
 | Registration: sale 5 / shares 2.5 / apport 1% | Art. 252 / 218 / 250 Code de l'Enregistrement |
 | Succession: 3% for an ascendant, a descendant or the spouse, 5% for others, on the net share of each | Art. 236 |
 | Donation 5% (the ones that are exempt are not covered) | Art. 231 |
-| Late registration: 10% for 30 days, then 3% a month begun, 25% at most | Art. 93 |
+| Late registration: 10% for 30 days, then 3% a month begun, 25% at most | Art. 93; that the months start after day 30 is our reading, no circular found |
 | Droits fixes (10/500/1500/3000/1.5M DA) | Art. 207–212 bis |
 
 ## Penalties
@@ -68,6 +72,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Minimum wage (SNMG) | décrets présidentiels 11-407, 21-137, 26-01 |
 | CASNOS 15%, on a base of 1 to 20 times the minimum wage of a year | décret exécutif 15-289 art. 14 |
 | CASNOS: that wage is DA 18 000 a month, so 216 000 to 4 320 000 a year, for what is due on 1 January 2025 and 2026 | LFC 2020 art. 44, décret exécutif 20-240 art. 2 |
+| CASNOS due after July 2026: the minimum wage in force takes its place, DA 24 000 a month (not done here) | décret exécutif 26-257 of 15 July 2026, JO 53 of 23 July 2026 |
 | CASNOS under the IFU: the base is 25% of the turnover of the year before for goods, 35% for services | décret exécutif 15-289 art. 14, by 24-49 |
 | CASNOS of an auto-entrepreneur: DA 24 000 a year if he chooses so (not done here) | same article |
 | CACOBATPH 12.21% | décret 97-46 |

@@ -11,7 +11,7 @@ import { computeIRG, payroll /* … */ } from '@bakissation/jibaya';
 - `computeSalaryIRG(monthlyTaxable, { disabled?, retiree? }, year)`: input is the post-CNAS taxable salary; the options and the year are required
 - `computeRentalIRG(grossRent, { use }, year)`: `use` is `'habitation' | 'commercial' | 'non-bati' | 'agricultural'`
 - `computeOccasionalIncomeTax(amount, { kind }, year)`: `kind` is `'teaching-research-or-assistance' | 'other-intellectual'`; the options and the year are required
-- `computeDividendTax(amount, year)`
+- `computeDividendTax(amount, year)`: for an individual whose tax home is in Algeria; the 15% of the others in 2026 are not covered
 - `computeInterestTax(amount, { anonymous?, savings? }?, year)`
 - `computeRealEstateGainTax(gain, { principalResidence? }?, year)`
 - `computeSecuritiesGainTax(gain, { reinvest? }?, year)`
@@ -77,6 +77,7 @@ What to know:
   - `grossFromNet` gives the highest salary with that net: the base is cut to DA 10, so two salaries may leave the same one.
 - `invoice(input, year): Invoice` · `ttcToHt(ttc, rate, year): Invoice` · `vatReturn({ collected, deductible }): VatReturn`
 - `corporateTaxDue(base, input, year): CorporateTax` · `ibsInstallments(referenceTax, year): InstallmentSchedule` (→ `{ acomptes: { month, day, amount }[], solde }`)
+  - The caller chooses the year of `referenceTax`: the last closed one, but the year before it for the acompte of March (Art. 356-3). With 100 000 for 2024 and 260 000 for 2025: 30 000 in March 2026, then 78 000 + 48 000 in June.
 - `dividendNet(gross, year)` · `interestNet(gross, options?, year)` · `capitalGainNet(gain, options, year)` · `rentalIncomeNet(grossRent, { use }, year)` (→ `Dinar`)
 - `propertyTransferDuties(price, { kind? }?, year): TransferCost` · `annualPropertyTax(valeurLocative, options?, year): Dinar`
 - `selfEmployedAnnual(income, { regime?, activity? }?, year): SelfEmployedResult`: under the IFU, the CASNOS is on 25% of the turnover for `'goods'` and 35% for the others · `amountDueWithPenalties(taxDue, options?, year): AmountDue`

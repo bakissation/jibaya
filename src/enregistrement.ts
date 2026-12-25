@@ -44,6 +44,9 @@ export function registrationFixedDuty(
  * Penalty on an act registered late (Art. 93 Code de l'Enregistrement): 10% for a delay of 1 to 30 days, then 3% for
  * each month, or part of one, 25% of the duty at most. `monthsLate` counts from the end of these 30 days: 0 within
  * them.
+ *
+ * That the months start after day 30 is our reading: the article says "après le dernier jour", and we found no circular
+ * on it.
  */
 export function lateRegistrationPenalty(duty: Dinar, monthsLate: number, year: number): Dinar {
   requireNonNegative(duty, 'duty');

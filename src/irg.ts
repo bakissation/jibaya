@@ -88,7 +88,12 @@ export function computeOccasionalIncomeTax(amount: Dinar, options: { kind: Occas
   return occasionalIrg(inDinars(amount), requireOptions(options).kind, day);
 }
 
-/** Withholding on dividends / share income (Art. 104-II-4): 10% (2026), 15% (2025). */
+/**
+ * Withholding on dividends / share income (Art. 104-II-4): 10% (2026), 15% (2025).
+ *
+ * The 10% are for an individual whose tax home is in Algeria. The others stay at 15% (Art. 104-III, DGI circular 08 of
+ * 4 March 2026), which this function does not give.
+ */
 export function computeDividendTax(amount: Dinar, year: number): Dinar {
   requireNonNegative(amount, 'amount');
   return amount.percentage(getRates(year).irg.dividend);
@@ -124,7 +129,10 @@ export function computeRealEstateGainTax(gain: Dinar, options: { principalReside
   return tax;
 }
 
-/** IRG on a securities capital gain (Art. 77 bis): 15%, or 5% with a reinvestment commitment. */
+/**
+ * IRG on a securities capital gain (Art. 77 bis): 15%, or 5% with a reinvestment commitment. An individual whose tax
+ * home is abroad pays 20% (Art. 104-III), which this function does not give.
+ */
 export function computeSecuritiesGainTax(gain: Dinar, options: { reinvest?: boolean } = {}, year: number): Dinar {
   requireNonNegative(gain, 'gain');
   const { irg } = getRates(year);

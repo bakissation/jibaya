@@ -5,8 +5,10 @@ import { monthsBegun, requireNonNegative } from './internal.js';
 
 /**
  * Recovery penalty on a late tax payment (CIDTA Art. 402-2, CTCA Art. 140): 10% once the due date passes, plus 3% for
- * each month, or part of one, 25% at most. `monthsLate` counts from the day the 3% starts: the first of the month
- * after the due date (402-2), or of the second month after it for the VAT (140).
+ * each month, or part of one, 25% at most. `monthsLate` counts from the day the 3% starts, and is 0 before it: the
+ * first of the month after the due date (402-2) or, for the VAT, once the first of the second month is over (140). So a
+ * VAT due on 20 January and paid on 1 March owes 10%, and 13% from 2 March. For a tax by roll the 3% starts after 30
+ * days, and for the IFU after a month (402-1).
  *
  * With a late declaration too, both penalties are brought down to 15% "à condition que le dépôt de la déclaration et
  * le paiement interviennent au plus tard le dernier jour du mois de l'exigibilité": `lateDeclarationCumul` and a

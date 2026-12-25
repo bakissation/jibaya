@@ -8,7 +8,7 @@ import {
 } from '../irg.js';
 import type { RentalUse } from '../types.js';
 
-/** Net dividend after the RCM withholding (10% in 2026). */
+/** Net dividend after the RCM withholding (10% in 2026, for who has a tax home in Algeria: {@link computeDividendTax}). */
 export function dividendNet(gross: Dinar, year: number): Dinar {
   return gross.subtract(computeDividendTax(gross, year));
 }

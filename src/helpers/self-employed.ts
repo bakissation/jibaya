@@ -16,8 +16,8 @@ export interface SelfEmployedResult {
  * CASNOS (15%). Combines the two systems a freelancer/auto-entrepreneur actually pays.
  *
  * The base of the CASNOS is the professional income or, under the IFU, 25% of the turnover for goods and 35% for
- * services (décret exécutif 15-289 art. 14, written by 24-49). Both are those of the year before: `income` stands for
- * the two years here, and {@link casnos} takes another one.
+ * services (décret exécutif 15-289 art. 14, written by 24-49). The contribution looks at the year before: `income`
+ * stands for the two years here, and {@link casnos} takes another one.
  *
  * An auto-entrepreneur counts as services, and may choose to pay DA 24 000 a year instead (same article). That choice
  * is not made here.

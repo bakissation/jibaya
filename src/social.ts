@@ -45,7 +45,11 @@ export function cnasBreakdown(
  * 15% of the annual income, taken as 216 000 at least and 4 320 000 at most. That is 1 and 20 times a year of the
  * minimum wage, at the reference of 18 000 a month (décret exécutif 20-240 art. 2) and not at the wage in force.
  *
- * Décret exécutif 26-257, of 15 July 2026, goes back to the wage in force, for what is due after it.
+ * Décret exécutif 26-257 of 15 July 2026 (JO 53 of 23 July 2026) goes back to the wage in force, for what is due after
+ * it. For 2026 this function gives what was due on 1 January: 32 400 at least and 648 000 at most.
+ *
+ * `annualIncome` is the professional income declared the year before. Under the IFU it is 25% of the turnover of that
+ * year for goods, 35% for services (same article 14, written by décret exécutif 24-49): give that part, not the turnover.
  */
 export function casnos(annualIncome: Dinar, year: number): Dinar {
   requireNonNegative(annualIncome, 'annualIncome');

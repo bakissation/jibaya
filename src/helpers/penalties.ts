@@ -6,6 +6,7 @@ import type { Dinar } from '@bakissation/dinar';
 /**
  * What a taxpayer actually owes once a late-payment penalty is added
  * (CIDTA Art. 402): principal + recovery penalty (10% + 3%/month, capped 25%).
+ * {@link computeLatePaymentPenalty} says from which day `monthsLate` counts.
  */
 export function amountDueWithPenalties(
   taxDue: Dinar,

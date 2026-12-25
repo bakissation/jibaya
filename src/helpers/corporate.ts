@@ -31,9 +31,14 @@ export function corporateTaxDue(base: Dinar, options: CorporateInput, year: numb
 }
 
 /**
- * The acomptes of the IBS paid during a year (Art. 356-2 and 356-3): three of 30% of the tax on the last closed
- * exercise, "arrondi au dinar inférieur", with the last day to pay each. `solde` is what they leave of that same
- * tax, down to the dinar too (Art. 356-6); the balance really owed is the one of the tax of the year.
+ * The acomptes of the IBS paid during a year (Art. 356-2 and 356-3): three of 30% of `referenceTax`, "arrondi au
+ * dinar inférieur", with the last day to pay each. `solde` is what they leave of that same tax, down to the dinar too
+ * (Art. 356-6); the balance really owed is the one of the tax of the year.
+ *
+ * The caller chooses the year of `referenceTax`. It is the last closed one, but an acompte that falls between the
+ * closing and the end of the time to declare, 30 April (Art. 151), takes the year before, "dont le délai de
+ * déclaration est expiré". So March 2026 is on the tax of 2024, June and November on the one of 2025, and June makes up
+ * for March: with 100 000 for 2024 and 260 000 for 2025, 30 000 in March, then 78 000 + 48 000 in June.
  */
 export function ibsInstallments(referenceTax: Dinar, year: number): InstallmentSchedule {
   requireNonNegative(referenceTax, 'referenceTax');
