@@ -64,7 +64,7 @@ Coming from version 2? See [what changed](./docs/getting-started.md#from-version
 ## Notes
 
 - **Not tax advice.** Rates are encoded from the official codes (see `docs/`), but edge cases, exemptions and rulings vary — verify against the current texts for filing.
-- The tax on a salary is rounded as Art. 324-1 of the CIDTA says: the base is cut to DA 10 and the tax goes to the nearest DA 0.10. The other results are to the centime.
+- The tax on a salary is rounded as Art. 324-1 of the CIDTA says: the base is cut to DA 10 and the tax goes to the nearest DA 0.10. The acomptes of the IBS go down to the dinar. The other results are to the centime.
 - A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36), which this package does not do.
 
 See [`docs/`](./docs) for the full API reference and the per-tax legal sources.

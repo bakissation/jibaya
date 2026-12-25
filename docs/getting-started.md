@@ -64,7 +64,7 @@ vatReturn({ collected: Dinar.fromDinars(50_000), deductible: Dinar.fromDinars(30
 
 ## Rounding
 
-The tax on a salary and on occasional work follows Art. 324-1 of the CIDTA: the base is cut down to DA 10 (to DA 1 under DA 10), and the tax goes to the nearest DA 0.10. The other results are to the centime, the `Dinar` granularity.
+The tax on a salary and on occasional work follows Art. 324-1 of the CIDTA: the base is cut down to DA 10 (to DA 1 under DA 10), and the tax goes to the nearest DA 0.10. The acomptes of the IBS go down to the dinar (Art. 356-3). The other results are to the centime, the `Dinar` granularity.
 
 An amount given in decimals is taken to 15 of them first, so that the noise of a division (`30009.999...96`) does not lower a base by DA 10.
 
