@@ -91,6 +91,12 @@
     {"fn":"ibsInstallments","args":{"reference":-1,"year":2025},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 356-2, 356-3: \"arrondi au dinar inférieur\""},
     {"fn":"ibsInstallments","args":{"reference":-1,"year":2026},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 356-2, 356-3: \"arrondi au dinar inférieur\""},
     {"fn":"ibsInstallments","args":{"reference":100000100,"year":2024},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
-    {"fn":"ibsInstallments","args":{"reference":100000100,"year":2027},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"}
+    {"fn":"ibsInstallments","args":{"reference":100000100,"year":2027},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
+    {"fn":"ibsInstallments","args":{"reference":10000000,"year":2025},"expect":{"instalments":[[3,20,3000000],[6,20,3000000],[11,20,3000000]]},"law":"CIDTA 356-3, the instalment due before the return"},
+    {"fn":"ibsInstallments","args":{"reference":10000000,"year":2026},"expect":{"instalments":[[3,20,3000000],[6,20,3000000],[11,20,3000000]]},"law":"CIDTA 356-3, the instalment due before the return"},
+    {"fn":"ibsInstallments","args":{"reference":26000000,"year":2025},"expect":{"instalments":[[3,20,7800000],[6,20,7800000],[11,20,7800000]]},"law":"CIDTA 356-3, the instalment due before the return"},
+    {"fn":"ibsInstallments","args":{"reference":26000000,"year":2026},"expect":{"instalments":[[3,20,7800000],[6,20,7800000],[11,20,7800000]]},"law":"CIDTA 356-3, the instalment due before the return"},
+    {"fn":"ibsInstallments","args":{"reference":10000000,"year":2024},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
+    {"fn":"ibsInstallments","args":{"reference":10000000,"year":2027},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"}
   ]
 }

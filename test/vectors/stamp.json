@@ -41,6 +41,14 @@
     {"fn":"computeStampDuty","args":{"cash":-1,"year":2025},"expect":{"error":"INVALID_INPUT"},"law":"Timbre 100-I"},
     {"fn":"computeStampDuty","args":{"cash":-1,"year":2026},"expect":{"error":"INVALID_INPUT"},"law":"Timbre 100-I"},
     {"fn":"computeStampDuty","args":{"cash":20000000,"year":2024},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
-    {"fn":"computeStampDuty","args":{"cash":20000000,"year":2027},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"}
+    {"fn":"computeStampDuty","args":{"cash":20000000,"year":2027},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
+    {"fn":"computeStampDuty","args":{"cash":2500000,"year":2025},"expect":{"duty":25000},"law":"Timbre 100-I; DGI circular 14 of 5 March 2025, IV"},
+    {"fn":"computeStampDuty","args":{"cash":2500000,"year":2026},"expect":{"duty":25000},"law":"Timbre 100-I; DGI circular 14 of 5 March 2025, IV"},
+    {"fn":"computeStampDuty","args":{"cash":3500000,"year":2025},"expect":{"duty":52500},"law":"Timbre 100-I; DGI circular 14 of 5 March 2025, IV"},
+    {"fn":"computeStampDuty","args":{"cash":3500000,"year":2026},"expect":{"duty":52500},"law":"Timbre 100-I; DGI circular 14 of 5 March 2025, IV"},
+    {"fn":"computeStampDuty","args":{"cash":35000000,"year":2025},"expect":{"duty":700000},"law":"Timbre 100-I; DGI circular 14 of 5 March 2025, IV"},
+    {"fn":"computeStampDuty","args":{"cash":35000000,"year":2026},"expect":{"duty":700000},"law":"Timbre 100-I; DGI circular 14 of 5 March 2025, IV"},
+    {"fn":"computeStampDuty","args":{"cash":2500000,"year":2024},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
+    {"fn":"computeStampDuty","args":{"cash":2500000,"year":2027},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"}
   ]
 }
