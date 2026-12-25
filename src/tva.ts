@@ -8,7 +8,10 @@ import type { VatRate } from './types.js';
 export function resolveVatRate(rate: number): number;
 export function resolveVatRate(rate: VatRate, year: number): number;
 export function resolveVatRate(rate: VatRate, year?: number): number {
-  if (typeof rate === 'number') return rate;
+  if (typeof rate === 'number') {
+    if (!(rate >= 0)) throw new JibayaError('rate must not be negative', 'INVALID_INPUT');
+    return rate;
+  }
   const { vat } = getRates(year as number);
   return rate === 'reduced' ? vat.reduced : vat.normal;
 }
