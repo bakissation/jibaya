@@ -1,6 +1,6 @@
 # API reference
 
-All exports come from the package root. A function returns a `Dinar` unless noted. `year` is always required and comes last: `undefined` or `{}` stands for options left out before it. A year without rates throws `UNKNOWN_YEAR`. The functions of [Salary](#salary) take a day. Citations are in each function's JSDoc (IDE hover) and in [legal-sources](./legal-sources.md).
+All exports come from the package root. A function returns a `Dinar` unless noted. `year` is always required and comes last: `undefined` or `{}` stands for options left out before it. A year without rates throws `UNKNOWN_YEAR`. The functions of [Salary](#salary) take a day. Citations are in each function's JSDoc (IDE hover) and in [legal-sources](./legal-sources.md). The Rust crate `jibaya` has the salary, VAT, stamp duty, IBS, IFU, penalties, CASNOS and IRG functions, and runs the same test vectors.
 
 ```ts
 import { computeIRG, payroll /* … */ } from '@bakissation/jibaya';
@@ -18,7 +18,7 @@ import { computeIRG, payroll /* … */ } from '@bakissation/jibaya';
 
 ## Salary
 
-What the law fixes about a salary, by date. Days are `'2026-01-31'` and decimals are text (`'72800'`, `'12.21'`), so nothing goes through floating point. A day that no text read covers throws `UNKNOWN_DAY`. Each table row has its `validity` and its `law`. The Rust crate `jibaya` runs the same test vectors.
+What the law fixes about a salary, by date. Days are `'2026-01-31'` and decimals are text (`'72800'`, `'12.21'`), so nothing goes through floating point. A day that no text read covers throws `UNKNOWN_DAY`. Each table row has its `validity` and its `law`.
 
 - `irgScale(on)` · `irgScaleById(id)` → one of the seven monthly scales since 2003, with its reliefs; each relief has its own `law`
 - `monthlyIrg(monthBase, { status, married, reduction }, scale)` → the tax and its parts; `status`: `'ordinary' | 'disabled-worker' | 'general-scheme-retiree'`; `scale` is what `irgScale` or `irgScaleById` gives, and no other
