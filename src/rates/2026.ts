@@ -145,6 +145,7 @@ export const RATES_2026: RateSet = {
       return { branch: name, employer: Number(row?.employer), employee: Number(row?.employee) };
     }),
     casnos: 15,
+    casnosTurnover: { goods: 25, services: 35 }, // décret exécutif 15-289 art. 14, written by 24-49
     casnosMinIncome: 216_000,
     casnosMaxIncome: 4_320_000,
     cacobatph: Number(BUILDING.leave),

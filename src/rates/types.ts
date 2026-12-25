@@ -132,6 +132,8 @@ export interface RateSet {
     btphSurcharge: number;
     cnasBranches: { branch: string; employer: number; employee: number }[];
     casnos: number;
+    /** Share of a turnover that counts as the income, for who pays the IFU (%). */
+    casnosTurnover: { goods: number; services: number };
     casnosMinIncome: number;
     casnosMaxIncome: number;
     cacobatph: number;

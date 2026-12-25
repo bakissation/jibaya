@@ -79,7 +79,7 @@ What to know:
 - `corporateTaxDue(base, input, year): CorporateTax` · `ibsInstallments(referenceTax, year): InstallmentSchedule` (→ `{ acomptes: { month, day, amount }[], solde }`)
 - `dividendNet(gross, year)` · `interestNet(gross, options?, year)` · `capitalGainNet(gain, options, year)` · `rentalIncomeNet(grossRent, { use }, year)` (→ `Dinar`)
 - `propertyTransferDuties(price, { kind? }?, year): TransferCost` · `annualPropertyTax(valeurLocative, options?, year): Dinar`
-- `selfEmployedAnnual(income, options?, year): SelfEmployedResult` · `amountDueWithPenalties(taxDue, options?, year): AmountDue`
+- `selfEmployedAnnual(income, { regime?, activity? }?, year): SelfEmployedResult`: under the IFU, the CASNOS is on 25% of the turnover for `'goods'` and 35% for the others · `amountDueWithPenalties(taxDue, options?, year): AmountDue`
 
 ## Years & errors
 - `getRates(year)` · `supportedYears(): number[]` · `LATEST_YEAR`, for information: no function falls back on it · `RATES_2025` / `RATES_2026`

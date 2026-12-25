@@ -169,8 +169,17 @@ describe('Helpers', () => {
   it('selfEmployedAnnual = tax + CASNOS', () => {
     const r = selfEmployedAnnual(da(1_000_000), { regime: 'IFU', activity: 'services' }, 2026);
     expect(r.tax.toDinars()).toBe(120_000);
-    expect(r.casnos.toDinars()).toBe(150_000);
-    expect(r.total.toDinars()).toBe(270_000);
+    expect(r.casnos.toDinars()).toBe(52_500);
+    expect(r.total.toDinars()).toBe(172_500);
+  });
+  it('selfEmployedAnnual: the CASNOS is on 25% of a turnover of goods, 35% of another one, the whole of an income', () => {
+    const casnosOf = (dinars: number, options: Parameters<typeof selfEmployedAnnual>[1]) =>
+      selfEmployedAnnual(da(dinars), options, 2026).casnos.toDinars();
+    expect(casnosOf(1_000_000, { activity: 'goods' })).toBe(37_500);
+    expect(casnosOf(1_000_000, {})).toBe(52_500);
+    expect(casnosOf(1_000_000, { activity: 'auto-entrepreneur' })).toBe(52_500);
+    expect(casnosOf(1_000_000, { regime: 'IRG' })).toBe(150_000);
+    expect(casnosOf(500_000, { activity: 'services' })).toBe(32_400); // 175 000, under the least base
   });
   it('amountDueWithPenalties', () => {
     const due = amountDueWithPenalties(da(100_000), { monthsLate: 4 }, 2026);
@@ -280,6 +289,7 @@ describe('Rate years', () => {
           { branch: 'chomage', employer: 1, employee: 0.5 },
         ],
         casnos: 15,
+        casnosTurnover: { goods: 25, services: 35 },
         casnosMinIncome: 216_000,
         casnosMaxIncome: 4_320_000,
         cacobatph: 12.21,

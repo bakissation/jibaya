@@ -99,6 +99,7 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `computeLatePaymentPenalty`, `amountDueWithPenalties` | a part of a month left out; 15% with `lateDeclarationCumul`, whatever the months | a month begun counts (Art. 402): half a month gives 13%. `lateDeclarationCumul` with a month of delay is `INVALID_INPUT` |
 | `STAMP_EFFET` | DA 233 | DA 500, since LF 2025 |
 | A VAT rate under 0 | taken | `INVALID_INPUT` |
+| `selfEmployedAnnual`, under the IFU | CASNOS on the whole turnover: 1 000 000 of services gives 150 000 | on 25% of it for goods, 35% for services: 52 500 |
 | An amount that is missing, where a negative one is refused | `TypeError` | `JibayaError`, `INVALID_INPUT` |
 | A result too large for a `Dinar`, a rate or a delay that is not a number | `MoneyError` | `JibayaError`, `INVALID_INPUT` |
 | `droitGarantie` of an unknown metal, `registrationFixedDuty` of an unknown tier | `MoneyError` | `JibayaError`, `UNKNOWN_CATEGORY` |

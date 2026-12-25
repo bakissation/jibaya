@@ -65,6 +65,8 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Minimum wage (SNMG) | décrets présidentiels 11-407, 21-137, 26-01 |
 | CASNOS 15%, on a base of 1 to 20 times the minimum wage of a year | décret exécutif 15-289 art. 14 |
 | CASNOS: that wage is DA 18 000 a month, so 216 000 to 4 320 000 a year, for what is due on 1 January 2025 and 2026 | LFC 2020 art. 44, décret exécutif 20-240 art. 2 |
+| CASNOS under the IFU: the base is 25% of the turnover of the year before for goods, 35% for services | décret exécutif 15-289 art. 14, by 24-49 |
+| CASNOS of an auto-entrepreneur: DA 24 000 a year if he chooses so (not done here) | same article |
 | CACOBATPH 12.21% | décret 97-46 |
 
 ## Indirect duties — Code des Impôts Indirects
