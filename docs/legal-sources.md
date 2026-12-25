@@ -37,7 +37,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 |---|---|
 | Normal 19% / reduced 9% | Art. 21 / 23 |
 | Deduction; not on an invoice over 1 000 000 DA paid in cash, unless the cash went into a bank or postal account | Art. 29 / 30 |
-| Prorata, up to the unit; credit carry-forward; refund | Art. 39–40 / 33 / 50 |
+| Prorata, up to the unit; credit carry-forward; refund | Art. 39 and 40 / 33 / 50 |
 
 ## Stamp & registration
 
@@ -46,6 +46,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Timbre de quittance (cash stamp) 1/1.5/2%, floor 5 DA | Art. 100 Code du Timbre |
 | Timbre de dimension 30 DA / effet 233 DA | Art. 58–70 / 86 |
 | Registration: sale 5 / shares 2.5 / apport 1% | Art. 252 / 218 / 250 Code de l'Enregistrement |
+| Late registration: 10% for 30 days, then 3% a month begun, 25% at most | Art. 93 |
 | Droits fixes (10/500/1500/3000/1.5M DA) | Art. 207–212 bis |
 
 ## Penalties — CPF

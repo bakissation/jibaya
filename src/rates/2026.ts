@@ -115,7 +115,9 @@ export const RATES_2026: RateSet = {
     realEstateExchange: 2.5,
     companyContribution: 1,
     fixed: { simple: 10, standard: 500, mid: 1_500, high: 3_000, major: 1_500_000 },
-    lateInterest: 5,
+    // Art. 93 Code de l'Enregistrement: "une pénalité de 10 % des droits éludés si le retard est de un (01) à trente
+    // (30) jours", then "3 % par mois ou fraction de mois de retard", together "un maximum de 25 %".
+    lateInterest: 10,
     lateMonthly: 3,
     lateCap: 25,
   },

@@ -103,6 +103,7 @@ export interface RateSet {
     realEstateExchange: number;
     companyContribution: number;
     fixed: { simple: number; standard: number; mid: number; high: number; major: number };
+    /** Late registration (%): the first 30 days, each month begun after them, and the most both can reach. */
     lateInterest: number;
     lateMonthly: number;
     lateCap: number;

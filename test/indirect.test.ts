@@ -121,9 +121,16 @@ describe('Registration', () => {
     expect(computeRegistrationDuty(da(1_000_000), 'company-contribution').toDinars()).toBe(10_000);
     expect(registrationFixedDuty('standard').toDinars()).toBe(500);
   });
-  it('late registration 5% + 3%/mo cap 25%', () => {
-    expect(lateRegistrationPenalty(da(100_000), 2).toDinars()).toBe(11_000); // 5 + 6
-    expect(lateRegistrationPenalty(da(100_000), 20).toDinars()).toBe(25_000); // capped
+  it('late registration: 10% for the first 30 days, then 3% a month begun, 25% at most', () => {
+    const penalty = (months: number) => lateRegistrationPenalty(da(100_000), months).toDinars();
+    expect(penalty(0)).toBe(10_000);
+    expect(penalty(0.1)).toBe(13_000);
+    expect(penalty(1)).toBe(13_000);
+    expect(penalty(1.1)).toBe(16_000);
+    expect(penalty(4)).toBe(22_000);
+    expect(penalty(5)).toBe(25_000);
+    expect(penalty(20)).toBe(25_000);
+    expect(() => penalty(-1)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
   });
 });
 

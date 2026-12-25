@@ -1,7 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
 import { JibayaError } from './errors.js';
 import { getRates } from './rates/index.js';
-import { guard, requireNonNegative } from './internal.js';
+import { monthsBegun, requireNonNegative } from './internal.js';
 import type { RegistrationKind } from './types.js';
 
 /**
@@ -37,11 +37,14 @@ export function registrationFixedDuty(
   return Dinar.fromDinars(fixed[tier]);
 }
 
-/** Late-registration penalty: 5% interest + 3%/month, capped at 25% of the duty. */
+/**
+ * Penalty on an act registered late (Art. 93 Code de l'Enregistrement): 10% for a delay of 1 to 30 days, then 3% for
+ * each month, or part of one, 25% of the duty at most. `monthsLate` counts from the end of these 30 days: 0 within
+ * them.
+ */
 export function lateRegistrationPenalty(duty: Dinar, monthsLate: number, year?: number): Dinar {
   requireNonNegative(duty, 'duty');
   const { enregistrement } = getRates(year);
-  const months = Math.max(0, Math.floor(monthsLate));
-  const pct = Math.min(enregistrement.lateInterest + enregistrement.lateMonthly * months, enregistrement.lateCap);
-  return guard('monthsLate', () => duty.percentage(pct));
+  const months = monthsBegun(monthsLate, 'monthsLate');
+  return duty.percentage(Math.min(enregistrement.lateInterest + enregistrement.lateMonthly * months, enregistrement.lateCap));
 }

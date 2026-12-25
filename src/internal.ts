@@ -44,6 +44,12 @@ export function floorToDinar(amount: Dinar): Dinar {
   return Dinar.fromCentimes(amount.toCentimes() - (amount.toCentimes() % 100));
 }
 
+/** "Par mois ou fraction de mois de retard": a month that is begun counts. */
+export function monthsBegun(months: number, label: string): number {
+  if (!(months >= 0)) throw new JibayaError(`${label} must be a number of months, 0 at least`, 'INVALID_INPUT');
+  return Math.ceil(months);
+}
+
 /** Up to the unit, past the noise of a division: 0.07 × 100 is 7.000000000000001 and stays 7. */
 export function ceilToUnit(value: number): number {
   const unit = Math.round(value);
