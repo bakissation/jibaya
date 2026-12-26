@@ -2,6 +2,7 @@ import { Dinar } from '@bakissation/dinar';
 import { JibayaError } from './errors.js';
 import { getRates, supportedYears } from './rates/index.js';
 import { applyBrackets, minDinar, requireNonNegative } from './internal.js';
+import { add, cutTo, fromDinar, most, percentOf, ratio, toDinar, type Fraction } from './salary/fraction.js';
 import { irgScale, monthlyIrg, occasionalIrg, type IrgCase, type OccasionalWork } from './salary/index.js';
 import type { RentalUse } from './types.js';
 
@@ -99,9 +100,22 @@ export function computeDividendTax(amount: Dinar, year: number): Dinar {
   return amount.percentage(getRates(year).irg.dividend);
 }
 
+const TEN = ratio(10);
+
+/**
+ * Art. 126: "arrondi à la dizaine de dinars la plus voisine, les fractions inférieures à 5 DA étant négligées", and "le
+ * minimum de perception est fixé à 10 DA".
+ */
+function toTenDinars(tax: Fraction): Dinar {
+  return toDinar(most(TEN, cutTo(add(tax, ratio(5)), 10n)), 'amount');
+}
+
 /**
  * Withholding on interest income (Art. 104-II-4). Default créances/dépôts 10%;
  * anonymous securities 50%; savings accounts 1% up to DA 50 000 then 10% above.
+ *
+ * To the nearest DA 10, and DA 10 at least (Art. 126), so that a payment under DA 10 is taxed more than it is worth.
+ * Without interest nothing is due.
  */
 export function computeInterestTax(
   amount: Dinar,
@@ -110,14 +124,14 @@ export function computeInterestTax(
 ): Dinar {
   requireNonNegative(amount, 'amount');
   const { irg } = getRates(year);
-  if (options.anonymous) return amount.percentage(irg.anonymousSecurities);
+  if (amount.isZero()) return Dinar.zero();
+  const at = (part: Dinar, rate: number): Fraction => percentOf(fromDinar(part), String(rate));
+  if (options.anonymous) return toTenDinars(at(amount, irg.anonymousSecurities));
   if (options.savings) {
-    const threshold = Dinar.fromDinars(irg.savingsThreshold);
-    const low = minDinar(amount, threshold);
-    const high = amount.subtract(low);
-    return low.percentage(irg.savingsLow).add(high.percentage(irg.savingsHigh));
+    const low = minDinar(amount, Dinar.fromDinars(irg.savingsThreshold));
+    return toTenDinars(add(at(low, irg.savingsLow), at(amount.subtract(low), irg.savingsHigh)));
   }
-  return amount.percentage(irg.interest);
+  return toTenDinars(at(amount, irg.interest));
 }
 
 /** IRG on a real-estate capital gain (Art. 77): 15%, halved for the principal residence. */

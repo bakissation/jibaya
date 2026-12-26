@@ -86,6 +86,23 @@ describe('IRG', () => {
     // 50k@1% + 50k@10% = 500 + 5 000
     expect(computeInterestTax(da(100_000), { savings: true }, 2026).toDinars()).toBe(5_500);
   });
+  it('interest: to the nearest DA 10, DA 10 at least', () => {
+    const tax = (interest: number, options = {}) => computeInterestTax(da(interest), options, 2026).toDinars();
+    expect(tax(1_234)).toBe(120); // 123.40
+    expect(tax(1_250)).toBe(130); // 125
+    expect(tax(149.99)).toBe(10); // 14.999, which is not 15
+    expect(tax(1)).toBe(10);
+    expect(tax(0)).toBe(0);
+    expect(tax(29.99, { anonymous: true })).toBe(10); // 14.995
+    expect(tax(30, { anonymous: true })).toBe(20);
+    expect(tax(50_049.99, { savings: true })).toBe(500); // 504.999
+    expect(tax(50_050, { savings: true })).toBe(510);
+    const most = Dinar.fromCentimes(Number.MAX_SAFE_INTEGER);
+    expect(computeInterestTax(most, {}, 2026).toCentimes()).toBe(900_719_925_474_000);
+  });
+  it('interest of a company: to the centime, its article does not send to the one that rounds', () => {
+    expect(computeIBSWithholding(da(1_234), 'interest', 2026).toDinars()).toBe(123.4);
+  });
   it('capital gains: real estate 15% (−50% primary), securities 15%/5%', () => {
     expect(computeRealEstateGainTax(da(1_000_000), {}, 2026).toDinars()).toBe(150_000);
     expect(computeRealEstateGainTax(da(1_000_000), { principalResidence: true }, 2026).toDinars()).toBe(75_000);

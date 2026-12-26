@@ -70,6 +70,8 @@
     {"fn":"computeIBSWithholding","args":{"amount":0,"kind":"management","year":2026},"expect":{"tax":0},"law":"CIDTA 150-2"},
     {"fn":"computeIBSWithholding","args":{"amount":5,"kind":"interest","year":2025},"expect":{"tax":1},"law":"CIDTA 150-2"},
     {"fn":"computeIBSWithholding","args":{"amount":5,"kind":"interest","year":2026},"expect":{"tax":1},"law":"CIDTA 150-2"},
+    {"fn":"computeIBSWithholding","args":{"amount":123400,"kind":"interest","year":2025},"expect":{"tax":12340},"law":"CIDTA 150-2"},
+    {"fn":"computeIBSWithholding","args":{"amount":123400,"kind":"interest","year":2026},"expect":{"tax":12340},"law":"CIDTA 150-2"},
     {"fn":"computeIBSWithholding","args":{"amount":-1,"kind":"interest","year":2025},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 150-2"},
     {"fn":"computeIBSWithholding","args":{"amount":-1,"kind":"interest","year":2026},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 150-2"},
     {"fn":"computeIBSWithholding","args":{"amount":10000000,"kind":"interest","year":2024},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},

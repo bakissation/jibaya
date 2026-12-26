@@ -64,7 +64,7 @@ vatReturn({ collected: Dinar.fromDinars(50_000), deductible: Dinar.fromDinars(30
 
 ## Rounding
 
-The tax on a salary and on occasional work follows Art. 324-1 of the CIDTA: the base is cut down to DA 10 (to DA 1 under DA 10), and the tax goes to the nearest DA 0.10. The acomptes of the IBS go down to the dinar (Art. 356-3). The other results are to the centime, the `Dinar` granularity.
+The tax on a salary and on occasional work follows Art. 324-1 of the CIDTA: the base is cut down to DA 10 (to DA 1 under DA 10), and the tax goes to the nearest DA 0.10. The acomptes of the IBS go down to the dinar (Art. 356-3). The tax withheld on interest goes to the nearest DA 10, and is DA 10 at least (Art. 126). The other results are to the centime, the `Dinar` granularity.
 
 An amount given in decimals is taken to 15 of them first, so that the noise of a division (`30009.999...96`) does not lower a base by DA 10.
 
@@ -100,6 +100,7 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `computeLatePaymentPenalty`, `amountDueWithPenalties` | a part of a month left out; 15% with `lateDeclarationCumul`, whatever the months | a month begun counts (Art. 402): half a month gives 13%. `lateDeclarationCumul` with a month of delay is `INVALID_INPUT` |
 | `STAMP_EFFET`, and `timbre.effet` in the rates | DA 233 | DA 500, since LF 2025 |
 | A VAT rate under 0 or over 100 | taken | `INVALID_INPUT` |
+| `computeInterestTax`, `interestNet` | to the centime: 1 234 pays 123.40 | to the nearest DA 10, DA 10 at least (Art. 126): 120 |
 | `selfEmployedAnnual`, under the IFU | CASNOS on the whole turnover: 1 000 000 of services gives 150 000 | on 25% of it for goods, 35% for services: 52 500 |
 | `computeRegistrationDuty`, `propertyTransferDuties` | `'succession'`, 5% whoever inherits | `'succession-close-family'` for an ascendant, a descendant or the spouse, 3% (Art. 236), and `'succession-others'`, 5% |
 | `'company-contribution'` | 1%, without a limit | 0.5%, DA 1 000 at least (Art. 248). `'joint-stock-contribution'` is new for a joint stock company, from DA 10 000 to DA 300 000 |

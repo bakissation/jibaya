@@ -64,7 +64,7 @@ Coming from version 2? See [what changed](./docs/getting-started.md#from-version
 ## Notes
 
 - **Not tax advice.** Rates are encoded from the official codes (see `docs/`), but edge cases, exemptions and rulings vary — verify against the current texts for filing.
-- The tax on a salary is rounded as Art. 324-1 of the CIDTA says: the base is cut to DA 10 and the tax goes to the nearest DA 0.10. The acomptes of the IBS go down to the dinar. The other results are to the centime.
+- The tax on a salary is rounded as Art. 324-1 of the CIDTA says: the base is cut to DA 10 and the tax goes to the nearest DA 0.10. The acomptes of the IBS go down to the dinar. The tax withheld on interest goes to the nearest DA 10 and is DA 10 at least (Art. 126). The other results are to the centime.
 - A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36), which this package does not do.
 - The cash stamp has one rate on the whole sum, not one for each part of it (DGI circular 14 of 5 March 2025): DA 35 000 pay 525 and DA 350 000 pay 7 000.
 - The acompte of the IBS in March is on the tax of the year before the last closed one (Art. 356-3 of the CIDTA): `ibsInstallments` takes the tax you give it.

@@ -38,6 +38,9 @@ export function computeIBS(
 /**
  * IBS withholding at source (Art. 150-2): 10% interest · 40% anonymous securities
  * · 20% management contracts · 30% foreign-company service contracts.
+ *
+ * To the centime, interest too: its article (155) sends to Art. 123 and 124, and not to Art. 126, which rounds the one of
+ * {@link computeInterestTax}.
  */
 export function computeIBSWithholding(amount: Dinar, kind: IbsWithholdingKind, year: number): Dinar {
   requireNonNegative(amount, 'amount');

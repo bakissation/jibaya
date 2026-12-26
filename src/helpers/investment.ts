@@ -13,7 +13,10 @@ export function dividendNet(gross: Dinar, year: number): Dinar {
   return gross.subtract(computeDividendTax(gross, year));
 }
 
-/** Net interest after withholding (créances 10% / anonymous 50% / savings 1–10%). */
+/**
+ * Net interest after withholding (créances 10% / anonymous 50% / savings 1 and 10%), which is DA 10 at least: under 0 for
+ * an interest that is less.
+ */
 export function interestNet(gross: Dinar, options: { anonymous?: boolean; savings?: boolean } = {}, year: number): Dinar {
   return gross.subtract(computeInterestTax(gross, options, year));
 }

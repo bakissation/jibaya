@@ -12,7 +12,7 @@ import { computeIRG, payroll /* … */ } from '@bakissation/jibaya';
 - `computeRentalIRG(grossRent, { use }, year)`: `use` is `'habitation' | 'commercial' | 'non-bati' | 'agricultural'`
 - `computeOccasionalIncomeTax(amount, { kind }, year)`: `kind` is `'teaching-research-or-assistance' | 'other-intellectual'`; the options and the year are required
 - `computeDividendTax(amount, year)`: for an individual whose tax home is in Algeria; the 15% of the others in 2026 are not covered
-- `computeInterestTax(amount, { anonymous?, savings? }?, year)`
+- `computeInterestTax(amount, { anonymous?, savings? }?, year)`: to the nearest DA 10, and DA 10 at least when there is interest
 - `computeRealEstateGainTax(gain, { principalResidence? }?, year)`
 - `computeSecuritiesGainTax(gain, { reinvest? }?, year)`
 

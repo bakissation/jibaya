@@ -17,6 +17,7 @@ import {
   corporateTaxDue,
   ibsInstallments,
   dividendNet,
+  interestNet,
   rentalIncomeNet,
   capitalGainNet,
   propertyTransferDuties,
@@ -161,6 +162,8 @@ describe('Helpers', () => {
   });
   it('investment & property helpers', () => {
     expect(dividendNet(da(100_000), 2026).toDinars()).toBe(90_000);
+    expect(interestNet(da(1_234), {}, 2026).toDinars()).toBe(1_114);
+    expect(interestNet(da(4), {}, 2026).toDinars()).toBe(-6); // DA 10 at least
     expect(rentalIncomeNet(da(1_000_000), { use: 'habitation' }, 2026).toDinars()).toBe(930_000);
     expect(capitalGainNet(da(1_000_000), { type: 'securities', reinvest: true }, 2026).toDinars()).toBe(950_000);
     expect(propertyTransferDuties(da(1_000_000), {}, 2026).total.toDinars()).toBe(50_030);

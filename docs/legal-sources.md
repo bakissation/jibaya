@@ -20,6 +20,8 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Reduction of 50% in the southern wilayas | LF 2000 art. 6, renewed to 31/12/2029 by LF 2025 art. 124 |
 | **Dividends 10% (LF 2026; was 15%)**, for an individual whose tax home is in Algeria | Art. 104-II-4 |
 | Dividends 15% for the other individuals (not done here) | Art. 104-III, DGI circular 08 of 4 March 2026 |
+| Tax withheld on interest: to the nearest DA 10, a half up, DA 10 at least | Art. 126 |
+| Interest of a company: to the centime | our reading of Art. 155, which sends to Art. 123 and 124 and not to Art. 126 |
 | Real-estate / securities gains 15% (−50% / 5%) | Art. 77 / 77 bis |
 | IBS 19/23/26%, withholding 10/40/20/30 | Art. 150 |
 | IBS 10% on the profit of a production put in production equipment | Art. 142 bis + 150-1 |
