@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":0,"apprenticeshipSpent":0,"employees":25,"on":"2026-06-30"},"expect":{"training":6000000,"apprenticeship":6000000,"trainingExempt":false},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":2500000,"apprenticeshipSpent":0,"employees":25,"on":"2026-06-30"},"expect":{"training":3500000,"apprenticeship":6000000,"trainingExempt":false},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":6000000,"apprenticeshipSpent":6000000,"employees":25,"on":"2026-06-30"},"expect":{"training":0,"apprenticeship":0,"trainingExempt":false},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":7500000,"apprenticeshipSpent":6000000,"employees":25,"on":"2026-06-30"},"expect":{"training":0,"apprenticeship":0,"trainingExempt":false},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":0,"apprenticeshipSpent":0,"employees":19,"on":"2026-06-30"},"expect":{"training":0,"apprenticeship":6000000,"trainingExempt":true},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":0,"apprenticeshipSpent":0,"employees":20,"on":"2026-06-30"},"expect":{"training":6000000,"apprenticeship":6000000,"trainingExempt":false},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":0,"trainingSpent":0,"apprenticeshipSpent":0,"employees":20,"on":"2026-06-30"},"expect":{"training":0,"apprenticeship":0,"trainingExempt":false},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":-1,"trainingSpent":0,"apprenticeshipSpent":0,"employees":20,"on":"2026-06-30"},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":-1,"apprenticeshipSpent":0,"employees":20,"on":"2026-06-30"},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":0,"apprenticeshipSpent":-1,"employees":20,"on":"2026-06-30"},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":0,"apprenticeshipSpent":0,"employees":25,"on":"2025-12-31"},"expect":{"error":"UNKNOWN_DAY"},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":0,"apprenticeshipSpent":0,"employees":25,"on":"2026-01-01"},"expect":{"training":6000000,"apprenticeship":6000000,"trainingExempt":false},"law":"CIDTA 196 bis to 196 quinquiès"},
+    {"fn":"trainingTaxes","args":{"payroll":600000000,"trainingSpent":0,"apprenticeshipSpent":0,"employees":25,"on":"2027-01-01"},"expect":{"error":"UNKNOWN_DAY"},"law":"CIDTA 196 bis to 196 quinquiès"}
+  ]
+}

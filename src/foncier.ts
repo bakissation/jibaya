@@ -6,7 +6,7 @@ import { requireNonNegative } from './internal.js';
  * Taxe foncière on built property (Art. 261-b CIDTA): 3% of the valeur locative
  * fiscale, or 11% for a vacant secondary residence held by an individual.
  */
-export function computeFoncierBati(valeurLocative: Dinar, options: { vacantSecondary?: boolean } = {}, year?: number): Dinar {
+export function computeFoncierBati(valeurLocative: Dinar, options: { vacantSecondary?: boolean } = {}, year: number): Dinar {
   requireNonNegative(valeurLocative, 'valeurLocative');
   const { foncier } = getRates(year);
   return valeurLocative.percentage(options.vacantSecondary ? foncier.batiVacantSecondary : foncier.bati);
@@ -20,7 +20,7 @@ export function computeFoncierBati(valeurLocative: Dinar, options: { vacantSecon
 export function computeFoncierNonBati(
   valeurLocative: Dinar,
   options: { agricultural?: boolean; urbanized?: boolean; surface?: number } = {},
-  year?: number,
+  year: number,
 ): Dinar {
   requireNonNegative(valeurLocative, 'valeurLocative');
   const { foncier } = getRates(year);

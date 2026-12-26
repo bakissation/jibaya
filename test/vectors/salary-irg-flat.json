@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {"fn":"nonMonthlyIrg","args":{"base":"0","on":"2026-06-30"},"expect":{"tax":0},"law":"CIDTA 67-4, 104 II-3 b, 324-1"},
+    {"fn":"nonMonthlyIrg","args":{"base":"9.99","on":"2026-06-30"},"expect":{"tax":90},"law":"CIDTA 67-4, 104 II-3 b, 324-1"},
+    {"fn":"nonMonthlyIrg","args":{"base":"54600","on":"2026-06-30"},"expect":{"tax":546000},"law":"CIDTA 67-4, 104 II-3 b, 324-1"},
+    {"fn":"nonMonthlyIrg","args":{"base":"18200","on":"2026-06-30"},"expect":{"tax":182000},"law":"CIDTA 67-4, 104 II-3 b, 324-1"},
+    {"fn":"nonMonthlyIrg","args":{"base":"12345.67","on":"2026-06-30"},"expect":{"tax":123400},"law":"CIDTA 67-4, 104 II-3 b, 324-1"},
+    {"fn":"nonMonthlyIrg","args":{"base":"1000.05","on":"2026-06-30"},"expect":{"tax":10000},"law":"CIDTA 67-4, 104 II-3 b, 324-1"},
+    {"fn":"nonMonthlyIrg","args":{"base":"-0.01","on":"2026-06-30"},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 67-4, 104 II-3 b, 324-1"},
+    {"fn":"nonMonthlyIrg","args":{"base":"54600","on":"2009-12-31"},"expect":{"error":"UNKNOWN_DAY"},"law":"no text read"},
+    {"fn":"nonMonthlyIrg","args":{"base":"54600","on":"2010-01-01"},"expect":{"tax":546000},"law":"LF 2010 art. 6"},
+    {"fn":"nonMonthlyIrg","args":{"base":"54600","on":"2026-12-31"},"expect":{"tax":546000},"law":"CIDTA 67-4, 104 II-3 b, 324-1"},
+    {"fn":"nonMonthlyIrg","args":{"base":"54600","on":"2027-01-01"},"expect":{"error":"UNKNOWN_DAY"},"law":"no text read"},
+    {"fn":"occasionalIrg","args":{"base":"40000","work":"teaching-research-or-assistance","on":"2026-06-30"},"expect":{"tax":400000},"law":"CIDTA 67-5, 104 II-3 c, 324-1"},
+    {"fn":"occasionalIrg","args":{"base":"40000","work":"other-intellectual","on":"2026-06-30"},"expect":{"tax":600000},"law":"CIDTA 67-5, 104 II-3 c, 324-1"},
+    {"fn":"occasionalIrg","args":{"base":"9.99","work":"other-intellectual","on":"2026-06-30"},"expect":{"tax":140},"law":"CIDTA 67-5, 104 II-3 c, 324-1"},
+    {"fn":"occasionalIrg","args":{"base":"-0.01","work":"teaching-research-or-assistance","on":"2026-06-30"},"expect":{"error":"INVALID_INPUT"},"law":"CIDTA 67-5, 104 II-3 c, 324-1"},
+    {"fn":"occasionalIrg","args":{"base":"40000","work":"teaching-research-or-assistance","on":"2019-12-31"},"expect":{"error":"UNKNOWN_DAY"},"law":"one rate of 10 % up to a yearly limit: another rule"},
+    {"fn":"occasionalIrg","args":{"base":"40000","work":"other-intellectual","on":"2020-01-01"},"expect":{"tax":600000},"law":"LF 2020 art. 17"},
+    {"fn":"occasionalIrg","args":{"base":"40000","work":"teaching-research-or-assistance","on":"2026-12-31"},"expect":{"tax":400000},"law":"CIDTA 67-5, 104 II-3 c, 324-1"},
+    {"fn":"occasionalIrg","args":{"base":"40000","work":"other-intellectual","on":"2027-01-01"},"expect":{"error":"UNKNOWN_DAY"},"law":"no text read"}
+  ]
+}

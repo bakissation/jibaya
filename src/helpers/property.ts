@@ -11,7 +11,7 @@ import type { RegistrationKind, TransferCost } from '../types.js';
 export function propertyTransferDuties(
   price: Dinar,
   options: { kind?: RegistrationKind } = {},
-  year?: number,
+  year: number,
 ): TransferCost {
   const registration = computeRegistrationDuty(price, options.kind ?? 'property-sale', year);
   const stamp = STAMP_DIMENSION;
@@ -31,7 +31,7 @@ export function annualPropertyTax(
     urbanized?: boolean;
     surface?: number;
   } = {},
-  year?: number,
+  year: number,
 ): Dinar {
   if (options.built === false) {
     return computeFoncierNonBati(

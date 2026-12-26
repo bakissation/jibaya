@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {"fn":"getRates","args":{"of":"casnos","year":2025},"expect":{"percent":"15","leastBase":21600000,"mostBase":432000000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"getRates","args":{"of":"casnos","year":2026},"expect":{"percent":"15","leastBase":21600000,"mostBase":432000000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"getRates","args":{"of":"casnos","year":2024},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
+    {"fn":"getRates","args":{"of":"casnos","year":2027},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
+    {"fn":"casnos","args":{"annualIncome":100000000,"year":2025},"expect":{"contribution":15000000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":100000000,"year":2026},"expect":{"contribution":15000000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":0,"year":2025},"expect":{"contribution":3240000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":0,"year":2026},"expect":{"contribution":3240000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":21599999,"year":2025},"expect":{"contribution":3240000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":21599999,"year":2026},"expect":{"contribution":3240000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":21600000,"year":2025},"expect":{"contribution":3240000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":21600000,"year":2026},"expect":{"contribution":3240000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":21600001,"year":2025},"expect":{"contribution":3240000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":21600001,"year":2026},"expect":{"contribution":3240000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":21600004,"year":2025},"expect":{"contribution":3240001},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":21600004,"year":2026},"expect":{"contribution":3240001},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":431999990,"year":2025},"expect":{"contribution":64799999},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":431999990,"year":2026},"expect":{"contribution":64799999},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":432000000,"year":2025},"expect":{"contribution":64800000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":432000000,"year":2026},"expect":{"contribution":64800000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":432000001,"year":2025},"expect":{"contribution":64800000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":432000001,"year":2026},"expect":{"contribution":64800000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":500000000,"year":2025},"expect":{"contribution":64800000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":500000000,"year":2026},"expect":{"contribution":64800000},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":-1,"year":2025},"expect":{"error":"INVALID_INPUT"},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":-1,"year":2026},"expect":{"error":"INVALID_INPUT"},"law":"Décret exécutif 15-289 art. 14; LFC 2020 art. 44; décret exécutif 20-240 art. 2"},
+    {"fn":"casnos","args":{"annualIncome":100000000,"year":2024},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"},
+    {"fn":"casnos","args":{"annualIncome":100000000,"year":2027},"expect":{"error":"UNKNOWN_YEAR"},"law":"no text read"}
+  ]
+}

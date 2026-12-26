@@ -24,7 +24,7 @@ export interface RateSet {
     rentalLiberatoireCeiling: number;
     rentalProvisional: number;
     /** Occasional-income rates (%). */
-    occasional: { intellectual: number; other: number };
+    occasional: { teachingResearchOrAssistance: number; otherIntellectual: number };
     /** RCM (capitaux mobiliers). */
     dividend: number;
     interest: number;
@@ -45,6 +45,8 @@ export interface RateSet {
     tourism: number;
     other: number;
     reinvested: number;
+    /** The least that is owed for an exercise (DZD). */
+    minimum: number;
     withholding: { interest: number; anonymousSecurities: number; management: number; foreignServices: number };
   };
 
@@ -96,11 +98,22 @@ export interface RateSet {
   enregistrement: {
     propertySale: number;
     donation: number;
+    /** Succession, for an ascendant, a descendant or the spouse. */
+    successionCloseFamily: number;
+    /** Succession, for any other heir. */
     succession: number;
     shareTransfer: number;
     realEstateExchange: number;
+    /** Contribution to the capital of a company (Art. 248). */
     companyContribution: number;
-    fixed: { simple: number; standard: number; mid: number; high: number; major: number };
+    /** Profits, reserves or provisions put into the capital (Art. 250). */
+    capitalisedProfits: number;
+    /** The least that both pay (DZD), then the least and the most in a joint stock company. */
+    companyMinimum: number;
+    jointStockMinimum: number;
+    jointStockMaximum: number;
+    fixed: { mid: number; high: number; major: number };
+    /** Late registration (%): the first 30 days, each month begun after them, and the most both can reach. */
     lateInterest: number;
     lateMonthly: number;
     lateCap: number;
@@ -121,10 +134,16 @@ export interface RateSet {
   social: {
     cnasEmployee: number;
     cnasEmployer: number;
+    /** Share of the fund for social works that goes to the pension branch (%). */
+    socialFund: number;
+    /** Share of the fund for social works that goes to the housing fund (%). */
     fnpos: number;
+    /** Bad weather in the building trades (%), owed once by the employer and once by the employee. */
     btphSurcharge: number;
     cnasBranches: { branch: string; employer: number; employee: number }[];
     casnos: number;
+    /** Share of a turnover that counts as the income, for who pays the IFU (%). */
+    casnosTurnover: { goods: number; services: number };
     casnosMinIncome: number;
     casnosMaxIncome: number;
     cacobatph: number;
@@ -134,12 +153,13 @@ export interface RateSet {
     alcoholCirculation: Record<string, number>; // DA per hectolitre of pure alcohol
     wineCirculation: number; // DA per hectolitre
     garantiePerHectogram: { gold: number; silver: number; platinum: number };
-    tobaccoCigarettesPerPacket: number;
-    tobaccoCigarsPerBox: number;
+    /** The additional tax on tobacco products, for a packet, a pouch or a box (DZD). */
+    tobaccoPerPacket: number;
   };
 
+  /** The acomptes of the IBS (Art. 356): the share of the reference tax (%) and the last day of each. */
   acomptes: {
     rate: number;
-    count: number;
+    dueOn: readonly { month: number; day: number }[];
   };
 }
