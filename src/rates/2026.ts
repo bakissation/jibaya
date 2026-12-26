@@ -122,7 +122,7 @@ export const RATES_2026: RateSet = {
     companyMinimum: 1_000,
     jointStockMinimum: 10_000,
     jointStockMaximum: 300_000,
-    fixed: { simple: 10, standard: 500, mid: 1_500, high: 3_000, major: 1_500_000 },
+    fixed: { mid: 1_500, high: 3_000, major: 1_500_000 }, // Art. 208, 212 and 212 bis
     // Art. 93 Code de l'Enregistrement: "une pénalité de 10 % des droits éludés si le retard est de un (01) à trente
     // (30) jours", then "3 % par mois ou fraction de mois de retard", together "un maximum de 25 %".
     lateInterest: 10,

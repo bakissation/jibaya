@@ -57,7 +57,8 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Succession: 3% for an ascendant, a descendant or the spouse, 5% for others, on the net share of each | Art. 236 |
 | Donation 5% (the ones that are exempt are not covered) | Art. 231 |
 | Late registration: 10% for 30 days, then 3% a month begun, 25% at most | Art. 93; that the months start after day 30 is our reading, no circular found |
-| Droits fixes (10/500/1500/3000/1.5M DA) | Art. 207–212 bis |
+| Droits fixes: 1 500 / 3 000 / 1 500 000 DA | Art. 208 / 212 / 212 bis |
+| The droits fixes of 10 and 500 DA are repealed | Art. 207, by LF 1984 art. 123; Art. 211, by LF 2011 art. 22 |
 
 ## Penalties
 

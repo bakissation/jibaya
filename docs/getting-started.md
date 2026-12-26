@@ -104,6 +104,7 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | `computeRegistrationDuty`, `propertyTransferDuties` | `'succession'`, 5% whoever inherits | `'succession-close-family'` for an ascendant, a descendant or the spouse, 3% (Art. 236), and `'succession-others'`, 5% |
 | `'company-contribution'` | 1%, without a limit | 0.5%, DA 1 000 at least (Art. 248). `'joint-stock-contribution'` is new for a joint stock company, from DA 10 000 to DA 300 000 |
 | Profits, reserves or provisions put into the capital | `'company-contribution'` | `'capitalised-profits'`, or `'joint-stock-capitalised-profits'`: 1% within the same limits (Art. 250) |
+| `registrationFixedDuty`, and `enregistrement.fixed` in the rates | `'simple'`, DA 10, and `'standard'`, DA 500 | both removed, their articles are repealed: an act that no article taxes pays `'mid'`, DA 1 500 (Art. 208) |
 | A `kind` of registration that is not in the list | 1%, as a contribution to a company | `JibayaError`, `UNKNOWN_CATEGORY` |
 | `taxeTabac` | `(quantity, product, year?)`, DA 3 a packet and DA 15 a box: a contribution of LFC 1996 (art. 11), for six months | `(packets, year)`, the additional tax: DA 75 a packet in 2026, DA 65 in 2025 |
 | `indirect` in the rates | `tobaccoCigarettesPerPacket`, `tobaccoCigarsPerBox` | `tobaccoPerPacket` |

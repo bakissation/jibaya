@@ -52,11 +52,11 @@ export function computeRegistrationDuty(amount: Dinar, kind: RegistrationKind, y
   }
 }
 
-/** A fixed registration duty (droit fixe, Art. 207–212 bis): 10 / 500 / 1 500 / 3 000 / 1 500 000 DA. */
-export function registrationFixedDuty(
-  tier: 'simple' | 'standard' | 'mid' | 'high' | 'major',
-  year: number,
-): Dinar {
+/**
+ * A fixed registration duty (droit fixe): DA 1 500 for an act that no article taxes (Art. 208), 3 000 for the end of a
+ * company (Art. 212), 1 500 000 for the licence of a liaison office (Art. 212 bis).
+ */
+export function registrationFixedDuty(tier: 'mid' | 'high' | 'major', year: number): Dinar {
   const { fixed } = getRates(year).enregistrement;
   if (fixed[tier] === undefined) throw new JibayaError(`Unknown tier: ${tier}`, 'UNKNOWN_CATEGORY');
   return Dinar.fromDinars(fixed[tier]);

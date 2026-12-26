@@ -149,7 +149,14 @@ describe('Registration', () => {
   it('proportional and fixed duties', () => {
     expect(computeRegistrationDuty(da(1_000_000), 'property-sale', 2026).toDinars()).toBe(50_000);
     expect(computeRegistrationDuty(da(1_000_000), 'share-transfer', 2026).toDinars()).toBe(25_000);
-    expect(registrationFixedDuty('standard', 2026).toDinars()).toBe(500);
+    expect(registrationFixedDuty('mid', 2026).toDinars()).toBe(1_500);
+    expect(registrationFixedDuty('high', 2026).toDinars()).toBe(3_000);
+    expect(registrationFixedDuty('major', 2026).toDinars()).toBe(1_500_000);
+    for (const repealed of ['simple', 'standard']) {
+      expect(() => registrationFixedDuty(repealed as never, 2026), repealed).toThrow(
+        expect.objectContaining({ code: 'UNKNOWN_CATEGORY' }),
+      );
+    }
   });
   it('a contribution to a company pays 0.5%, DA 1 000 at least', () => {
     for (const year of jibaya.supportedYears()) {

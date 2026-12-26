@@ -216,7 +216,7 @@ describe('Rate years', () => {
       isVATDeductible: [one, {}],
       computeStampDuty: [one],
       computeRegistrationDuty: [one, 'property-sale'],
-      registrationFixedDuty: ['simple'],
+      registrationFixedDuty: ['mid'],
       lateRegistrationPenalty: [one, 0],
       computeLatePaymentPenalty: [one, {}],
       computeInsufficiencyPenalty: [one],
