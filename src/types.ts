@@ -20,10 +20,14 @@ export type IbsWithholdingKind =
 export type RegistrationKind =
   | 'property-sale'
   | 'donation'
-  | 'succession'
+  | 'succession-close-family'
+  | 'succession-others'
   | 'share-transfer'
   | 'real-estate-exchange'
-  | 'company-contribution';
+  | 'company-contribution'
+  | 'joint-stock-contribution'
+  | 'capitalised-profits'
+  | 'joint-stock-capitalised-profits';
 
 /** VAT rate selector. Either a named rate or an explicit percentage. */
 export type VatRate = 'normal' | 'reduced' | number;
@@ -46,8 +50,11 @@ export interface Payslip {
   cnasEmployee: Dinar;
   taxableAfterCnas: Dinar;
   irg: Dinar;
+  /** Bad weather in the building trades, withheld after the tax; 0 outside them. */
+  badWeatherEmployee: Dinar;
   net: Dinar;
   cnasEmployer: Dinar;
+  fnpos: Dinar;
   cacobatph: Dinar;
   employerCost: Dinar;
 }
@@ -96,8 +103,15 @@ export interface CorporateTax {
   due: Dinar;
 }
 
+/** An acompte of the IBS and the last day to pay it. */
+export interface Installment {
+  month: number;
+  day: number;
+  amount: Dinar;
+}
+
 /** Provisional-acompte schedule from {@link ibsInstallments}. */
 export interface InstallmentSchedule {
-  acomptes: Dinar[];
+  acomptes: Installment[];
   solde: Dinar;
 }

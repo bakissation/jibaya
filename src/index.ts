@@ -16,6 +16,7 @@ export type {
   TransferCost,
   AmountDue,
   CorporateTax,
+  Installment,
   InstallmentSchedule,
 } from './types.js';
 export { getRates, supportedYears, LATEST_YEAR, RATES_2025, RATES_2026, type RateSet, type Bracket } from './rates/index.js';
@@ -51,7 +52,11 @@ export { computeRegistrationDuty, registrationFixedDuty, lateRegistrationPenalty
 export { computeLatePaymentPenalty, computeInsufficiencyPenalty } from './penalties.js';
 
 // Social contributions
-export { cnasEmployee, cnasEmployer, cnasBreakdown, casnos, cacobatph } from './social.js';
+export { cnasEmployee, cnasEmployer, cnasBreakdown, fnpos, casnos, cacobatph } from './social.js';
+
+// Salary: the tables by date and what they give
+export * from './salary/index.js';
+export { Dinar } from '@bakissation/dinar';
 
 // Indirect duties
 export {

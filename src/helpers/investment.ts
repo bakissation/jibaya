@@ -6,15 +6,19 @@ import {
   computeRentalIRG,
   computeSecuritiesGainTax,
 } from '../irg.js';
+import { unknownName } from '../internal.js';
 import type { RentalUse } from '../types.js';
 
-/** Net dividend after the RCM withholding (10% in 2026). */
-export function dividendNet(gross: Dinar, year?: number): Dinar {
+/** Net dividend after the RCM withholding (10% in 2026, for who has a tax home in Algeria: {@link computeDividendTax}). */
+export function dividendNet(gross: Dinar, year: number): Dinar {
   return gross.subtract(computeDividendTax(gross, year));
 }
 
-/** Net interest after withholding (créances 10% / anonymous 50% / savings 1–10%). */
-export function interestNet(gross: Dinar, options: { anonymous?: boolean; savings?: boolean } = {}, year?: number): Dinar {
+/**
+ * Net interest after withholding (créances 10% / anonymous 50% / savings 1 and 10%), which is DA 10 at least: under 0 for
+ * an interest that is less.
+ */
+export function interestNet(gross: Dinar, options: { anonymous?: boolean; savings?: boolean } = {}, year: number): Dinar {
   return gross.subtract(computeInterestTax(gross, options, year));
 }
 
@@ -22,16 +26,19 @@ export function interestNet(gross: Dinar, options: { anonymous?: boolean; saving
 export function capitalGainNet(
   gain: Dinar,
   options: { type: 'real-estate'; principalResidence?: boolean } | { type: 'securities'; reinvest?: boolean },
-  year?: number,
+  year: number,
 ): Dinar {
-  const tax =
-    options.type === 'real-estate'
-      ? computeRealEstateGainTax(gain, { principalResidence: options.principalResidence }, year)
-      : computeSecuritiesGainTax(gain, { reinvest: options.reinvest }, year);
-  return gain.subtract(tax);
+  switch (options.type) {
+    case 'real-estate':
+      return gain.subtract(computeRealEstateGainTax(gain, { principalResidence: options.principalResidence }, year));
+    case 'securities':
+      return gain.subtract(computeSecuritiesGainTax(gain, { reinvest: options.reinvest }, year));
+    default:
+      return unknownName((options as { type: unknown }).type, 'type');
+  }
 }
 
 /** Net rental income after the libératoire IRG (Art. 104-II-2). */
-export function rentalIncomeNet(grossRent: Dinar, options: { use: RentalUse }, year?: number): Dinar {
+export function rentalIncomeNet(grossRent: Dinar, options: { use: RentalUse }, year: number): Dinar {
   return grossRent.subtract(computeRentalIRG(grossRent, options, year));
 }

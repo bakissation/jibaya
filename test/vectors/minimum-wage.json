@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {"fn":"minimumWage","args":{"on":"2011-12-31"},"expect":{"error":"UNKNOWN_DAY"},"law":"no text read"},
+    {"fn":"minimumWage","args":{"on":"2012-01-01"},"expect":{"month":1800000,"hour":10384,"monthHours":"173.33","from":"2012-01-01","to":"2020-05-31","law":{"text":"Décret présidentiel 11-407","article":"1, 3","writtenBy":"Décret présidentiel 11-407"}},"law":"Décret présidentiel 11-407"},
+    {"fn":"minimumWage","args":{"on":"2020-05-31"},"expect":{"month":1800000,"hour":10384,"monthHours":"173.33","from":"2012-01-01","to":"2020-05-31","law":{"text":"Décret présidentiel 11-407","article":"1, 3","writtenBy":"Décret présidentiel 11-407"}},"law":"Décret présidentiel 11-407"},
+    {"fn":"minimumWage","args":{"on":"2020-06-01"},"expect":{"month":2000000,"hour":11538,"monthHours":"173.33","from":"2020-06-01","to":"2025-12-31","law":{"text":"Décret présidentiel 21-137","article":"1, 3","writtenBy":"Décret présidentiel 21-137"}},"law":"Décret présidentiel 21-137"},
+    {"fn":"minimumWage","args":{"on":"2025-12-31"},"expect":{"month":2000000,"hour":11538,"monthHours":"173.33","from":"2020-06-01","to":"2025-12-31","law":{"text":"Décret présidentiel 21-137","article":"1, 3","writtenBy":"Décret présidentiel 21-137"}},"law":"Décret présidentiel 21-137"},
+    {"fn":"minimumWage","args":{"on":"2026-01-01"},"expect":{"month":2400000,"hour":13846,"monthHours":"173.33","from":"2026-01-01","to":"2026-12-31","law":{"text":"Décret présidentiel 26-01","article":"1, 3","writtenBy":"Décret présidentiel 26-01"}},"law":"Décret présidentiel 26-01"},
+    {"fn":"minimumWage","args":{"on":"2026-12-31"},"expect":{"month":2400000,"hour":13846,"monthHours":"173.33","from":"2026-01-01","to":"2026-12-31","law":{"text":"Décret présidentiel 26-01","article":"1, 3","writtenBy":"Décret présidentiel 26-01"}},"law":"Décret présidentiel 26-01"},
+    {"fn":"minimumWage","args":{"on":"2027-01-01"},"expect":{"error":"UNKNOWN_DAY"},"law":"no text read"}
+  ]
+}
