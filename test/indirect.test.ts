@@ -37,7 +37,7 @@ describe('what a Dinar refuses', () => {
       invoice: () => jibaya.invoice({ ht: most }, 2026),
       droitCirculationVin: () => jibaya.droitCirculationVin(1e15, 2026),
       droitCirculationAlcool: () => jibaya.droitCirculationAlcool(1e15, 'medicinal', 2026),
-      taxeTabac: () => jibaya.taxeTabac(1e15, 'cigars', 2026),
+      taxeTabac: () => jibaya.taxeTabac(1e15, 2026),
     };
     for (const [name, call] of Object.entries(calls)) expect(call, name).toThrow(refused('INVALID_INPUT'));
   });
@@ -250,9 +250,14 @@ describe('Indirect duties', () => {
     expect(droitGarantie(2.002, 'silver', 2026).toDinars()).toBe(5.01); // 5.005 DA, half-up
     expect(droitEssai('platinum', 1, 2026).toDinars()).toBe(300);
   });
-  it('tobacco specific duty', () => {
-    expect(taxeTabac(1_000, 'cigarettes', 2026).toDinars()).toBe(3_000);
-    expect(taxeTabac(10, 'cigars', 2026).toDinars()).toBe(150);
-    expect(taxeTabac(0.009, 'cigars', 2026).toDinars()).toBe(0.14); // 0.135
+  it('additional tax on tobacco: DA 75 a packet in 2026, DA 65 in 2025', () => {
+    expect(taxeTabac(1, 2026).toDinars()).toBe(75);
+    expect(taxeTabac(1_000, 2026).toDinars()).toBe(75_000);
+    expect(taxeTabac(1_000, 2025).toDinars()).toBe(65_000);
+    expect(taxeTabac(0, 2026).isZero()).toBe(true);
+    expect(() => taxeTabac(-1, 2026)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
+    // The call of version 2, with a product.
+    const before = taxeTabac as (...args: unknown[]) => Dinar;
+    expect(() => before(1_000, 'cigarettes', 2026)).toThrow(expect.objectContaining({ code: 'UNKNOWN_YEAR' }));
   });
 });

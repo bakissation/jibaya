@@ -153,8 +153,8 @@ export interface RateSet {
     alcoholCirculation: Record<string, number>; // DA per hectolitre of pure alcohol
     wineCirculation: number; // DA per hectolitre
     garantiePerHectogram: { gold: number; silver: number; platinum: number };
-    tobaccoCigarettesPerPacket: number;
-    tobaccoCigarsPerBox: number;
+    /** The additional tax on tobacco products, for a packet, a pouch or a box (DZD). */
+    tobaccoPerPacket: number;
   };
 
   /** The acomptes of the IBS (Art. 356): the share of the reference tax (%) and the last day of each. */

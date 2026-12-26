@@ -88,6 +88,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Droit de circulation vin 50 000 DA/hl | Art. 176 |
 | Droit de garantie (per hectogramme): gold 16 000 / platinum 30 000 / silver 250 | Art. 340 |
 | Droit d'essai (coupelle/humide, per operation) | Art. 342 |
-| Tobacco specific duty (per packet) | Art. 271–321 |
+| Additional tax on tobacco: DA 75 a packet in 2026, DA 65 in 2025 | LF 2002 art. 36, by LF 2026 art. 102 and LF 2025 art. 140 |
+| Taxe intérieure de consommation on tobacco (not done here) | Art. 25 CTCA |
 
 > **Not tax advice.** Encoded faithfully from the codes above, but exemptions, rulings and edge cases vary — verify against the current texts for filing.

@@ -230,7 +230,7 @@ describe('Rate years', () => {
       droitCirculationVin: [1],
       droitGarantie: [1, 'gold'],
       droitEssai: ['gold', 1],
-      taxeTabac: [1, 'cigars'],
+      taxeTabac: [1],
       payroll: [one, {}],
       grossFromNet: [one, {}],
       payrollBatch: [[{ gross: one }]],

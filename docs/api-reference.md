@@ -70,7 +70,7 @@ What to know:
 
 ## Indirect duties
 - `droitCirculationAlcool(hectolitres, category, year)` · `droitCirculationVin(hectolitres, year)`
-- `droitGarantie(grams, metal, year)` · `droitEssai(metal, operations?, year)` · `taxeTabac(quantity, product, year)`
+- `droitGarantie(grams, metal, year)` · `droitEssai(metal, operations?, year)` · `taxeTabac(packets, year)`: the additional tax, DA 75 a packet, pouch or box in 2026 and DA 65 in 2025
 
 ## Composite helpers (return typed records)
 - `payroll(grossMonthly, { disabled?, retiree?, btph? }?, year): Payslip` · `grossFromNet(netTarget, options?, year): Payslip` · `payrollBatch(employees, year): PayrollBatch`

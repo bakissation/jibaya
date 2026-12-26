@@ -170,8 +170,7 @@ export const RATES_2026: RateSet = {
     },
     wineCirculation: 50_000,
     garantiePerHectogram: { gold: 16_000, silver: 250, platinum: 30_000 },
-    tobaccoCigarettesPerPacket: 3,
-    tobaccoCigarsPerBox: 15,
+    tobaccoPerPacket: 75, // LF 2002 art. 36, written by LF 2026 art. 102
   },
 
   // Art. 356-2 CIDTA: "trois (3) versements d'acomptes", "au plus tard, le 20 mars, le 20 juin et le 20 novembre";

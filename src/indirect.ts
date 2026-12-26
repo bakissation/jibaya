@@ -41,10 +41,12 @@ export function droitEssai(metal: Metal, operations = 1, year: number): Dinar {
   return multiplyByRatio(Dinar.fromDinars(perOperation), operations, 1);
 }
 
-/** Specific tobacco duty (Art. 271–321 + tariffs): cigarettes DA 3/packet, cigars DA 15/box (on top of TIC). */
-export function taxeTabac(quantity: number, product: 'cigarettes' | 'cigars', year: number): Dinar {
-  requirePositiveQuantity(quantity, 'quantity');
-  const { indirect } = getRates(year);
-  const rate = product === 'cigars' ? indirect.tobaccoCigarsPerBox : indirect.tobaccoCigarettesPerPacket;
-  return multiplyByRatio(Dinar.fromDinars(rate), quantity, 1);
+/**
+ * Additional tax on tobacco products (LF 2002 art. 36), for each packet, pouch or box: DA 75 since LF 2026 art. 102,
+ * DA 65 in 2025 (LF 2025 art. 140). It comes on top of the taxe intérieure de consommation (Art. 25 CTCA), which is not
+ * done here, and it is part of the base of the VAT.
+ */
+export function taxeTabac(packets: number, year: number): Dinar {
+  requirePositiveQuantity(packets, 'packets');
+  return multiplyByRatio(Dinar.fromDinars(getRates(year).indirect.tobaccoPerPacket), packets, 1);
 }
