@@ -1,5 +1,6 @@
 import { Dinar } from '@bakissation/dinar';
 import { maxDinar } from '../internal.js';
+import { vatDue } from '../tva.js';
 import type { VatReturn } from '../types.js';
 
 /**
@@ -9,7 +10,7 @@ import type { VatReturn } from '../types.js';
  */
 export function vatReturn(input: { collected: Dinar; deductible: Dinar }): VatReturn {
   const { collected, deductible } = input;
-  const net = collected.subtract(deductible);
+  const net = vatDue(collected, deductible);
   return {
     collected,
     deductible,

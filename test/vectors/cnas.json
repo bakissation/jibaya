@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {"fn":"cnasRates","args":{"on":"2015-09-30"},"expect":{"error":"UNKNOWN_DAY"},"law":"no text read"},
+    {"fn":"cnasRates","args":{"on":"2015-10-01"},"expect":{"branches":[{"branch":"social-insurance","employer":"11.5","employee":"1.5","socialFund":"0"},{"branch":"work-accidents","employer":"1.25","employee":"0","socialFund":"0"},{"branch":"pension","employer":"11","employee":"6.75","socialFund":"0.5"},{"branch":"unemployment","employer":"1","employee":"0.5","socialFund":"0"},{"branch":"early-retirement","employer":"0.25","employee":"0.25","socialFund":"0"}],"housingFund":"0.5","from":"2015-10-01","to":"2026-12-31","law":{"text":"Décret 94-187","article":"2","writtenBy":"Décret exécutif 15-236 art. 1"}},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnasRates","args":{"on":"2027-01-01"},"expect":{"error":"UNKNOWN_DAY"},"law":"no text read"},
+    {"fn":"cnas","args":{"base":0,"on":"2026-06-30"},"expect":{"employee":0,"employer":0,"socialFund":0,"housingFund":0},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":2400000,"on":"2026-06-30"},"expect":{"employee":216000,"employer":600000,"socialFund":12000,"housingFund":12000},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":4500000,"on":"2026-06-30"},"expect":{"employee":405000,"employer":1125000,"socialFund":22500,"housingFund":22500},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":4500005,"on":"2026-06-30"},"expect":{"employee":405000,"employer":1125001,"socialFund":22500,"housingFund":22500},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":4500006,"on":"2026-06-30"},"expect":{"employee":405001,"employer":1125002,"socialFund":22500,"housingFund":22500},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":4000050,"on":"2026-06-30"},"expect":{"employee":360005,"employer":1000013,"socialFund":20000,"housingFund":20000},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":10000000,"on":"2026-06-30"},"expect":{"employee":900000,"employer":2500000,"socialFund":50000,"housingFund":50000},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":-4000050,"on":"2026-06-30"},"expect":{"employee":-360005,"employer":-1000013,"socialFund":-20000,"housingFund":-20000},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":4500000,"on":"2015-09-30"},"expect":{"error":"UNKNOWN_DAY"},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"},
+    {"fn":"cnas","args":{"base":4500000,"on":"2027-01-01"},"expect":{"error":"UNKNOWN_DAY"},"law":"Décret 94-187 art. 2, written by décret exécutif 15-236 art. 1; housing fund: décret exécutif 94-186 art. 3"}
+  ]
+}

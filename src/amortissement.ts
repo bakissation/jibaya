@@ -3,9 +3,9 @@ import { JibayaError } from './errors.js';
 import { getRates } from './rates/index.js';
 import { multiplyByRatio, requireNonNegative } from './internal.js';
 
-function requireLife(usefulLifeYears: number): number {
-  if (!Number.isFinite(usefulLifeYears) || usefulLifeYears < 1) {
-    throw new JibayaError('usefulLifeYears must be ≥ 1', 'INVALID_INPUT');
+function requireLife(usefulLifeYears: number, least = 1): number {
+  if (!Number.isFinite(usefulLifeYears) || usefulLifeYears < least) {
+    throw new JibayaError(`usefulLifeYears must be ≥ ${least}`, 'INVALID_INPUT');
   }
   return usefulLifeYears;
 }
@@ -19,12 +19,12 @@ export function amortizationLinear(base: Dinar, usefulLifeYears: number): Dinar 
 
 /**
  * Declining-balance annuity (Art. 174-2): the straight-line rate × a coefficient
- * (1.5 for a 3–4 yr life, 2 for 5–6, 2.5 for >6), applied to the **current book
- * value** — pass the residual each year.
+ * (1.5 for a life of 3 or 4 years, 2 for 5 or 6, 2.5 over 6), applied to the **current book
+ * value**: pass the residual each year. The article gives none under 3 years, which is refused.
  */
-export function amortizationDegressive(currentBookValue: Dinar, usefulLifeYears: number, year?: number): Dinar {
+export function amortizationDegressive(currentBookValue: Dinar, usefulLifeYears: number, year: number): Dinar {
   requireNonNegative(currentBookValue, 'currentBookValue');
-  requireLife(usefulLifeYears);
+  requireLife(usefulLifeYears, 3);
   const { amortissement } = getRates(year);
   const coefficient =
     usefulLifeYears <= 4 ? amortissement.short : usefulLifeYears <= 6 ? amortissement.medium : amortissement.long;

@@ -14,9 +14,9 @@ const REGISTRY: Record<number, RateSet> = {
 /** The most recent Loi de Finances year jibaya has rates for. */
 export const LATEST_YEAR = 2026;
 
-/** Resolve the rate set for a year (defaults to the latest). Throws on unknown years. */
-export function getRates(year: number = LATEST_YEAR): RateSet {
-  const rates = REGISTRY[year];
+/** The rate set of a year. No year is guessed: an unknown one, or none, throws `UNKNOWN_YEAR`. */
+export function getRates(year: number): RateSet {
+  const rates = Object.hasOwn(REGISTRY, year) ? REGISTRY[year] : undefined;
   if (!rates) {
     const known = Object.keys(REGISTRY).join(', ');
     throw new JibayaError(`No rates for year ${year} (known: ${known})`, 'UNKNOWN_YEAR');

@@ -12,12 +12,57 @@ export function maxDinar(a: Dinar, b: Dinar): Dinar {
   return a.greaterThanOrEqual(b) ? a : b;
 }
 
+/** Reject what is not an amount: JavaScript lets an argument be forgotten. */
+export function requireAmount(amount: Dinar, label: string): Dinar {
+  if (typeof amount?.toCentimes !== 'function') {
+    throw new JibayaError(`${label} must be a Dinar`, 'INVALID_INPUT');
+  }
+  return amount;
+}
+
+/** Give a result, or a `JibayaError` when a `Dinar` refuses it: too large, or multiplied by what is no number. */
+export function guard<T>(label: string, result: () => T): T {
+  try {
+    return result();
+  } catch (error) {
+    // By name: an amount made by another copy of dinar throws the class of that copy.
+    if (!(error instanceof Error) || error.name !== 'MoneyError') throw error;
+    throw new JibayaError(`${label}: ${error.message}`, 'INVALID_INPUT');
+  }
+}
+
+/** Refuse a name that is not in its list. JavaScript lets any name through, and none may be taxed as another one. */
+export function unknownName(name: unknown, label: string): never {
+  throw new JibayaError(`Unknown ${label}: ${String(name)}`, 'UNKNOWN_CATEGORY');
+}
+
+/** The value of a name. */
+export function valueOf<K extends string, V>(values: Readonly<Record<K, V>>, name: K, label: string): V {
+  return Object.hasOwn(values, name) ? values[name] : unknownName(name, label);
+}
+
 /** Reject negative amounts on inputs that must be ≥ 0. */
 export function requireNonNegative(amount: Dinar, label: string): Dinar {
-  if (amount.isNegative()) {
+  if (requireAmount(amount, label).isNegative()) {
     throw new JibayaError(`${label} must not be negative`, 'INVALID_INPUT');
   }
   return amount;
+}
+
+/** "Arrondi au dinar inférieur", for an amount that is not negative. */
+export function floorToDinar(amount: Dinar): Dinar {
+  return Dinar.fromCentimes(amount.toCentimes() - (amount.toCentimes() % 100));
+}
+
+/** "Par mois ou fraction de mois de retard": a month that is begun counts. */
+export function monthsBegun(months: number, label: string): number {
+  if (!(months >= 0)) throw new JibayaError(`${label} must be a number of months, 0 at least`, 'INVALID_INPUT');
+  return Math.ceil(months);
+}
+
+/** A percentage to twelve decimals, without the noise of a division: 0.07 × 100 is 7.000000000000001, and here 7. */
+export function withoutNoise(percent: number): number {
+  return Math.round(percent * 1e12) / 1e12;
 }
 
 /**
@@ -48,10 +93,11 @@ function toRatio(value: number): [number, number] {
 export function multiplyByRatio(amount: Dinar, numerator: number, denominator: number): Dinar {
   const [a, b] = toRatio(numerator);
   const [c, d] = toRatio(denominator);
-  if (Number.isSafeInteger(a * d) && Number.isSafeInteger(b * c)) {
-    return amount.multiplyRatio(a * d, b * c);
-  }
-  return amount.multiply(numerator / denominator);
+  return guard('amount', () =>
+    Number.isSafeInteger(a * d) && Number.isSafeInteger(b * c)
+      ? amount.multiplyRatio(a * d, b * c)
+      : amount.multiply(numerator / denominator),
+  );
 }
 
 /**
