@@ -1,7 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
 import { JibayaError } from './errors.js';
 import { getRates } from './rates/index.js';
-import { monthsBegun, requireNonNegative } from './internal.js';
+import { maxDinar, minDinar, monthsBegun, requireNonNegative } from './internal.js';
 import type { RegistrationKind } from './types.js';
 
 const RATE_NAMES = {
@@ -12,12 +12,21 @@ const RATE_NAMES = {
   'share-transfer': 'shareTransfer',
   'real-estate-exchange': 'realEstateExchange',
   'company-contribution': 'companyContribution',
+  'joint-stock-contribution': 'companyContribution',
+  'capitalised-profits': 'capitalisedProfits',
+  'joint-stock-capitalised-profits': 'capitalisedProfits',
 } as const satisfies Record<RegistrationKind, string>;
 
 /**
  * Proportional registration duty (Code de l'Enregistrement): property sale 5% (Art. 252), donation 5% (Art. 231),
  * succession 3% for an ascendant, a descendant or the spouse and 5% for others (Art. 236), share transfer 2.5%
- * (Art. 218), real-estate exchange 2.5% (Art. 226), company contribution 1% (Art. 250).
+ * (Art. 218), real-estate exchange 2.5% (Art. 226).
+ *
+ * On the capital of a company that is formed, extended, transformed or merged, or on what is added to it, 0.5% and
+ * DA 1 000 at least; in a joint stock company, from DA 10 000 to DA 300 000 (Art. 248). `capitalised-profits` is for
+ * the profits, reserves or provisions put into the capital, at 1% (Art. 250); those that already paid the IBS go by the
+ * contribution. The article only changes the rate of the duty of Art. 248: that its limits stay is our reading. An act
+ * that also passes goods between the partners, or a debt to the company, is not covered.
  *
  * For a succession, `amount` is "la part nette revenant à chaque ayant droit". Not covered: the donations that are
  * exempt, as between parents and children or spouses (231), and for a succession the home of the deceased, the 3% on
@@ -27,7 +36,20 @@ export function computeRegistrationDuty(amount: Dinar, kind: RegistrationKind, y
   requireNonNegative(amount, 'amount');
   const { enregistrement } = getRates(year);
   if (!Object.hasOwn(RATE_NAMES, kind)) throw new JibayaError(`Unknown kind: ${String(kind)}`, 'UNKNOWN_CATEGORY');
-  return amount.percentage(enregistrement[RATE_NAMES[kind]]);
+  const duty = amount.percentage(enregistrement[RATE_NAMES[kind]]);
+  switch (kind) {
+    case 'company-contribution':
+    case 'capitalised-profits':
+      return maxDinar(duty, Dinar.fromDinars(enregistrement.companyMinimum));
+    case 'joint-stock-contribution':
+    case 'joint-stock-capitalised-profits':
+      return maxDinar(
+        minDinar(duty, Dinar.fromDinars(enregistrement.jointStockMaximum)),
+        Dinar.fromDinars(enregistrement.jointStockMinimum),
+      );
+    default:
+      return duty;
+  }
 }
 
 /** A fixed registration duty (droit fixe, Art. 207–212 bis): 10 / 500 / 1 500 / 3 000 / 1 500 000 DA. */

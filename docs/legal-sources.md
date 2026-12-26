@@ -50,7 +50,10 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Timbre de quittance (cash stamp) 1/1.5/2%, floor 5 DA | Art. 100 Code du Timbre |
 | One rate on the whole sum: 35 000 pays 525, 350 000 pays 7 000 | DGI circular 14 of 5 March 2025 |
 | Timbre de dimension 30 DA / effet payable at a bank 500 DA | Art. 58 / 86, by LF 2025 art. 43 |
-| Registration: sale 5 / shares 2.5 / apport 1% | Art. 252 / 218 / 250 Code de l'Enregistrement |
+| Registration: sale 5% / shares 2.5% | Art. 252 / 218 Code de l'Enregistrement |
+| Contribution to a company 0.5%, DA 1 000 at least; in a joint stock company, from DA 10 000 to DA 300 000 | Art. 248 |
+| Profits, reserves or provisions put into the capital 1%, or 0.5% when they already paid the IBS | Art. 250 |
+| The limits of Art. 248 hold at 1% too | our reading of Art. 250, which only changes the rate of "le droit établi par l'article 248" |
 | Succession: 3% for an ascendant, a descendant or the spouse, 5% for others, on the net share of each | Art. 236 |
 | Donation 5% (the ones that are exempt are not covered) | Art. 231 |
 | Late registration: 10% for 30 days, then 3% a month begun, 25% at most | Art. 93; that the months start after day 30 is our reading, no circular found |

@@ -149,8 +149,35 @@ describe('Registration', () => {
   it('proportional and fixed duties', () => {
     expect(computeRegistrationDuty(da(1_000_000), 'property-sale', 2026).toDinars()).toBe(50_000);
     expect(computeRegistrationDuty(da(1_000_000), 'share-transfer', 2026).toDinars()).toBe(25_000);
-    expect(computeRegistrationDuty(da(1_000_000), 'company-contribution', 2026).toDinars()).toBe(10_000);
     expect(registrationFixedDuty('standard', 2026).toDinars()).toBe(500);
+  });
+  it('a contribution to a company pays 0.5%, DA 1 000 at least', () => {
+    for (const year of jibaya.supportedYears()) {
+      const duty = (capital: number) => computeRegistrationDuty(da(capital), 'company-contribution', year).toDinars();
+      expect(duty(1_000_000)).toBe(5_000);
+      expect(duty(200_000)).toBe(1_000);
+      expect(duty(199_999)).toBe(1_000);
+      expect(duty(200_002)).toBe(1_000.01);
+      expect(duty(1)).toBe(1_000);
+      expect(duty(100_000_000)).toBe(500_000); // no limit above
+    }
+  });
+  it('in a joint stock company the duty is from DA 10 000 to DA 300 000', () => {
+    const duty = (capital: number) => computeRegistrationDuty(da(capital), 'joint-stock-contribution', 2026).toDinars();
+    expect(duty(1_000_000)).toBe(10_000);
+    expect(duty(2_000_002)).toBe(10_000.01);
+    expect(duty(20_000_000)).toBe(100_000);
+    expect(duty(60_000_000)).toBe(300_000);
+    expect(duty(100_000_000)).toBe(300_000);
+  });
+  it('profits, reserves or provisions put into the capital pay 1%, within the same limits', () => {
+    const duty = (amount: number, kind: jibaya.RegistrationKind) => computeRegistrationDuty(da(amount), kind, 2026).toDinars();
+    expect(duty(1_000_000, 'capitalised-profits')).toBe(10_000);
+    expect(duty(50_000, 'capitalised-profits')).toBe(1_000);
+    expect(duty(100_000_000, 'capitalised-profits')).toBe(1_000_000);
+    expect(duty(500_000, 'joint-stock-capitalised-profits')).toBe(10_000);
+    expect(duty(5_000_000, 'joint-stock-capitalised-profits')).toBe(50_000);
+    expect(duty(100_000_000, 'joint-stock-capitalised-profits')).toBe(300_000);
   });
   it('a succession pays 3% for an ascendant, a descendant or the spouse, and 5% for others', () => {
     for (const year of jibaya.supportedYears()) {

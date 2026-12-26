@@ -104,7 +104,14 @@ export interface RateSet {
     succession: number;
     shareTransfer: number;
     realEstateExchange: number;
+    /** Contribution to the capital of a company (Art. 248). */
     companyContribution: number;
+    /** Profits, reserves or provisions put into the capital (Art. 250). */
+    capitalisedProfits: number;
+    /** The least that both pay (DZD), then the least and the most in a joint stock company. */
+    companyMinimum: number;
+    jointStockMinimum: number;
+    jointStockMaximum: number;
     fixed: { simple: number; standard: number; mid: number; high: number; major: number };
     /** Late registration (%): the first 30 days, each month begun after them, and the most both can reach. */
     lateInterest: number;

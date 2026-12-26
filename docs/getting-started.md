@@ -102,6 +102,8 @@ A tax collected is rounded to the dinar when it is paid (LF 2016, art. 36). This
 | A VAT rate under 0 or over 100 | taken | `INVALID_INPUT` |
 | `selfEmployedAnnual`, under the IFU | CASNOS on the whole turnover: 1 000 000 of services gives 150 000 | on 25% of it for goods, 35% for services: 52 500 |
 | `computeRegistrationDuty`, `propertyTransferDuties` | `'succession'`, 5% whoever inherits | `'succession-close-family'` for an ascendant, a descendant or the spouse, 3% (Art. 236), and `'succession-others'`, 5% |
+| `'company-contribution'` | 1%, without a limit | 0.5%, DA 1 000 at least (Art. 248). `'joint-stock-contribution'` is new for a joint stock company, from DA 10 000 to DA 300 000 |
+| Profits, reserves or provisions put into the capital | `'company-contribution'` | `'capitalised-profits'`, or `'joint-stock-capitalised-profits'`: 1% within the same limits (Art. 250) |
 | A `kind` of registration that is not in the list | 1%, as a contribution to a company | `JibayaError`, `UNKNOWN_CATEGORY` |
 | A delay under 0 in `lateRegistrationPenalty`, `computeLatePaymentPenalty` and `amountDueWithPenalties` | counted as 0 | `INVALID_INPUT` |
 | An amount that is missing, where a negative one is refused | `TypeError` | `JibayaError`, `INVALID_INPUT` |

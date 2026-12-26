@@ -114,7 +114,14 @@ export const RATES_2026: RateSet = {
     succession: 5,
     shareTransfer: 2.5,
     realEstateExchange: 2.5,
-    companyContribution: 1,
+    // Art. 248: "un droit de 0,5 %, sans que ce droit ne puisse être inférieur à 1.000 DA. Toutefois, dans le cas de
+    // sociétés par actions, ce droit ne peut être inférieur à 10.000 DA et supérieur à 300.000 DA".
+    companyContribution: 0.5,
+    // Art. 250: "Le droit établi par l'article 248 ci-dessus est perçu au taux de 1%".
+    capitalisedProfits: 1,
+    companyMinimum: 1_000,
+    jointStockMinimum: 10_000,
+    jointStockMaximum: 300_000,
     fixed: { simple: 10, standard: 500, mid: 1_500, high: 3_000, major: 1_500_000 },
     // Art. 93 Code de l'Enregistrement: "une pénalité de 10 % des droits éludés si le retard est de un (01) à trente
     // (30) jours", then "3 % par mois ou fraction de mois de retard", together "un maximum de 25 %".

@@ -24,7 +24,10 @@ export type RegistrationKind =
   | 'succession-others'
   | 'share-transfer'
   | 'real-estate-exchange'
-  | 'company-contribution';
+  | 'company-contribution'
+  | 'joint-stock-contribution'
+  | 'capitalised-profits'
+  | 'joint-stock-capitalised-profits';
 
 /** VAT rate selector. Either a named rate or an explicit percentage. */
 export type VatRate = 'normal' | 'reduced' | number;

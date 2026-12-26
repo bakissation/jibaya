@@ -56,7 +56,8 @@ What to know:
 
 ## Stamp & registration
 - `computeStampDuty(amountPaidCash, year)` · constants `STAMP_RECEIPT_FLAT`, `STAMP_DIMENSION`, `STAMP_EFFET`
-- `computeRegistrationDuty(amount, kind, year)`: `'property-sale' | 'donation' | 'succession-close-family' | 'succession-others' | 'share-transfer' | 'real-estate-exchange' | 'company-contribution'`
+- `computeRegistrationDuty(amount, kind, year)`: `'property-sale' | 'donation' | 'succession-close-family' | 'succession-others' | 'share-transfer' | 'real-estate-exchange' | 'company-contribution' | 'joint-stock-contribution' | 'capitalised-profits' | 'joint-stock-capitalised-profits'`
+  - `'joint-stock-*'` is for a joint stock company (société par actions), whose duty has other limits. `'capitalised-profits'` is for profits, reserves or provisions put into the capital, 1%. When they already paid the IBS, take the contribution, 0.5% (Art. 250).
 - `registrationFixedDuty(tier, year)`: `'simple' | 'standard' | 'mid' | 'high' | 'major'`
 - `lateRegistrationPenalty(duty, monthsLate, year)`
 
