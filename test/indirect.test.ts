@@ -63,11 +63,33 @@ describe('what a Dinar refuses', () => {
     }
   });
   it('a name that is not in its list is UNKNOWN_CATEGORY', () => {
-    expect(() => jibaya.droitGarantie(100, 'copper' as never, 2026)).toThrow(refused('UNKNOWN_CATEGORY'));
-    expect(() => jibaya.registrationFixedDuty('low' as never, 2026)).toThrow(refused('UNKNOWN_CATEGORY'));
-    for (const kind of ['succession', 'toString', undefined]) {
-      const duty = () => jibaya.computeRegistrationDuty(Dinar.fromDinars(100), kind as never, 2026);
-      expect(duty, String(kind)).toThrow(refused('UNKNOWN_CATEGORY'));
+    const hundred = Dinar.fromDinars(100);
+    const calls: Record<string, (name: never) => unknown> = {
+      computeRegistrationDuty: (kind) => jibaya.computeRegistrationDuty(hundred, kind, 2026),
+      registrationFixedDuty: (tier) => jibaya.registrationFixedDuty(tier, 2026),
+      droitGarantie: (metal) => jibaya.droitGarantie(100, metal, 2026),
+      droitEssai: (metal) => jibaya.droitEssai(metal, 1, 2026),
+      droitCirculationAlcool: (category) => jibaya.droitCirculationAlcool(1, category, 2026),
+      computeIBS: (activity) => jibaya.computeIBS(hundred, activity, {}, 2026),
+      computeIBSWithholding: (kind) => jibaya.computeIBSWithholding(hundred, kind, 2026),
+      computeIFU: (activity) => jibaya.computeIFU(hundred, activity, 2026),
+      computeRentalIRG: (use) => jibaya.computeRentalIRG(hundred, { use }, 2026),
+      'computeRentalIRG over the limit': (use) => jibaya.computeRentalIRG(Dinar.fromDinars(2_000_000), { use }, 2026),
+      computeVAT: (rate) => jibaya.computeVAT(hundred, rate, 2026),
+      'corporateTaxDue, regime': (regime) => jibaya.corporateTaxDue(hundred, { regime, activity: 'goods' }, 2026),
+      'corporateTaxDue, IBS': (activity) => jibaya.corporateTaxDue(hundred, { regime: 'IBS', activity }, 2026),
+      'corporateTaxDue, IFU': (activity) => jibaya.corporateTaxDue(hundred, { regime: 'IFU', activity }, 2026),
+      capitalGainNet: (type) => jibaya.capitalGainNet(hundred, { type }, 2026),
+    };
+    for (const [name, call] of Object.entries(calls)) {
+      for (const unknown of ['succession', 'simple', 'standard', 'toString', '19', null, undefined]) {
+        expect(() => call(unknown as never), `${name}, ${unknown}`).toThrow(refused('UNKNOWN_CATEGORY'));
+      }
+    }
+    // Left out, these two have a default that is written.
+    for (const options of [{ regime: 'ifu' }, { regime: null }, { activity: 'trade' }, { activity: null }]) {
+      const annual = () => jibaya.selfEmployedAnnual(hundred, options as never, 2026);
+      expect(annual, JSON.stringify(options)).toThrow(refused('UNKNOWN_CATEGORY'));
     }
   });
 });

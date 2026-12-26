@@ -1,7 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
 import { getRates } from './rates/index.js';
 import { JibayaError } from './errors.js';
-import { minDinar, requireNonNegative } from './internal.js';
+import { minDinar, requireNonNegative, valueOf } from './internal.js';
 import type { IbsActivity, IbsWithholdingKind } from './types.js';
 
 /**
@@ -17,14 +17,8 @@ export function computeIBS(
 ): Dinar {
   requireNonNegative(profit, 'profit');
   const { ibs } = getRates(year);
-  const rate =
-    activity === 'production'
-      ? ibs.production
-      : activity === 'construction'
-        ? ibs.construction
-        : activity === 'tourism'
-          ? ibs.tourism
-          : ibs.other;
+  const { production, construction, tourism, other } = ibs;
+  const rate = valueOf({ production, construction, tourism, other }, activity, 'activity');
   if (options.reinvested === undefined) return profit.percentage(rate);
 
   requireNonNegative(options.reinvested, 'reinvested');
@@ -45,13 +39,11 @@ export function computeIBS(
 export function computeIBSWithholding(amount: Dinar, kind: IbsWithholdingKind, year: number): Dinar {
   requireNonNegative(amount, 'amount');
   const { withholding } = getRates(year).ibs;
-  const rate =
-    kind === 'interest'
-      ? withholding.interest
-      : kind === 'anonymous-securities'
-        ? withholding.anonymousSecurities
-        : kind === 'management'
-          ? withholding.management
-          : withholding.foreignServices;
-  return amount.percentage(rate);
+  const rates = {
+    interest: withholding.interest,
+    'anonymous-securities': withholding.anonymousSecurities,
+    management: withholding.management,
+    'foreign-services': withholding.foreignServices,
+  };
+  return amount.percentage(valueOf(rates, kind, 'kind'));
 }

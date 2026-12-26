@@ -3,6 +3,7 @@ import { getRates } from '../rates/index.js';
 import { casnos } from '../social.js';
 import { corporateTaxDue } from './corporate.js';
 import { computeIRG } from '../irg.js';
+import { unknownName } from '../internal.js';
 import type { IfuActivity } from '../types.js';
 
 export interface SelfEmployedResult {
@@ -28,6 +29,7 @@ export function selfEmployedAnnual(
   year: number,
 ): SelfEmployedResult {
   const { regime = 'IFU', activity = 'services' } = options;
+  if (regime !== 'IFU' && regime !== 'IRG') unknownName(regime, 'regime');
   const { goods, services } = getRates(year).social.casnosTurnover;
   const [tax, base] =
     regime === 'IFU'

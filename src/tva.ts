@@ -1,7 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
 import { getRates } from './rates/index.js';
 import { JibayaError } from './errors.js';
-import { guard, requireAmount, withoutNoise } from './internal.js';
+import { guard, requireAmount, valueOf, withoutNoise } from './internal.js';
 import type { VatRate } from './types.js';
 
 /**
@@ -15,8 +15,8 @@ export function resolveVatRate(rate: VatRate, year?: number): number {
     if (!(rate >= 0 && rate <= 100)) throw new JibayaError('rate must be from 0 to 100', 'INVALID_INPUT');
     return rate;
   }
-  const { vat } = getRates(year as number);
-  return rate === 'reduced' ? vat.reduced : vat.normal;
+  const { normal, reduced } = getRates(year as number).vat;
+  return valueOf({ normal, reduced }, rate, 'rate');
 }
 
 /** VAT on an HT (pre-tax) amount (Art. 21/23 CTCA): 19% normal, 9% reduced. A credit note is an amount under 0. */

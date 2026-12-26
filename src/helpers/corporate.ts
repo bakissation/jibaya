@@ -2,7 +2,7 @@ import { Dinar } from '@bakissation/dinar';
 import { computeIBS } from '../ibs.js';
 import { computeIFU } from '../ifu.js';
 import { getRates } from '../rates/index.js';
-import { floorToDinar, maxDinar, requireAmount, requireNonNegative } from '../internal.js';
+import { floorToDinar, maxDinar, requireAmount, requireNonNegative, unknownName } from '../internal.js';
 import type { CorporateTax, IbsActivity, IfuActivity, InstallmentSchedule } from '../types.js';
 
 export type CorporateInput =
@@ -22,6 +22,7 @@ export function corporateTaxDue(base: Dinar, options: CorporateInput, year: numb
     const minimum = Dinar.fromDinars(getRates(year).ibs.minimum);
     return { regime: 'IBS', computed, minimum, due: maxDinar(computed, minimum) };
   }
+  if (options.regime !== 'IFU') unknownName((options as CorporateInput).regime, 'regime');
   const computed = computeIFU(base, options.activity, year);
   const { ifu } = getRates(year);
   const minimum = Dinar.fromDinars(

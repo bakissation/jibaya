@@ -86,3 +86,4 @@ What to know:
 ## Years & errors
 - `getRates(year)` · `supportedYears(): number[]` · `LATEST_YEAR`, for information: no function falls back on it · `RATES_2025` / `RATES_2026`
 - `JibayaError` (`code`: `'UNKNOWN_YEAR' | 'UNKNOWN_DAY' | 'INVALID_INPUT' | 'UNKNOWN_CATEGORY'`)
+- A name that is not in its list (an activity, a kind, a use, a regime, a metal, a rate) is `UNKNOWN_CATEGORY` everywhere: it is never taxed as another one

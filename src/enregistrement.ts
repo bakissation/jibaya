@@ -1,7 +1,6 @@
 import { Dinar } from '@bakissation/dinar';
-import { JibayaError } from './errors.js';
 import { getRates } from './rates/index.js';
-import { maxDinar, minDinar, monthsBegun, requireNonNegative } from './internal.js';
+import { maxDinar, minDinar, monthsBegun, requireNonNegative, valueOf } from './internal.js';
 import type { RegistrationKind } from './types.js';
 
 const RATE_NAMES = {
@@ -35,8 +34,7 @@ const RATE_NAMES = {
 export function computeRegistrationDuty(amount: Dinar, kind: RegistrationKind, year: number): Dinar {
   requireNonNegative(amount, 'amount');
   const { enregistrement } = getRates(year);
-  if (!Object.hasOwn(RATE_NAMES, kind)) throw new JibayaError(`Unknown kind: ${String(kind)}`, 'UNKNOWN_CATEGORY');
-  const duty = amount.percentage(enregistrement[RATE_NAMES[kind]]);
+  const duty = amount.percentage(enregistrement[valueOf(RATE_NAMES, kind, 'kind')]);
   switch (kind) {
     case 'company-contribution':
     case 'capitalised-profits':
@@ -57,9 +55,7 @@ export function computeRegistrationDuty(amount: Dinar, kind: RegistrationKind, y
  * company (Art. 212), 1 500 000 for the licence of a liaison office (Art. 212 bis).
  */
 export function registrationFixedDuty(tier: 'mid' | 'high' | 'major', year: number): Dinar {
-  const { fixed } = getRates(year).enregistrement;
-  if (fixed[tier] === undefined) throw new JibayaError(`Unknown tier: ${tier}`, 'UNKNOWN_CATEGORY');
-  return Dinar.fromDinars(fixed[tier]);
+  return Dinar.fromDinars(valueOf(getRates(year).enregistrement.fixed, tier, 'tier'));
 }
 
 /**

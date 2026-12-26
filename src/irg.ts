@@ -1,7 +1,7 @@
 import { Dinar } from '@bakissation/dinar';
 import { JibayaError } from './errors.js';
 import { getRates, supportedYears } from './rates/index.js';
-import { applyBrackets, minDinar, requireNonNegative } from './internal.js';
+import { applyBrackets, minDinar, requireNonNegative, valueOf } from './internal.js';
 import { add, cutTo, fromDinar, most, percentOf, ratio, toDinar, type Fraction } from './salary/fraction.js';
 import { irgScale, monthlyIrg, occasionalIrg, type IrgCase, type OccasionalWork } from './salary/index.js';
 import type { RentalUse } from './types.js';
@@ -65,18 +65,9 @@ export function computeSalaryIRG(
 export function computeRentalIRG(grossRent: Dinar, options: { use: RentalUse }, year: number): Dinar {
   requireNonNegative(grossRent, 'grossRent');
   const { irg } = getRates(year);
-  if (grossRent.toDinars() > irg.rentalLiberatoireCeiling) {
-    return grossRent.percentage(irg.rentalProvisional);
-  }
-  const rate =
-    options.use === 'habitation'
-      ? irg.rental.habitation
-      : options.use === 'agricultural'
-        ? irg.rental.agricultural
-        : options.use === 'non-bati'
-          ? irg.rental.nonBati
-          : irg.rental.commercial;
-  return grossRent.percentage(rate);
+  const { habitation, commercial, nonBati, agricultural } = irg.rental;
+  const rate = valueOf({ habitation, commercial, 'non-bati': nonBati, agricultural }, options.use, 'use');
+  return grossRent.percentage(grossRent.toDinars() > irg.rentalLiberatoireCeiling ? irg.rentalProvisional : rate);
 }
 
 /**

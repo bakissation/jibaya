@@ -31,6 +31,16 @@ export function guard<T>(label: string, result: () => T): T {
   }
 }
 
+/** Refuse a name that is not in its list. JavaScript lets any name through, and none may be taxed as another one. */
+export function unknownName(name: unknown, label: string): never {
+  throw new JibayaError(`Unknown ${label}: ${String(name)}`, 'UNKNOWN_CATEGORY');
+}
+
+/** The value of a name. */
+export function valueOf<K extends string, V>(values: Readonly<Record<K, V>>, name: K, label: string): V {
+  return Object.hasOwn(values, name) ? values[name] : unknownName(name, label);
+}
+
 /** Reject negative amounts on inputs that must be ≥ 0. */
 export function requireNonNegative(amount: Dinar, label: string): Dinar {
   if (requireAmount(amount, label).isNegative()) {
