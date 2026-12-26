@@ -24,6 +24,7 @@ Every rate in `jibaya` traces to an article in the official Algerian codes. Vers
 | Interest of a company: to the centime | our reading of Art. 155, which sends to Art. 123 and 124 and not to Art. 126 |
 | Real-estate / securities gains 15% (−50% / 5%) | Art. 77 / 77 bis |
 | IBS 19/23/26%, withholding 10/40/20/30 | Art. 150 |
+| Withheld too, but not done here: foreign companies of sea transport 10%, products of shares of a company without an establishment in Algeria 15%, its gains on shares 20%, and profits given out that already paid the IBS or are exempt 5% | Art. 150-2, 150-3 and 149 bis |
 | IBS 10% on the profit of a production put in production equipment | Art. 142 bis + 150-1 |
 | IFU 5/12/0.5% | Art. 282 sexies |
 | IFU minimum d'imposition (30 000 / 10 000 DA) | Art. 365 bis |

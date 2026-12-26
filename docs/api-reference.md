@@ -40,7 +40,7 @@ What to know:
 
 ## Company / forfait
 - `computeIBS(profit, activity, { reinvested? }?, year)`: `activity` is `'production' | 'construction' | 'tourism' | 'other'`; `reinvested` is a `Dinar`, for `'production'` only
-- `computeIBSWithholding(amount, kind, year)`: `'interest' | 'anonymous-securities' | 'management' | 'foreign-services'`
+- `computeIBSWithholding(amount, kind, year)`: `'interest' | 'anonymous-securities' | 'management' | 'foreign-services'`; the 5%, 10% (sea transport) and 15% of Art. 150-2 are not covered
 - `computeIFU(turnover, activity, year)`: `'goods' | 'services' | 'auto-entrepreneur'`
 
 ## Property & depreciation

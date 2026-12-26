@@ -33,6 +33,10 @@ export function computeIBS(
  * IBS withholding at source (Art. 150-2): 10% interest · 40% anonymous securities
  * · 20% management contracts · 30% foreign-company service contracts.
  *
+ * Not covered: the 10% of the foreign companies of sea transport, the 15% on the products of shares of a company without
+ * an establishment in Algeria, the 5% on the profits given out that already paid the IBS or are exempt from it (all in
+ * Art. 150-2), and the 20% on the gains on shares of such a company (149 bis, 150-3).
+ *
  * To the centime, interest too: its article (155) sends to Art. 123 and 124, and not to Art. 126, which rounds the one of
  * {@link computeInterestTax}.
  */
