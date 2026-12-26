@@ -102,6 +102,10 @@ describe('VAT', () => {
     expect(deductible(99.01)).toBe(100_000);
     expect(deductible(0)).toBe(0);
     expect(deductible(0.07 * 100)).toBe(7_000); // the float is 7.000000000000001
+    expect(deductible(7.0000000000001)).toBe(7_000);
+    expect(deductible(7.000000000001)).toBe(8_000); // twelve decimals count
+    expect(Object.is(deductible(-1e-14), 0)).toBe(true);
+    expect(deductible(100 + 1e-13)).toBe(100_000);
     for (const percent of [-1, -0.5, 100.5, NaN]) {
       expect(() => deductible(percent), String(percent)).toThrow(expect.objectContaining({ code: 'INVALID_INPUT' }));
     }

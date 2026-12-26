@@ -50,10 +50,9 @@ export function monthsBegun(months: number, label: string): number {
   return Math.ceil(months);
 }
 
-/** Up to the unit, past the noise of a division: 0.07 × 100 is 7.000000000000001 and stays 7. */
-export function ceilToUnit(value: number): number {
-  const unit = Math.round(value);
-  return Math.abs(value - unit) <= Math.abs(value) * 4 * Number.EPSILON ? unit : Math.ceil(value);
+/** A percentage to twelve decimals, without the noise of a division: 0.07 × 100 is 7.000000000000001, and here 7. */
+export function withoutNoise(percent: number): number {
+  return Math.round(percent * 1e12) / 1e12;
 }
 
 /**
